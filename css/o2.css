@@ -57,7 +57,11 @@
 
 /* Desplegable Libros */
 .o2 .mega{position:absolute;left:0;top:calc(163 * var(--u));width:100%;height:calc(340 * var(--u));background:#fff;border-bottom:max(1px,calc(1 * var(--u))) solid var(--tinta);z-index:30}
-.o2 .mega[hidden]{display:none}
+/* apertura: la hoja baja (clip) y aparece; cierre más corto */
+.o2 .mega{visibility:hidden;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity 140ms ease-out,clip-path 140ms ease-out,visibility 0s linear 140ms}
+.o2 .mega.open{visibility:visible;opacity:1;clip-path:inset(0 0 -2px 0);transition:opacity 220ms cubic-bezier(.2,.7,.2,1),clip-path 320ms cubic-bezier(.2,.7,.2,1),visibility 0s}
+.o2 .mega .mcol li,.o2 .mega .mcard{opacity:0;transform:translateY(max(6px,calc(6 * var(--u))));transition:opacity 160ms ease-out,transform 160ms ease-out}
+.o2 .mega.open .mcol li,.o2 .mega.open .mcard{opacity:1;transform:none;transition:opacity 260ms cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 40ms + 80ms),transform 260ms cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 40ms + 80ms)}
 .o2 .mcol{position:absolute;top:calc(40 * var(--u));list-style:none;display:flex;flex-direction:column}
 .o2 .mcol.m1{left:calc(40 * var(--u))}.o2 .mcol.m2{left:calc(406 * var(--u))}
 .o2 .mcol a{display:flex;align-items:center;gap:calc(12 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));padding:calc(8 * var(--u)) 0;color:var(--tinta)}

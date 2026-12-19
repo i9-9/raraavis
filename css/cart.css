@@ -66,3 +66,10 @@ html.rc-lock{overflow:hidden}
 .rc-o4 .rc-go:hover{background:#000}
 .rc-o4 .rc-q{border-radius:999px;overflow:hidden}
 .rc-o4 .rc-tag{background:#111;color:#fff;border-radius:999px;padding:2px 8px}
+
+.rc-o5 .rc-panel{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}
+.rc-o5 .rc-head{border-bottom:1px solid #0d0d0d}
+.rc-o5 .rc-go{background:#2f1cff;color:#fff;border-radius:0}
+.rc-o5 .rc-go:hover{background:#0d0d0d}
+.rc-o5 .rc-q{border-radius:0}
+.rc-o5 .rc-tag{background:#2f1cff;color:#fff;border-radius:0}

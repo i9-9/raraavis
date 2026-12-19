@@ -97,26 +97,6 @@
 .o2 .nov .lista.shift{translate:max(6px,calc(8 * var(--u))) 0}
 .o2 .nov .rule.l{position:absolute;z-index:1}
 
-/* ---------- Animación tipográfica (solo con JS y sin "reducir movimiento") ---------- */
-.ln{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
-.ln>.tx{display:block}
-html.js .rv-ln .tx{transform:translateY(105%);transition:transform 600ms var(--ease);transition-delay:var(--d,0ms)}
-html.js .rv-ln.in .tx{transform:none}
-html.js .rv-w .tx{transform:translateY(105%);transition:transform 500ms var(--ease);transition-delay:var(--d,0ms)}
-html.js .rv-w.in .tx{transform:none}
-html.js .o1 .card .tg{opacity:0;transform:translateY(max(8px,calc(8 * var(--u))));transition:opacity 400ms var(--ease) 80ms,transform 400ms var(--ease) 80ms}
-html.js .o1 .card.in .tg{opacity:1;transform:none}
-/* O2 */
-html.js .o2 .sect.rv-sec>.rule:first-child{transform:scaleX(0);transform-origin:left;transition:transform 650ms var(--ease)}
-html.js .o2 .sect.rv-sec.in>.rule:first-child{transform:none}
-html.js .o2 .sect.rv-sec .rv-num{opacity:0;transition:opacity 300ms ease-out 650ms}
-html.js .o2 .sect.rv-sec.in .rv-num{opacity:1}
-html.js .o2 .sect.rv-sec .rv-t{opacity:0;transform:translateY(max(4px,calc(4 * var(--u))));transition:opacity 400ms var(--ease) 120ms,transform 400ms var(--ease) 120ms}
-html.js .o2 .sect.rv-sec.in .rv-t{opacity:1;transform:none}
-html.js .o2 .nov [data-r]:not(.rowlink){opacity:0;transform:translateY(max(8px,calc(8 * var(--u))));transition:opacity 400ms var(--ease),transform 400ms var(--ease);transition-delay:var(--d,0ms)}
-html.js .o2 .nov.in-rows [data-r]:not(.rowlink){opacity:1;transform:none}
-.o2 .yr{font-variant-numeric:tabular-nums}
-
 /* ---------- Movimiento reducido: estado final, cambios de color instantáneos ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}

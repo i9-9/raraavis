@@ -1,0 +1,126 @@
+/* ===== Estados interactivos y animación tipográfica (auditoría UX/UI) =====
+   Hover 160 ms ease-out, activo 80 ms, foco sin transición.
+   Solo se animan color, subrayado, transform y opacity. */
+.canvas{--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- Foco: un solo anillo propio ---------- */
+.o1 :is(a,button):focus-visible{outline:max(2px,calc(3 * var(--u))) solid #111;outline-offset:max(2px,calc(3 * var(--u)))}
+.o2 :is(a,button):focus-visible{outline:max(2px,calc(2 * var(--u))) solid #2c2c2c;outline-offset:max(2px,calc(3 * var(--u)))}
+.o2 a.dark-t:focus-visible{outline-color:#fff}
+.o1 .nl input:focus-visible,.o2 .nl input:focus-visible{outline:0}
+
+/* ---------- Links de texto: subrayado que se dibuja ---------- */
+.o1 .nav a,.o1 .acct a,.o1 a.h,.o1 .foot a,.o1 .post .more,
+.o2 header a.cuerpo,.o2 .nav a,.o2 a.lista{
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 max(1px,calc(1 * var(--u))) no-repeat;
+  transition:background-size 200ms var(--ease),color 160ms ease-out;
+}
+.o1 .nav a:hover,.o1 .acct a:hover,.o1 a.h:hover,.o1 .foot a:hover,
+.o1 .nav a:focus-visible,.o1 .acct a:focus-visible,.o1 a.h:focus-visible,.o1 .foot a:focus-visible,
+.o2 header a.cuerpo:hover,.o2 .nav a:hover,.o2 header a.cuerpo:focus-visible,.o2 .nav a:focus-visible{background-size:100% max(1px,calc(1 * var(--u)))}
+.o1 .nav a:hover,.o1 .acct a:hover,.o2 header a.cuerpo:hover,.o2 .nav a:hover{color:#000}
+.o1 .nav a:active,.o1 .acct a:active,.o2 header a.cuerpo:active,.o2 .nav a:active{color:#000}
+.o1 a.h:hover,.o1 a.h:focus-visible{background-size:100% max(2px,calc(2 * var(--u)))}
+.o2 .nav a,.o2 header a.cuerpo{padding-bottom:max(2px,calc(4 * var(--u)))}
+.o2 .nav{align-items:flex-start}
+.o1 a[aria-current=page],.o2 a[aria-current=page]{background-size:100% max(1px,calc(1 * var(--u)))}
+
+/* "Ver todo": flecha que entra desde la izquierda */
+.o1 a.h::before{content:"";position:absolute;left:-.8em;top:50%;width:.6em;height:.5em;margin-top:-.25em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 5h10M6 1l4 4-4 4' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:0;transform:translateX(max(-6px,calc(-6 * var(--u))));transition:opacity 200ms ease-out,transform 200ms var(--ease)}
+.o1 a.h:hover::before,.o1 a.h:focus-visible::before{opacity:1;transform:none}
+.o1 .foot a.h::before{display:none}
+.o1 a.h:active::before{transform:translateX(max(2px,calc(2 * var(--u))))}
+
+/* "Leer más": 1 px -> 2 px */
+.o1 .post .more{background:none;transition:text-decoration-thickness 160ms ease-out;text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o1 .post .more:hover,.o1 .post .more:focus-visible{text-decoration-thickness:max(2px,calc(2 * var(--u)))}
+.o1 .post .more:active{color:#000}
+
+/* ---------- Botones Opción 1 ---------- */
+.o1 .btn,.o1 .nl button{transition:background-color 160ms ease-out,color 160ms ease-out,box-shadow 160ms ease-out,transform 80ms ease-out}
+.o1 .btn.buy:hover{background:#111;color:#faa4ff}
+.o1 .btn.cart:hover{background:#111;color:#a5e225}
+.o1 .btn:active{background:#000;transform:translateY(1px)}
+.o1 .btn.buy:active{color:#faa4ff}.o1 .btn.cart:active{color:#a5e225}
+.o1 .btn[aria-disabled=true]{background:#ececec;color:#595959;pointer-events:none}
+
+/* Newsletter O1: borde en reposo, hover con borde interno, error con ícono, enviado en rosa suave */
+.o1 .nl input{box-shadow:inset 0 0 0 max(1px,calc(1 * var(--u))) var(--ink)}
+.o1 .nl input:focus,.o1 .nl[data-state=error] input{box-shadow:inset 0 0 0 max(3px,calc(3 * var(--u))) var(--ink)}
+.o1 .nl button:hover{background:var(--pink);color:var(--ink);box-shadow:inset 0 0 0 max(3px,calc(3 * var(--u))) var(--ink)}
+.o1 .nl button:active{background:#000;color:#fff;box-shadow:none;transform:none}
+.o1 .nl[data-state=ok] button,.o1 .nl[data-state=ok] button:hover{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 max(3px,calc(3 * var(--u))) var(--ink)}
+.o1 .nl button::before{content:"";display:none;width:.7em;height:.55em;margin-right:.45em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath d='M1 4.5l3.3 3.3L11 1' fill='none' stroke='%23111' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.o1 .nl[data-state=ok] button::before,.o2 .nl[data-state=ok] button::before{display:inline-block}
+.o1 .nl .msg::before,.o2 .nl .msg::before{display:none}
+.o1 .nl[data-state=error] .msg::before,.o2 .nl[data-state=error] .msg::before{content:"!";display:inline-flex;align-items:center;justify-content:center;
+  width:1.25em;height:1.25em;margin-right:.6em;border-radius:50%;flex:none;font-weight:700;font-size:.85em}
+.o1 .nl[data-state=error] .msg::before{color:#fff;background:var(--ink)}
+.o2 .nl[data-state=error] .msg::before{color:#fff;background:#8a1c1c}
+.o1 .nl[data-state=error] .msg::after,.o2 .nl[data-state=error] .msg::after{content:none}
+
+/* ---------- Cards O1 ---------- */
+.o1 .cl{position:absolute;inset:0;z-index:2}
+.o1 .card .cover{transition:transform 240ms var(--ease)}
+.o1 .card:has(.cl:hover) .cover,.o1 .card:has(.cl:focus-visible) .cover{transform:translate(-50%,calc(-50% - max(3px,calc(4 * var(--u)))));box-shadow:0 max(6px,calc(10 * var(--u))) max(8px,calc(14 * var(--u))) #00000040}
+.o1 .card:has(.cl:active) .cover{transform:translate(-50%,-50%)}
+.o1 .card:has(.cl:hover) .tg.t{text-decoration:underline;text-underline-offset:.15em}
+.o1 .cover.sh{transition:transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+
+/* ---------- Botones y links Opción 2 ---------- */
+.o2 .btn,.o2 .nl button{transition:background-color 160ms ease-out,color 160ms ease-out,transform 80ms ease-out}
+.o2 .btn.fill:hover,.o2 .nl button:hover{background:#111}
+.o2 .btn.fill:active,.o2 .nl button:active{background:#000}
+.o2 .btn.line:hover{background:#2c2c2c;color:#fff}
+.o2 .btn.line:active{background:#111;color:#fff}
+.o2 .btn.fill[aria-disabled=true]{background:#ececec;color:#595959;pointer-events:none}
+.o2 .nl[data-state=ok] button,.o2 .nl[data-state=ok] button:hover{background:#4d4d4d}
+.o2 .nl button::before{content:"";display:none;width:.75em;height:.56em;margin-right:.5em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath d='M1 4.5l3.3 3.3L11 1' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.o2 .nl[data-state=error] .msg{display:flex;align-items:center}
+/* "Ver ..." : la línea que ya está debajo se oscurece */
+.o2 .rule{transition:background-color 160ms ease-out}
+.o2 a.cuerpo:hover + .rule:not(.w){background:#2c2c2c}
+.o2 a.cuerpo.dark-t:hover + .rule.w{background:#bdbdbd}
+.o2 a.lista.sec2:hover{color:#2c2c2c}
+.o2 a.lista.sec2{transition:color 160ms ease-out}
+/* Filas de Novedades */
+.o2 .rowlink{position:absolute;z-index:0;transition:background-color 160ms ease-out}
+.o2 .rowlink:hover,.o2 .rowlink.on{background:#f6f6f6}
+.o2 .rowlink:active{background:#ededed}
+.o2 .rowlink:focus-visible{outline-offset:max(-2px,calc(-2 * var(--u)))}
+.o2 .nov p,.o2 .nov img{pointer-events:none}
+.o2 .nov .lista{transition:translate 200ms var(--ease)}
+.o2 .nov .lista.shift{translate:max(6px,calc(8 * var(--u))) 0}
+.o2 .nov .rule.l{position:absolute;z-index:1}
+
+/* ---------- Animación tipográfica (solo con JS y sin "reducir movimiento") ---------- */
+.ln{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.ln>.tx{display:block}
+html.js .rv-ln .tx{transform:translateY(105%);transition:transform 600ms var(--ease);transition-delay:var(--d,0ms)}
+html.js .rv-ln.in .tx{transform:none}
+html.js .rv-w .tx{transform:translateY(105%);transition:transform 500ms var(--ease);transition-delay:var(--d,0ms)}
+html.js .rv-w.in .tx{transform:none}
+html.js .o1 .card .tg{opacity:0;transform:translateY(max(8px,calc(8 * var(--u))));transition:opacity 400ms var(--ease) 80ms,transform 400ms var(--ease) 80ms}
+html.js .o1 .card.in .tg{opacity:1;transform:none}
+/* O2 */
+html.js .o2 .sect.rv-sec>.rule:first-child{transform:scaleX(0);transform-origin:left;transition:transform 650ms var(--ease)}
+html.js .o2 .sect.rv-sec.in>.rule:first-child{transform:none}
+html.js .o2 .sect.rv-sec .rv-num{opacity:0;transition:opacity 300ms ease-out 650ms}
+html.js .o2 .sect.rv-sec.in .rv-num{opacity:1}
+html.js .o2 .sect.rv-sec .rv-t{opacity:0;transform:translateY(max(4px,calc(4 * var(--u))));transition:opacity 400ms var(--ease) 120ms,transform 400ms var(--ease) 120ms}
+html.js .o2 .sect.rv-sec.in .rv-t{opacity:1;transform:none}
+html.js .o2 .nov [data-r]:not(.rowlink){opacity:0;transform:translateY(max(8px,calc(8 * var(--u))));transition:opacity 400ms var(--ease),transform 400ms var(--ease);transition-delay:var(--d,0ms)}
+html.js .o2 .nov.in-rows [data-r]:not(.rowlink){opacity:1;transform:none}
+.o2 .yr{font-variant-numeric:tabular-nums}
+
+/* ---------- Movimiento reducido: estado final, cambios de color instantáneos ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+  .o1 .card:has(.cl:hover) .cover,.o1 .card:has(.cl:focus-visible) .cover{transform:translate(-50%,-50%)}
+  .o2 .nov .lista.shift{translate:none}
+  .o1 .btn:active{transform:none}
+}

@@ -76,7 +76,7 @@
 .o1 .nl input{position:absolute;left:0;top:calc(26 * var(--u));width:calc(720 * var(--u));height:calc(64 * var(--u));border:0;background:#fff;padding:0 calc(200 * var(--u)) 0 calc(20 * var(--u));font-size:calc(20 * var(--u));font-weight:500;color:var(--ink);outline:0}
 .o1 .nl input::placeholder{color:var(--ink2);opacity:1}
 .o1 .nl input:focus,.o1 .nl[data-state=error] input{box-shadow:inset 0 0 0 calc(3 * var(--u)) var(--ink)}
-.o1 .nl button{position:absolute;left:calc(540 * var(--u));top:calc(26 * var(--u));width:calc(180 * var(--u));height:calc(64 * var(--u));border:0;background:var(--ink);color:#fff;font-size:calc(20 * var(--u));font-weight:500;display:flex;align-items:center;justify-content:center;transition:none}
+.o1 .nl button{position:absolute;left:calc(540 * var(--u));top:calc(26 * var(--u));width:calc(180 * var(--u));height:calc(64 * var(--u));border:0;background:var(--ink);color:#fff;font-size:calc(20 * var(--u));font-weight:500;display:flex;align-items:center;justify-content:center}
 .o1 .nl button:hover{background:var(--pink);color:var(--ink)}
 .o1 .nl[data-state=ok] button{background:var(--ink2);color:#fff;cursor:default}
 .o1 .nl .msg{position:absolute;left:0;top:calc(100 * var(--u));width:calc(720 * var(--u));height:calc(40 * var(--u));padding:0 calc(16 * var(--u));display:none;align-items:center;background:var(--soft);font-size:calc(16 * var(--u));font-weight:500;color:var(--ink)}

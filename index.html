@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rara Avis — Propuestas de diseño web</title>
+<meta name="claude:search" content="Página de presentación de dos propuestas de diseño para la home de una web editorial. Se alterna entre Opción 1, Opción 2 y una vista lado a lado con pestañas o teclas 1, 2 y 3. Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
+<style>
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tinta:#2c2c2c;--linea:#dedede;--bar:56px}
+html,body{height:100%;background:#fff;color:var(--tinta);font-family:"Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;background:#fff;border-bottom:1px solid var(--tinta);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px}
+.brand{font-size:14px;font-weight:500;white-space:nowrap}
+.brand span{font-weight:400;color:#737373;margin-left:10px}
+.seg{display:flex;border:1px solid var(--tinta)}
+.seg button{appearance:none;border:0;background:#fff;color:var(--tinta);font:inherit;font-size:14px;line-height:20px;padding:8px 18px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--tinta)}
+.seg button[aria-selected=true]{background:var(--tinta);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.hint{justify-self:end;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#737373;white-space:nowrap}
+.stage{position:fixed;inset:var(--bar) 0 0 0;display:grid;grid-template-columns:1fr;grid-template-rows:1fr}
+.pane{display:none;min-width:0;min-height:0;flex-direction:column;background:#fff}
+.pane iframe{flex:1;width:100%;border:0;min-height:0;background:#fff}
+.pane .tag{display:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-bottom:1px solid var(--linea);background:#fff}
+.stage[data-mode="1"] .p1,.stage[data-mode="2"] .p2,.stage[data-mode="both"] .pane{display:flex}
+.stage[data-mode="both"]{grid-template-columns:1fr 1fr}
+.stage[data-mode="both"] .p1{border-right:1px solid var(--tinta)}
+.stage[data-mode="both"] .tag{display:block}
+@media (max-width:899px){
+  .bar{grid-template-columns:1fr auto;padding:0 12px}
+  .hint,.brand span,.seg [data-mode=both]{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Rara Avis<span>Propuestas de diseño web · Home</span></div>
+  <nav class="seg" role="tablist" aria-label="Opciones de diseño">
+    <button role="tab" data-mode="1">Opción 1</button>
+    <button role="tab" data-mode="2">Opción 2</button>
+    <button role="tab" data-mode="both">Lado a lado</button>
+  </nav>
+  <div class="hint">Teclas 1 · 2 · 3</div>
+</header>
+
+<main class="stage" data-mode="1">
+  <section class="pane p1"><div class="tag">Opción 1</div><iframe src="opcion-1.html" title="Opción 1 — Home"></iframe></section>
+  <section class="pane p2"><div class="tag">Opción 2 · Catálogo razonado</div><iframe src="opcion-2.html" title="Opción 2 — Home"></iframe></section>
+</main>
+
+<script>
+(function(){
+  var stage=document.querySelector('.stage'), tabs=[].slice.call(document.querySelectorAll('.seg button'));
+  var map={'opcion-1':'1','opcion-2':'2','lado-a-lado':'both'}, rev={'1':'opcion-1','2':'opcion-2','both':'lado-a-lado'};
+  function set(mode,push){
+    if(mode==='both'&&window.innerWidth<900) mode='1';
+    stage.dataset.mode=mode;
+    tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.mode===mode))});
+    if(push!==false) history.replaceState(null,'','#'+rev[mode]);
+    document.title='Rara Avis — '+(mode==='1'?'Opción 1':mode==='2'?'Opción 2':'Lado a lado');
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode)})});
+  function key(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var m={'1':'1','2':'2','3':'both'}[e.key];
+    if(m) set(m);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      var order=['1','2','both'], i=order.indexOf(stage.dataset.mode);
+      set(order[(i+(e.key==='ArrowRight'?1:2))%3]);
+    }
+  }
+  document.addEventListener('keydown',key);
+  // las teclas también funcionan con el foco dentro de las páginas
+  [].forEach.call(document.querySelectorAll('iframe'),function(f){
+    f.addEventListener('load',function(){try{f.contentDocument.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input'))return;key(e)})}catch(_){}})
+  });
+  set(map[location.hash.slice(1)]||'1',false);
+})();
+</script>
+</body>
+</html>

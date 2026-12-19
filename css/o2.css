@@ -1,0 +1,56 @@
+/* ===== Opción 2 — "Home - Opcion 2 (catalogo razonado)" (397:2) ===== */
+.o2{
+  --fondo:#fff;--tinta:#2c2c2c;--tinta2:#3a3a3a;--linea:#dedede;--sec:#737373;--sobre:#bdbdbd;
+  --c-ra:#ff9fff;--c-en:#a5e225;--c-ga:#ffe3ff;
+  font-family:"Rubik",system-ui,sans-serif;font-weight:400;line-height:normal;color:var(--tinta);background:var(--fondo);
+}
+/* estilos de texto del Figma */
+.o2 .cuerpo{font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));font-weight:400}
+.o2 .meta{font-size:calc(12 * var(--u));line-height:calc(16 * var(--u));font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.o2 .sec32{font-size:calc(32 * var(--u));line-height:calc(40 * var(--u));font-weight:500;letter-spacing:-.01em}
+.o2 .disp{font-size:calc(48 * var(--u));line-height:calc(56 * var(--u));font-weight:500;letter-spacing:-.02em}
+.o2 .lista{font-size:calc(24 * var(--u));line-height:calc(32 * var(--u));font-weight:400}
+.o2 .entrada{font-size:calc(20 * var(--u));line-height:calc(28 * var(--u));font-weight:400}
+.o2 .sec2{color:var(--sec)}
+
+.o2 .rule{position:absolute;height:max(1px,calc(1 * var(--u)));background:var(--tinta)}
+.o2 .rule.l{background:var(--linea)}
+.o2 .rule.w{background:#fff}
+.o2 .sect{position:relative;background:var(--fondo);overflow:clip}
+
+/* Header */
+.o2 .nav{left:calc(562 * var(--u));top:calc(94 * var(--u));display:flex;align-items:center;gap:calc(58 * var(--u));height:calc(24 * var(--u))}
+.o2 .nav .dd{display:flex;align-items:center;gap:calc(8 * var(--u))}
+.o2 .nav .dd img{width:calc(6.93 * var(--u));height:calc(4.5 * var(--u));transform:rotate(180deg)}
+
+/* Botones */
+.o2 .btn{position:absolute;display:flex;align-items:center;justify-content:center;height:calc(56 * var(--u));width:calc(212 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));font-weight:400;white-space:nowrap}
+.o2 .btn.fill{background:var(--tinta);color:#fff}
+.o2 .btn.line{border:1px solid var(--tinta);color:var(--tinta)}
+
+/* 02 Novedades — lista */
+.o2 .fila-n{position:absolute;left:0;width:100%}
+
+/* 03 Colecciones */
+.o2 .campo{position:absolute;top:calc(24 * var(--u));width:calc(334 * var(--u));height:calc(400 * var(--u))}
+.o2 .tapa{position:absolute;top:calc(64 * var(--u));width:calc(212 * var(--u));height:calc(318 * var(--u));object-fit:cover}
+
+/* 05 10 años */
+.o2 .dark{position:absolute;left:0;top:0;width:100%;height:calc(480 * var(--u));background:var(--tinta)}
+.o2 .dark-t{color:#fff}
+
+/* 07 Newsletter */
+.o2 .nl{position:absolute;left:calc(772 * var(--u));top:0;width:calc(578 * var(--u));height:calc(192 * var(--u))}
+.o2 .nl label{position:absolute;left:0;top:calc(24 * var(--u));color:var(--tinta)}
+.o2 .nl input{position:absolute;left:0;top:calc(56 * var(--u));width:calc(334 * var(--u));height:calc(56 * var(--u));border:1px solid var(--tinta);background:#fff;padding:0 calc(16 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));color:var(--tinta);outline:0}
+.o2 .nl input::placeholder{color:var(--sec);opacity:1}
+.o2 .nl input:focus{border-width:2px;padding:0 calc(15 * var(--u))}
+.o2 .nl button{position:absolute;left:calc(366 * var(--u));top:calc(56 * var(--u));width:calc(212 * var(--u));height:calc(56 * var(--u));border:0;background:var(--tinta);color:#fff;font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));display:flex;align-items:center;justify-content:center}
+.o2 .nl .msg{position:absolute;left:calc(8 * var(--u));top:calc(124 * var(--u));width:calc(560 * var(--u));font-size:calc(14 * var(--u));line-height:calc(18 * var(--u));color:#111;display:none}
+.o2 .nl[data-state=error] input{border:2px solid #8a1c1c;padding:0 calc(15 * var(--u))}
+.o2 .nl[data-state=error] .msg{display:block;color:#8a1c1c}
+.o2 .nl[data-state=ok] button{background:#4d4d4d;cursor:default}
+.o2 .nl[data-state=ok] .msg{display:block}
+
+/* Zócalo */
+.o2 .zocalo{height:calc(72 * var(--u));background:var(--tinta);color:#fff;position:relative}

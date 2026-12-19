@@ -1,0 +1,21 @@
+@font-face{font-family:"Rubik";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/rubik-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/rubik-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/rubik-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,p{font:inherit}
+
+/* El lienzo escala con el ancho: 1 unidad (--u) = 1 px del frame de Figma (1512 px) */
+.page{container-type:inline-size;width:100%;max-width:2000px;margin:0 auto}
+.canvas{--u:calc(100cqw / 1512);position:relative;overflow-x:clip}
+.a{position:absolute}
+.nw{white-space:nowrap}
+.sec{position:relative}

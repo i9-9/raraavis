@@ -97,6 +97,15 @@
 .o2 .nov .lista.shift{translate:max(6px,calc(8 * var(--u))) 0}
 .o2 .nov .rule.l{position:absolute;z-index:1}
 
+/* Desplegable Libros (O2) */
+.o2 .nav .dd[aria-expanded=true]{background-size:100% max(1px,calc(1 * var(--u)));color:#000}
+.o2 .nav .dd[aria-expanded=true] img{transform:none}
+.o2 .mcol a,.o2 .mcard{transition:color 160ms ease-out}
+.o2 .mcol a:hover,.o2 .mcard:hover{color:#000;text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .mcard:hover b{text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .mcol a:active,.o2 .mcard:active{color:#000}
+.o2 .mcol a:focus-visible,.o2 .mcard:focus-visible{outline:2px solid #2c2c2c;outline-offset:3px}
+
 /* ---------- Movimiento reducido: estado final, cambios de color instantáneos ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}

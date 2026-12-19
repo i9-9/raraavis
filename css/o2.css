@@ -54,3 +54,17 @@
 
 /* Zócalo */
 .o2 .zocalo{height:calc(72 * var(--u));background:var(--tinta);color:#fff;position:relative}
+
+/* Desplegable Libros */
+.o2 .mega{position:absolute;left:0;top:calc(163 * var(--u));width:100%;height:calc(340 * var(--u));background:#fff;border-bottom:max(1px,calc(1 * var(--u))) solid var(--tinta);z-index:30}
+.o2 .mega[hidden]{display:none}
+.o2 .mcol{position:absolute;top:calc(40 * var(--u));list-style:none;display:flex;flex-direction:column}
+.o2 .mcol.m1{left:calc(40 * var(--u))}.o2 .mcol.m2{left:calc(406 * var(--u))}
+.o2 .mcol a{display:flex;align-items:center;gap:calc(12 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));padding:calc(8 * var(--u)) 0;color:var(--tinta)}
+.o2 .mcol a.mb{font-weight:500}
+.o2 .mcol i{width:calc(12 * var(--u));height:calc(12 * var(--u));display:inline-block;box-shadow:inset 0 0 0 1px #0000001f}
+.o2 .mcard{position:absolute;top:calc(40 * var(--u));width:calc(334 * var(--u));display:block;color:var(--tinta)}
+.o2 .mcard.c1{left:calc(772 * var(--u))}.o2 .mcard.c2{left:calc(1138 * var(--u))}
+.o2 .mcard img{display:block;width:calc(142 * var(--u));height:calc(213 * var(--u));object-fit:cover}
+.o2 .mcard b{display:block;margin-top:calc(16 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));font-weight:500}
+.o2 .mcard .meta{display:block;color:var(--sec)}

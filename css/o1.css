@@ -244,7 +244,7 @@
 .o1 .as .nm{font-size:calc(23 * var(--u));line-height:1.3;letter-spacing:-.01em;margin-top:calc(16 * var(--u))}
 .o1 .as .ds{font-size:calc(14 * var(--u));line-height:1.45;margin-top:calc(8 * var(--u))}
 /* Pie */
-.o1 .foot{height:calc(170 * var(--u))}
+.o1 .foot{height:calc(470 * var(--u))}
 .o1 .foot .h{top:calc(40 * var(--u))}
 .o1 .fsoc{right:calc(18 * var(--u));display:flex;gap:calc(32 * var(--u))}
 .o1 .fsoc a:hover{text-decoration:underline;text-underline-offset:max(4px,calc(6 * var(--u)))}
@@ -258,3 +258,14 @@
 .o1 .mfp img{height:calc(280 * var(--u))!important}
 .o1 .info{top:0;height:calc(697 * var(--u));justify-content:center}
 .o1 .info .btns{margin-top:calc(24 * var(--u))!important;flex:none}
+
+/* Footer: misceláneas (4 columnas iguales sobre el ancho útil de 1476) */
+.o1 .fmisc{left:calc(18 * var(--u));top:calc(152 * var(--u));width:calc(1476 * var(--u));padding-top:calc(24 * var(--u));border-top:max(1px,calc(1 * var(--u))) solid var(--ink2);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(32 * var(--u));font-size:calc(14 * var(--u));line-height:1.5;color:var(--ink2)}
+.o1 .fcol p+p{margin-top:calc(8 * var(--u))}
+.o1 .fk{font-size:calc(14 * var(--u));font-weight:500;color:var(--ink);margin-bottom:calc(16 * var(--u))}
+.o1 .fcol .fk+p{margin-top:0}
+.o1 .flist{list-style:none}
+.o1 .flist li+li{margin-top:calc(4 * var(--u))}
+.o1 .fmut{color:var(--mute)}
+.o1 .fcopy{margin-top:calc(24 * var(--u))!important}
+.o1 .fmisc a:hover,.o1 .fmisc a:focus-visible{text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)))}

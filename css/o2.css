@@ -95,4 +95,10 @@
 .o2 .dbox{background:#f4f4f4}
 .o2 .dl{display:block}
 
-.o2 .nov{margin-top:calc(-24 * var(--u))}
+
+
+/* Novedades: agregar al carrito desde la fila (aparece con hover o foco) */
+.o2 .qa2{z-index:2;height:calc(40 * var(--u));padding:0 calc(12 * var(--u));border:1px solid var(--tinta);background:#fff;color:var(--tinta);font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));opacity:0;transition:opacity 160ms ease-out,background-color 160ms ease-out,color 160ms ease-out}
+.o2 .qa2.show,.o2 .qa2:focus-visible,.o2 .qa2:hover{opacity:1}
+.o2 .qa2:hover{background:var(--tinta);color:#fff}
+@media (hover:none){.o2 .qa2{opacity:1}}

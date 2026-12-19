@@ -2,13 +2,16 @@
 (function () {
   // Filas de Novedades (Opción 2): al pasar sobre la fila, el título se corre 8 px.
   document.querySelectorAll('.o2 .nov').forEach(function (sec) {
-    var rows = sec.querySelectorAll('.rowlink');
-    var titles = sec.querySelectorAll('.lista');
-    rows.forEach(function (row, i) {
-      var t = titles[i];
+    // Cada fila se identifica por data-r; el botón "+ Carrito" de la fila aparece junto con el corrimiento.
+    sec.querySelectorAll('.rowlink').forEach(function (row) {
+      var r = row.dataset.r;
+      var t = sec.querySelector('.lista[data-r="' + r + '"]'), q = sec.querySelector('.qa2[data-r="' + r + '"]');
       if (!t) return;
-      ['mouseenter', 'focus'].forEach(function (ev) { row.addEventListener(ev, function () { t.classList.add('shift'); }); });
-      ['mouseleave', 'blur'].forEach(function (ev) { row.addEventListener(ev, function () { t.classList.remove('shift'); }); });
+      var on = function () { t.classList.add('shift'); if (q) q.classList.add('show'); };
+      var off = function (e) { if (e && e.relatedTarget === q) return; t.classList.remove('shift'); if (q) q.classList.remove('show'); };
+      row.addEventListener('mouseenter', on); row.addEventListener('focus', on);
+      row.addEventListener('mouseleave', off); row.addEventListener('blur', off);
+      if (q) q.addEventListener('mouseleave', function (e) { if (e.relatedTarget !== row) off(); });
     });
   });
 

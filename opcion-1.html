@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rara Avis — Opción 1</title>
-<meta name="claude:search" content="Home de una editorial independiente, propuesta de diseño 1: portada con tapas de libros, novedades, blog, destacados, colecciones, newsletter y autorxs. Colores vivos verde lima y rosa, tipografía grande.">
+<meta name="claude:search" content="Home de una editorial independiente, propuesta de diseño 1: portada con tapas de libros, novedades, blog, destacados, colecciones, newsletter y carrusel de autorxs; carrito lateral. Colores vivos verde lima y rosa, tipografía grande.">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/o1.css">
 <link rel="stylesheet" href="css/states.css">
 <link rel="stylesheet" href="css/splash.css">
+<link rel="stylesheet" href="css/cart.css">
 </head>
 <body>
 <div class="page">
@@ -20,55 +21,69 @@
     <nav class="a nav">
       <a href="#">Libros</a><a href="#">Autorxs</a><a href="#">Colecciones</a><a href="#">Blog</a><a href="#">Editorial</a><a href="#">Distribucion</a><a href="#">Contacto</a>
     </nav>
-    <div class="a acct"><a href="#">Mi&nbsp;cuenta&nbsp;</a><a href="#">Carrito(0)</a></div>
+    <div class="a acct"><a href="#">Mi&nbsp;cuenta&nbsp;</a><a href="#" data-cart-count data-fmt="Carrito(%)">Carrito(0)</a></div>
   </header>
 
   <!-- Hero -->
   <img class="hero" src="img/hero-o1.webp" alt="" width="1994" height="789">
 
   <!-- Novedades -->
-  <section class="sec" style="height:calc(529 * var(--u))">
+  <section class="sec" style="height:calc(839 * var(--u))">
     <h2 class="a h nw" style="left:calc(12.44 * var(--u));top:calc(18.89 * var(--u))">Novedades</h2>
     <a class="a h nw" href="#" style="left:calc(1320.98 * var(--u));top:calc(19.89 * var(--u))">Ver todo</a>
-    <div class="a" style="left:calc(15 * var(--u));top:calc(84.42 * var(--u));width:calc(1479 * var(--u));height:calc(426 * var(--u))">
 
-      <article class="card" style="left:0;width:calc(355.77 * var(--u))">
-        <a class="cl" href="#" aria-label="Estos son los huesos"></a>
-        <div class="pic" style="left:calc(1.33 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/tapa-estos-son-los-huesos.webp" alt="Estos son los huesos" style="width:calc(194.8 * var(--u));height:calc(291.78 * var(--u));left:calc(50% - calc(0.4 * var(--u)))"></div>
-        <p class="tg t">ESTOS SON LOS HUESOS<br>Laura Sbdar</p><p class="tg g">NOVELA</p><p class="tg y">2022</p><p class="tg p">$100.000</p>
+    <!-- micro ficha: último título (preventa) -->
+    <div class="mf">
+      <a class="mfp" href="#" aria-label="Producir la muerte y la vida en Palestina"><img class="cover sh" src="img/libros/producir-la-muerte-y-la-vida-en-palestin.webp" alt="Producir la muerte y la vida en Palestina" style="width:calc(159.36 * var(--u));height:calc(244 * var(--u))"></a>
+      <div class="mft">
+        <p class="mfk">PREVENTA EXCLUSIVA · COLECCIÓN ENSAYO</p>
+        <h3 class="mfh">PRODUCIR LA MUERTE Y LA VIDA EN PALESTINA</h3>
+        <p class="mfa av">Tithi Bhattacharya y Susan Ferguson</p>
+        <p class="mfd av">No existe, en nuestro mundo actual, acontecimiento más brutal e inadmisible que la ocupación genocida de Gaza. Lejos del morbo y la superficialidad, este libro presenta un estudio detallado y ampliamente documentado en torno a las lógicas y prácticas sistemáticas que conforman la ingeniería colonial israelí.</p>
+        <p class="mfi av">ISBN 978-631-90091-8-7 · 260 páginas · <b>$ 32.000</b></p>
+        <div class="mfb"><a class="btn buy" href="#" data-add="producir-la-muerte-y-la-vida-en-palestin">Comprar</a><a class="btn cart" href="#" data-add="producir-la-muerte-y-la-vida-en-palestin">Agregar al carrito</a></div>
+      </div>
+    </div>
+    <div class="a" style="left:calc(15 * var(--u));top:calc(394.42 * var(--u));width:calc(1479 * var(--u));height:calc(426 * var(--u))">
+
+      <article class="card" style="left:calc(0 * var(--u));width:calc(355.77 * var(--u))">
+        <a class="cl" href="#" aria-label="Un secreto sucio"></a>
+        <div class="pic" style="left:calc(1 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/libros/un-secreto-sucio.webp" alt="Un secreto sucio" style="width:calc(194.67 * var(--u));height:calc(292 * var(--u))"><button class="qa" type="button" data-add="un-secreto-sucio" aria-label="Agregar Un secreto sucio al carrito">+ Carrito</button></div>
+        <p class="tg t">UN SECRETO SUCIO<br>Ariel Farace</p><p class="tg g">DRAMATURGIA</p><p class="tg y">GALLINERO</p><p class="tg p">$ 20.000</p>
       </article>
 
       <article class="card" style="left:calc(375 * var(--u));width:calc(356.77 * var(--u))">
         <a class="cl" href="#" aria-label="Derecho de nacimiento"></a>
-        <div class="pic" style="left:calc(2 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/tapa-derecho-de-nacimiento.webp" alt="Derecho de nacimiento" style="width:calc(190.6 * var(--u));height:calc(295.8 * var(--u));left:calc(50% - calc(0.5 * var(--u)))"></div>
-        <p class="tg t">DERECHO DE NACIMIENTO<br>Camila Barón</p><p class="tg g">NOVELA</p><p class="tg y">2022</p><p class="tg p">$100.000</p>
+        <div class="pic" style="left:calc(1 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/libros/derecho-de-nacimiento.webp" alt="Derecho de nacimiento" style="width:calc(188.28 * var(--u));height:calc(292 * var(--u))"><button class="qa" type="button" data-add="derecho-de-nacimiento" aria-label="Agregar Derecho de nacimiento al carrito">+ Carrito</button></div>
+        <p class="tg t">DERECHO DE NACIMIENTO<br>Camila Baron</p><p class="tg g">CRÓNICA</p><p class="tg y">RARA AVIS</p><p class="tg p">$ 26.000</p>
       </article>
 
       <article class="card" style="left:calc(750 * var(--u));width:calc(355.77 * var(--u))">
-        <a class="cl" href="#" aria-label="Cuadernos"></a>
-        <div class="pic" style="left:calc(1 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/tapa-cuadernos.webp" alt="Cuadernos" style="width:calc(181.37 * var(--u));height:calc(292.24 * var(--u));left:calc(50% - calc(1 * var(--u)));top:calc(50% - calc(4.75 * var(--u)))"></div>
-        <p class="tg t">CUADERNOS<br>Vaslav Nijinsky</p><p class="tg g">ENSAYO</p><p class="tg y">2022</p><p class="tg p">$100.000</p>
+        <a class="cl" href="#" aria-label="Correspondencia erótica"></a>
+        <div class="pic" style="left:calc(1 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/libros/correspondencia-erotica.webp" alt="Correspondencia erótica" style="width:calc(190.1 * var(--u));height:calc(292 * var(--u))"><button class="qa" type="button" data-add="correspondencia-erotica" aria-label="Agregar Correspondencia erótica al carrito">+ Carrito</button></div>
+        <p class="tg t">CORRESPONDENCIA ERÓTICA<br>Virginia Woolf y Vita Sackville-West</p><p class="tg g">EPISTOLAR</p><p class="tg y">RARA AVIS</p><p class="tg p">$ 26.000</p>
       </article>
 
       <article class="card" style="left:calc(1126 * var(--u));width:calc(355.89 * var(--u))">
-        <a class="cl" href="#" aria-label="Correspondencia erótica"></a>
-        <div class="pic" style="left:calc(1 * var(--u));width:calc(352 * var(--u))"><img class="cover sh" src="img/tapa-correspondencia-erotica.webp" alt="Correspondencia erótica" style="width:calc(189.97 * var(--u));height:calc(291.74 * var(--u));left:calc(50% - calc(3.5 * var(--u)));top:calc(50% - calc(4.5 * var(--u)))"></div>
-        <p class="tg t">Correspondencia erótica<br>Virginia Woolf &amp; Vita Sackville-West</p><p class="tg g" style="right:calc(1 * var(--u))">NOVELA</p><p class="tg y" style="top:calc(389.35 * var(--u))">2022</p><p class="tg p">$100.000</p>
+        <a class="cl" href="#" aria-label="Cuadernos"></a>
+        <div class="pic" style="left:calc(1 * var(--u));width:calc(353 * var(--u))"><img class="cover sh" src="img/libros/cuadernos.webp" alt="Cuadernos" style="width:calc(181.28 * var(--u));height:calc(292 * var(--u))"><button class="qa" type="button" data-add="cuadernos" aria-label="Agregar Cuadernos al carrito">+ Carrito</button></div>
+        <p class="tg t">CUADERNOS<br>Váslav Nijinsky</p><p class="tg g">INCLASIFICABLE</p><p class="tg y">RARA AVIS</p><p class="tg p">$ 29.000</p>
       </article>
 
     </div>
   </section>
 
   <!-- Blog -->
-  <section class="sec" style="height:calc(749 * var(--u))">
+  <section class="sec" style="height:calc(845 * var(--u))">
     <h2 class="a h nw" style="left:calc(12.63 * var(--u));top:calc(18.86 * var(--u))">Blog</h2>
     <a class="a h nw" href="#" style="left:calc(1318.13 * var(--u));top:calc(18.65 * var(--u))">Ver todo</a>
-    <div class="a" style="left:calc(19.36 * var(--u));top:calc(95.15 * var(--u));width:calc(1478 * var(--u));height:calc(635.42 * var(--u))">
+    <a class="a pinb" href="#" style="left:calc(18 * var(--u));top:calc(92 * var(--u))"><span class="pk">FIJADA · 10 AÑOS</span><b>Rara Avis cumple 10 años en 2027</b><span class="pg">Leer más</span></a>
+    <div class="a" style="left:calc(19.36 * var(--u));top:calc(191.15 * var(--u));width:calc(1478 * var(--u));height:calc(635.42 * var(--u))">
 
       <article class="post" style="left:0">
         <div class="pic" style="left:calc(1.34 * var(--u))">
           <img src="img/blog-presentacion.webp" alt="" style="width:calc(477 * var(--u));height:calc(636 * var(--u));left:50%;top:calc(50% - calc(27.2 * var(--u)));transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Evento</div>
+          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Colección Ensayo</div>
         </div>
         <p class="date" style="left:calc(10.64 * var(--u))">22 junio, 2026</p>
         <h3 class="ttl" style="left:calc(10.64 * var(--u))">Presentación de “Generar parentesco, no población.”</h3>
@@ -79,9 +94,9 @@
       <article class="post" style="left:calc(496.09 * var(--u))">
         <div class="pic" style="left:calc(2.25 * var(--u))">
           <img src="img/blog-que-me-estas-haciendo.webp" alt="" style="width:calc(715.5 * var(--u));height:calc(477 * var(--u));left:calc(50% + calc(107.07 * var(--u)));top:calc(50% - calc(17.22 * var(--u)));transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Opinión</div>
+          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Colección Rara Avis</div>
         </div>
-        <p class="date" style="left:calc(10.55 * var(--u))">14 de mayo, 2026</p>
+        <p class="date" style="left:calc(10.55 * var(--u))">14 mayo, 2026</p>
         <h3 class="ttl" style="left:calc(10.55 * var(--u))">¿Qué me estás haciendo?</h3>
         <div class="rule" style="left:calc(10.55 * var(--u));width:calc(467.79 * var(--u))"></div>
         <p class="by" style="left:calc(10.55 * var(--u))">Anshi</p><a class="more" href="#" style="top:calc(609.42 * var(--u))">Leer más</a>
@@ -90,9 +105,9 @@
       <article class="post" style="left:calc(998.77 * var(--u))">
         <div class="pic" style="left:0">
           <img src="img/blog-dictadura.webp" alt="" style="width:calc(477 * var(--u));height:calc(596.21 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.13 * var(--u));width:calc(477 * var(--u))">Efeméride</div>
+          <div class="bar soft" style="left:calc(-0.13 * var(--u));width:calc(477 * var(--u))">Blog</div>
         </div>
-        <p class="date" style="left:calc(10 * var(--u))">23 de marzo, 2026</p>
+        <p class="date" style="left:calc(10 * var(--u))">23 marzo, 2026</p>
         <h3 class="ttl" style="left:calc(10 * var(--u))">A 50 años de la útima dictadura</h3>
         <div class="rule" style="left:calc(10.58 * var(--u));width:calc(467.76 * var(--u));top:calc(588.07 * var(--u))"></div>
         <p class="by" style="left:calc(10 * var(--u))">Anshi</p><a class="more" href="#" style="top:calc(609.42 * var(--u))">Leer más</a>
@@ -108,28 +123,32 @@
     <div class="a" style="left:calc(18.89 * var(--u));top:calc(95 * var(--u));width:calc(1472 * var(--u));height:calc(483 * var(--u))">
 
       <div class="pic" style="left:calc(1.06 * var(--u));top:calc(-0.42 * var(--u));width:calc(353 * var(--u))">
-        <img class="cover sh" src="img/tapa-las-gemelas.webp" alt="Las gemelas, el sueño" style="width:calc(192.96 * var(--u));height:calc(296.73 * var(--u))">
-        <div class="bar lime">Preventa</div>
+        <img class="cover sh" src="img/libros/ni-bosque-ni-sonido.webp" alt="Ni bosque ni sonido" style="width:calc(189.8 * var(--u));height:calc(292 * var(--u))">
+        <div class="bar lime">Colección Rara Avis</div>
+        <button class="qa" type="button" data-add="ni-bosque-ni-sonido" aria-label="Agregar Ni bosque ni sonido al carrito">+ Carrito</button>
       </div>
-      <p class="tg t" style="left:calc(11.06 * var(--u));top:calc(371.93 * var(--u))">LAS GEMELAS, EL SUEÑO<br>Diana Bellessi y Ursula K. Le Guin</p><p class="tg g" style="left:calc(305.49 * var(--u));right:auto;top:calc(371.93 * var(--u))">NOVELA</p><p class="tg y" style="left:calc(323.61 * var(--u));right:auto;top:calc(386.93 * var(--u))">2022</p><p class="tg p" style="left:calc(11.06 * var(--u));top:calc(470 * var(--u))">$100.000</p>
+      <p class="tg t" style="left:calc(11.06 * var(--u));top:calc(371.93 * var(--u))">NI BOSQUE NI SONIDO<br>Mariana Gardella</p><p class="tg g" style="left:auto;right:calc(1127.94 * var(--u));top:calc(371.93 * var(--u))">POESÍA</p><p class="tg y" style="left:auto;right:calc(1127.94 * var(--u));top:calc(386.93 * var(--u))">2026</p><p class="tg p" style="left:calc(11.06 * var(--u));top:calc(470 * var(--u))">$ 29.000</p>
 
       <div class="pic" style="left:calc(373.5 * var(--u));top:calc(-0.42 * var(--u));width:calc(353 * var(--u))">
-        <img class="cover sh" src="img/tapa-la-espada-de-pasto.webp" alt="La espada de pasto" style="width:calc(199.01 * var(--u));height:calc(297.81 * var(--u));left:calc(75.5 * var(--u));top:calc(33.27 * var(--u));transform:none">
-        <div class="bar lime" style="left:calc(-0.44 * var(--u))">Preventa</div>
+        <img class="cover sh" src="img/libros/las-gemelas-el-sueno.webp" alt="Las Gemelas, El Sueño" style="width:calc(189.8 * var(--u));height:calc(292 * var(--u))">
+        <div class="bar lime">Colección Rara Avis</div>
+        <button class="qa" type="button" data-add="las-gemelas-el-sueno" aria-label="Agregar Las Gemelas, El Sueño al carrito">+ Carrito</button>
       </div>
-      <p class="tg t" style="left:calc(383.06 * var(--u));top:calc(371.93 * var(--u))">LA ESPADA DE PASTO<br>Ignacio Bartolone</p><p class="tg g" style="left:calc(678.27 * var(--u));right:auto;top:calc(371.93 * var(--u))">NOVELA</p><p class="tg y" style="left:calc(696.39 * var(--u));right:auto;top:calc(386.93 * var(--u))">2022</p><p class="tg p" style="left:calc(384.4 * var(--u));top:calc(470 * var(--u))">$100.000</p>
+      <p class="tg t" style="left:calc(383.50 * var(--u));top:calc(371.93 * var(--u))">LAS GEMELAS, EL SUEÑO<br>Diana Bellessi y Ursula K. Le Guin</p><p class="tg g" style="left:auto;right:calc(755.50 * var(--u));top:calc(371.93 * var(--u))">POESÍA</p><p class="tg y" style="left:auto;right:calc(755.50 * var(--u));top:calc(386.93 * var(--u))">2025</p><p class="tg p" style="left:calc(383.50 * var(--u));top:calc(470 * var(--u))">$ 38.000</p>
 
       <div class="pic" style="left:calc(745.27 * var(--u));top:calc(-0.42 * var(--u));width:calc(353 * var(--u))">
-        <img class="cover sh" src="img/tapa-generar-parentesco.webp" alt="Generar parentesco, no población" style="width:calc(193.81 * var(--u));height:calc(296.73 * var(--u))">
-        <div class="bar lime" style="left:calc(-0.21 * var(--u))">Preventa</div>
+        <img class="cover sh" src="img/libros/generar-parentesco-no-poblacion.webp" alt="Generar parentesco, no población" style="width:calc(190.71 * var(--u));height:calc(292 * var(--u))">
+        <div class="bar lime">Colección Ensayo</div>
+        <button class="qa" type="button" data-add="generar-parentesco-no-poblacion" aria-label="Agregar Generar parentesco, no población al carrito">+ Carrito</button>
       </div>
-      <p class="tg t" style="left:calc(754.93 * var(--u));top:calc(371.93 * var(--u))">GENERAR PARENTESCO, NO POBLACION<br>Donna J. haraway y Adele Clarke</p><p class="tg g" style="left:calc(1050.04 * var(--u));right:auto;top:calc(371.93 * var(--u))">NOVELA</p><p class="tg y" style="left:calc(1068.16 * var(--u));right:auto;top:calc(386.93 * var(--u))">2022</p><p class="tg p" style="left:calc(756.26 * var(--u));top:calc(470 * var(--u))">$100.000</p>
+      <p class="tg t" style="left:calc(755.27 * var(--u));top:calc(371.93 * var(--u))">GENERAR PARENTESCO, NO POBLACIÓN<br>Donna J. Haraway y otrxs</p><p class="tg g" style="left:auto;right:calc(383.73 * var(--u));top:calc(371.93 * var(--u))"></p><p class="tg y" style="left:auto;right:calc(383.73 * var(--u));top:calc(386.93 * var(--u))">2025</p><p class="tg p" style="left:calc(755.27 * var(--u));top:calc(470 * var(--u))">$ 33.000</p>
 
-      <div class="pic" style="left:calc(1117.04 * var(--u));top:calc(-0.42 * var(--u));width:calc(352 * var(--u))">
-        <img class="cover" src="img/tapa-cristales-tejidos.webp" alt="Cristales, tejidos y campos" style="width:calc(192.98 * var(--u));height:calc(296.72 * var(--u));top:calc(50% + calc(0.7 * var(--u)))">
-        <div class="bar lime" style="left:calc(0.02 * var(--u));width:calc(353 * var(--u))">Preventa</div>
+      <div class="pic" style="left:calc(1117.04 * var(--u));top:calc(-0.42 * var(--u));width:calc(353 * var(--u))">
+        <img class="cover sh" src="img/libros/la-teoria-de-la-bolsa-de-la-ficcion.webp" alt="La teoría de la bolsa de la ficción" style="width:calc(197.34 * var(--u));height:calc(292 * var(--u))">
+        <div class="bar lime">Colección Ensayo</div>
+        <button class="qa" type="button" data-add="la-teoria-de-la-bolsa-de-la-ficcion" aria-label="Agregar La teoría de la bolsa de la ficción al carrito">+ Carrito</button>
       </div>
-      <p class="tg t" style="left:calc(1116.04 * var(--u));top:calc(371.93 * var(--u))">CRISTALES, TEJIDOS Y CAMPOS<br>Donna J. Haraway</p><p class="tg g" style="left:calc(1419.04 * var(--u));right:auto;top:calc(371.93 * var(--u))">NOVELA</p><p class="tg y" style="left:calc(1437.16 * var(--u));right:auto;top:calc(386.93 * var(--u))">2022</p><p class="tg p" style="left:calc(1117.38 * var(--u));top:calc(470 * var(--u))">$100.000</p>
+      <p class="tg t" style="left:calc(1127.04 * var(--u));top:calc(371.93 * var(--u))">LA TEORÍA DE LA BOLSA DE LA FICCIÓN<br>Ursula K. Le Guin</p><p class="tg g" style="left:auto;right:calc(11.96 * var(--u));top:calc(371.93 * var(--u))">ENSAYO</p><p class="tg y" style="left:auto;right:calc(11.96 * var(--u));top:calc(386.93 * var(--u))"></p><p class="tg p" style="left:calc(1127.04 * var(--u));top:calc(470 * var(--u))">$ 21.000</p>
 
     </div>
   </section>
@@ -148,9 +167,9 @@
     <div class="limebar"></div>
     <div class="info">
       <h2 class="ft">LAS GEMELAS, EL SUEÑO</h2>
-      <p class="fa">Diana Bellessi y Ursula K. Le Guin</p>
-      <p class="fs av">Entre 1969 y 1975, Bellessi recorrió a pie el continente americano y llegó a Estados Unidos sabiendo apenas una canción de Bob Dylan en inglés, idioma que aprendió con compañeras obreras de una fábrica y libros de gramática. Ese es el mito de origen de la poeta-traductora, que años después traería al español a poetas estadounidenses como Muriel Rukeyser, Adrienne Rich y June Jordan. De ese recorrido nace el vínculo con Le Guin: una correspondencia que duró tres décadas e incluyó tres encuentros.</p>
-      <div class="btns"><a class="btn buy" href="#">Comprar</a><a class="btn cart" href="#">Agregar al carrito</a></div>
+      <p class="fa">Diana Bellessi y Ursula K. Le Guin · <b class="m5">$ 38.000</b></p>
+      <p class="fs av">Entre 1969 y 1975, Diana Bellessi recorrió a pie el continente americano. Llegó a Estados Unidos sabiendo apenas una canción de Bob Dylan en inglés, idioma que aprendió gracias a sus compañeras obreras de una fábrica y a algunos libros de gramática. Este es el mito de origen de la poeta-traductora, quien pocos años más tarde traería al español las voces de mujeres poetas estadounidenses como Muriel Rukeyser, Adrienne Rich y June Jordan.</p>
+      <div class="btns"><a class="btn buy" href="#" data-add="las-gemelas-el-sueno">Comprar</a><a class="btn cart" href="#" data-add="las-gemelas-el-sueno">Agregar al carrito</a></div>
     </div>
   </section>
 
@@ -166,7 +185,7 @@
 
       <article class="blk" style="left:calc(498 * var(--u));top:calc(0.15 * var(--u))">
         <div class="pic" style="left:0;top:calc(0.27 * var(--u))"><img src="img/tapa-ensayo.webp" alt="" style="width:calc(245.44 * var(--u));height:calc(376.05 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt" style="top:calc(493.56 * var(--u))"><span class="nm">Ensayo</span><span class="ds av">Enfocada en la traducción y edición de textos de ensayo, principalmente filosóficos, de política, metafísica, feminismo y estética.</span></div>
+        <div class="txt" style="top:calc(493.56 * var(--u))"><span class="nm">Ensayo</span><span class="ds av">Enfocada en la traducción y edición de textos ensayísticos y filosóficos (política, metafísica, feminismo, estética, tecnociencia).</span></div>
       </article>
 
       <article class="blk" style="left:calc(997.1 * var(--u));top:calc(0.42 * var(--u))">
@@ -190,34 +209,61 @@
   </section>
 
   <!-- Autorxs -->
-  <section class="sec" style="height:calc(815.28 * var(--u))">
+  <section class="sec aslider" style="height:calc(700 * var(--u))" aria-roledescription="carrusel" aria-label="Autorxs">
     <h2 class="a h nw" style="left:calc(18 * var(--u));top:calc(16 * var(--u))">Autorxs</h2>
-    <div class="a" style="left:calc(18 * var(--u));top:calc(93 * var(--u));width:calc(1476 * var(--u));height:calc(706.29 * var(--u))">
-
-      <article class="blk" style="left:0">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img src="img/autor-farace.webp" alt="Ariel Farace" style="width:calc(779.08 * var(--u));height:calc(519.45 * var(--u));left:calc(50% + calc(14.9 * var(--u)));top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Ariel Farace</span><span class="ds">Dramaturgo, director y docente de dramaturgia nacido en Lanús en 1982. Estudió dramaturgia en la Escuela Metropolitana de Arte Dramático y Letras en la UBA. Entre 2017 y 2018 fue curador en el Teatro Nacional Cervantes y creó la editorial Libros Drama. Su escritura, poética y musical, busca salirse de las reglas del teatro convencional. En Gallinero publicó Un secreto sucio.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(498.34 * var(--u))">
-        <div class="pic" style="left:0"><img src="img/autor-bellessi.webp" alt="Diana Bellessi" style="width:calc(485.26 * var(--u));height:calc(727.89 * var(--u));left:calc(-4.13 * var(--u));top:calc(-81.58 * var(--u))"></div>
-        <div class="txt"><span class="nm">Diana Bellessi</span><span class="ds">Poeta argentina nacida en Zavalla, Santa Fe, en 1946. Estudió filosofía en la Universidad Nacional del Litoral. Entre 1969 y 1975 recorrió a pie el continente latinoamericano. Rara Avis publica Las Gemelas, El Sueño / The Twins, The Dream, un libro de culto en edición bilingüe, corregida y ampliada, escrito junto con Ursula K. Le Guin.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(997.43 * var(--u))">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img src="img/autor-haraway.webp" alt="Donna J. Haraway" style="width:calc(624.58 * var(--u));height:calc(648.97 * var(--u));left:calc(50% - calc(72.45 * var(--u)));top:calc(50% + calc(69.59 * var(--u)));transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Donna J. Haraway</span><span class="ds">Nació en Denver, Colorado, en 1944, y es profesora del programa de Historia de la Conciencia en la Universidad de California, Santa Cruz. Es una de las figuras centrales del feminismo y los estudios de la ciencia. En el catálogo de Rara Avis está Generar parentesco, no población, el volumen que editó junto con Adele Clarke.</span></div>
-      </article>
-
+    <div class="a actl" style="right:calc(18 * var(--u));top:calc(24 * var(--u))">
+      <span class="acount" aria-live="polite">1–4 de 36</span>
+      <button type="button" class="aprev" aria-label="Autorxs anteriores">←</button>
+      <button type="button" class="anext" aria-label="Autorxs siguientes">→</button>
+    </div>
+    <div class="a aview" style="left:calc(18 * var(--u));top:calc(93 * var(--u));width:calc(1476 * var(--u))" tabindex="0">
+      <ul class="atrack">
+        <li class="as"><a href="#"><img src="img/autorxs/cinzia-arruzza.webp" alt="" loading="lazy"><span class="nm">Cinzia Arruzza</span><span class="ds">Es profesora de filosofìa en la New School for Social Research de Nueva York. Entre sus publicaciones pueden citarse Las sin parte. Matrimonios y divorcios entre feminismo y marxismo (2013) y A Wolf in the City.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/camila-baron.webp" alt="" loading="lazy"><span class="nm">Camila Baron</span><span class="ds">Es economista de profesión, docente y periodista de oficio. Cursó estudios de grado en la Universidad de Buenos Aires y posgrado en la Universidad Nacional de San Martín. Enseña Teoría económica clásica en la Universidad Nacional de Lanús.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/ignacio-bartolone.webp" alt="" loading="lazy"><span class="nm">Ignacio Bartolone</span><span class="ds">Es dramaturgo y director, egresado de la Escuela Metropolitana de Arte Dramático. Se formó en los talleres de Mauricio Kartún, Alejandro Tantanian y Alejandro Acobino, entre otros. Desde el estreno en 2011 de su primera obra Turbia, su producción no ha cesado.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/diana-bellessi.webp" alt="" loading="lazy"><span class="nm">Diana Bellessi</span><span class="ds">Poeta, escritora y traductora. Estudió Filosofía en la Universidad Nacional del Litoral. Recorrió a pie el continente americano. Su obra, amplísima, ha sido intensamente publicada, leída y estudiada en al menos ocho idiomas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/ruha-benjamin.webp" alt="" loading="lazy"><span class="nm">Ruha Benjamin</span><span class="ds">Académica, escritora y educadora transdisciplinaria. Actualmente se desempeña como profesora de Estudios Afroamericanos en la Universidad de Princeton y es directora fundadora del laboratorio Ida B.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/tithi-bhattacharya.webp" alt="" loading="lazy"><span class="nm">Tithi Bhattacharya</span><span class="ds">Es profesora de Historia del Sur de Asia en la Universidad de Purdue, en West Lafayette, Indiana. Es autora de The Sentinels of Culture: Class, Education, and the Colonial Intellectual in Bengal (Oxford University Press, 2005) y editora del estudio, ya considerado un clásico, Social Reproduction Theory: Remapping Class, Recentering Oppression (Pluto Press, 2017).</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/franco-calluso.webp" alt="" loading="lazy"><span class="nm">Franco Calluso</span><span class="ds">En Rara Avis: Shinigami.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/margaret-cavendish.webp" alt="" loading="lazy"><span class="nm">Margaret Cavendish</span><span class="ds">Margaret Cavendish, Duquesa de Newcastle, nació en 1623 en Colcester, Inglaterra. Su origen aristocrático le permitió aprender a leer y escribir, aunque se le privó de una formación en letras clásicas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/mariana-chaud.webp" alt="" loading="lazy"><span class="nm">Mariana Chaud</span><span class="ds">Es actriz, autora y directora teatral y artista de variedades. Estudió literatura en la Universidad de Buenos Aires y se formó en teatro con Javier Daulte, Nora Moseinco, Ricardo Bartís y Pompeyo Audivert entre otros.</span></a></li>
+        <li class="as"><a href="#"><span class="noimg" aria-hidden="true"></span><span class="nm">Julia Cisneros</span><span class="ds">Nació en Río Cuarto, Córdoba, en 1988. Es licenciada en Letras Modernas (UNC), técnica superior en Artes Visuales (UNC), profesora en Letras (UNLP) y magíster en Estética y Teoría del Arte (UNLP).</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/alan-courtis.webp" alt="" loading="lazy"><span class="nm">Alan Courtis</span><span class="ds">Es músico/artista sonoro y licenciado en Ciencias de la Comunicación (UBA). Es uno de los fundadores del grupo Reynols. Se desempeñó como docente en conservatorios y universidades nacionales, en la Fundación de Artistas Discapacitados y en la Audiovigoteca del CAEV.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/nosis-de-locri.webp" alt="" loading="lazy"><span class="nm">Nosis de Locri</span><span class="ds">Considerada una heredera de Safo de Lesbos, Nosis de Locri fue una de las primeras mujeres en reconocerse a sí misma como poeta y en hacer del cuerpo y el deseo de las mujeres tema de la poesía. Como poeta, Nosis era una observadora.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/mag-de-santo.webp" alt="" loading="lazy"><span class="nm">Mag De Santo</span><span class="ds">En Rara Avis: Teoría de las aguas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/federico-fahsbender.webp" alt="" loading="lazy"><span class="nm">Federico Fahsbender</span><span class="ds">Es editor de la sección Crimen y Justicia de Infobae y docente de la Maestría en Criminología de la Universidad Nacional de Lomas de Zamora. Columnista de programas como América Noticias y Gente Sexy en FM Blue.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/ariel-farace.webp" alt="" loading="lazy"><span class="nm">Ariel Farace</span><span class="ds">Ariel Farace nació en Villa Diamante en 1982. Escribe, actúa y dirige teatro. Publicó las obras Reptilis ballare (2003), S/T (2006), Inés, los galgos (2007), Pájaros jóvenes (2007), Luisa se estrella contra su casa (2012), Din (2013), Ulises no sabe contar (2014), Constanza muere (2017), además de ensayos, diarios y poemas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/susan-ferguson.webp" alt="" loading="lazy"><span class="nm">Susan Ferguson</span><span class="ds">Susan Ferguson es profesora asociada emérita de la Universidad Wilfrid Laurier, en Ontario, e investigadora afiliada a la Universidad de Houston, en Texas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/nancy-fraser.webp" alt="" loading="lazy"><span class="nm">Nancy Fraser</span><span class="ds">En Rara Avis: Feminismo para el 99%.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/mariana-gardella.webp" alt="" loading="lazy"><span class="nm">Mariana Gardella</span><span class="ds">Mariana Gardella (Ciudad Autónoma de Buenos Aires, 1988) escribe, traduce y trabaja en la recuperación de los textos de antiguas poetas y filósofas. Es la autora de dos ensayos: Besada por Cipris: un libro de poemas de Nosis de Locri (2021) y Las griegas: poetas, oradoras y filósofas (2022).</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/donna-j-haraway.webp" alt="" loading="lazy"><span class="nm">Donna J. Haraway</span><span class="ds">Profesora emérita en la cátedra de Historia de la Conciencia en la Universidad de Santa Cruz, fue la primera profesora titular en la primera cátedra de teoría feminista de los Estados Unidos, en la Universidad de Hawai.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/yu-ling-huang.webp" alt="" loading="lazy"><span class="nm">Yu-Ling Huang</span><span class="ds">Profesora asociada en el Departamento de Humanidades y Medicina Social de la Facultad de Medicina, Universidad Nacional Cheng Kung (Taiwán); Investigadora asociada en el Centro de Estudios de Medicina, Ciencia y Tecnología y en el Centro de Estudios de Género y Mujer .</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/giuliana-kiersz.webp" alt="" loading="lazy"><span class="nm">Giuliana Kiersz</span><span class="ds">En Rara Avis: Luces blancas intermitentes.</span></a></li>
+        <li class="as"><a href="#"><span class="noimg" aria-hidden="true"></span><span class="nm">Julio Lamilla</span><span class="ds">Es licenciado en Artes (Universidad de Playa Ancha) y magíster en Lenguajes Artísticos Combinados. Como docente ha dictado clases y seminarios (UNA, UNLP). Como voluntario del CAEV, colabora en proyectos de edición, curaduría, creación e investigación.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/ursula-k-le-guin.webp" alt="" loading="lazy"><span class="nm">Ursula K. Le Guin</span><span class="ds">Escritora de ficción, poeta y ensayista, publicó veintiún novelas, más de un centenar de relatos, así como numerosas obras de literatura infantil, ensayos y traducciones a lo largo de casi siete décadas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/rosa-luxemburgo.webp" alt="" loading="lazy"><span class="nm">Rosa Luxemburgo</span><span class="ds">En Rara Avis: Vivo más feliz en la tormenta.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/m-murphy.webp" alt="" loading="lazy"><span class="nm">M. Murphy</span><span class="ds">M. Murphy es profesorx en la Escuela de Medioambiente y en el Instituto de Estudios de la Mujer y de Género de la Universidad de Toronto y titular de la Cátedra de Investigación de Canadá en Estudios de Ciencia y Tecnología y en Justicia de Datos Ambientales, y miembro de la Royal Society of Canada.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/friedrich-nietzsche.webp" alt="" loading="lazy"><span class="nm">Friedrich Nietzsche</span><span class="ds">fue un filósofo, poeta, músico y filólogo alemán del siglo XIX, considerado uno de los filósofos más importantes de la filosofía occidental, cuya obra ha ejercido una profunda influencia tanto en la historia como en la cultura occidental.​ Nietzsche escribió sobre temas tan diversos como el arte, la filología, la historia, la religión, la ciencia o la tragedia.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/vaslav-nijinsky.webp" alt="" loading="lazy"><span class="nm">Váslav Nijinsky</span><span class="ds">Hijo de una familia de origen polaco compuesta por padres y hermanos bailarines de ballet, Nijinsky se inició en el estudio y la práctica de la danza desde muy pequeño.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/victoria-ocampo.webp" alt="" loading="lazy"><span class="nm">Victoria Ocampo</span><span class="ds">Ramona Victoria Epifanía Rufina Ocampo fue una escritora, intelectual, ensayista, traductora, editora, filántropa y mecenas argentina. Publicó libros como La laguna de los nenúfares (1926), diez tomos de Testimonios y Tagore en las barrancas de San Isidro (1961).</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/eugenia-perez-tomas.webp" alt="" loading="lazy"><span class="nm">Eugenia Pérez Tómas</span><span class="ds">Nació el 6 de enero en la ciudad de Buenos Aires. Escritora, directora teatral y docente. Realizó el curso de Dramaturgia en la Escuela Metropolitána de Arte (EMAD), se formó en artes escénicas en la Universidad Nacional de las Artes (UNA) y con el dramaturgo Ariel Farace.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/gael-policano-rossi.webp" alt="" loading="lazy"><span class="nm">Gael Policano Rossi</span><span class="ds">En Rara Avis: Liturgia.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/duen-sacchi.webp" alt="" loading="lazy"><span class="nm">Duen Sacchi</span><span class="ds">Creció en Aguaray, Gran Chaco. Es artista y escritor. Su trabajo tensiona las relaciones entre escritura, dibujo, grabado y reproducción desde una perspectiva anti colonial, anti racista y trans feminista.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/vita-sackville-west.webp" alt="" loading="lazy"><span class="nm">Vita Sackville-West</span><span class="ds">Victoria Mary Sackville-West nació en Knole, condado de Kent, en el seno de la aristocracia inglesa. Fue escritora de ficción, poeta, biógrafa y jardinera. Se casó con el excéntrico diplomático Harold Nicholson, con quien tuvo dos hijos.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/laura-sbdar.webp" alt="" loading="lazy"><span class="nm">Laura Sbdar</span><span class="ds">En Rara Avis: Estos son los huesos.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/kim-tallbear.webp" alt="" loading="lazy"><span class="nm">Kim TallBear</span><span class="ds">Kim TallBear pertenece a la nación Sisseton‑Wahpeton Oyate, una nación Dakota en la actual Dakota del Sur, en Estados Unidos. Fue distinguida con la titularidad de la Cátedra de Investigación de Canadá Nivel II en Pueblos Indígenas, Tecnociencia y Medio Ambiente y en la actualidad es titular de la Cátedra de Investigación de Canadá Nivel I en Pueblos Indígenas, Tecnociencia y Sociedad en la Facultad de Estudios Indígenas de la Universidad de Alberta.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/virginia-woolf.webp" alt="" loading="lazy"><span class="nm">Virginia Woolf</span><span class="ds">Adeline Virginia Stephen nació en Londres, en el barrio de Kensington. Comenzó desde muy joven un trabajo de escritura incansable: reseñas literarias, diarios, correspondencia, ensayos, relatos cortos, novelas.</span></a></li>
+        <li class="as"><a href="#"><img src="img/autorxs/chia-ling-wu.webp" alt="" loading="lazy"><span class="nm">Chia-Ling Wu</span><span class="ds">Chia-Ling Wu es actualmente directora y profesora del Departamento de Sociología en la Universidad Nacional de Taiwán. Su área de especialización incluye estudios sobre ciencia, tecnología y sociedad (STS), sociología médica y estudios de género.</span></a></li>
+      </ul>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="sec foot">
     <p class="a h" style="left:calc(17.66 * var(--u))">Seguí a Rara Avis</p>
-    <a class="a h" href="#" style="left:calc(840.26 * var(--u))">X</a>
-    <a class="a h" href="#" style="left:calc(898.52 * var(--u))">Instagram</a>
-    <a class="a h" href="#" style="left:calc(1143.78 * var(--u))">Newsletter</a>
+    <a class="a h" href="https://twitter.com/raraavised" target="_blank" rel="noopener" style="left:calc(840.26 * var(--u))">X</a>
+    <a class="a h" href="https://www.instagram.com/raraaviseditorial" target="_blank" rel="noopener" style="left:calc(898.52 * var(--u))">Instagram</a>
+    <a class="a h" href="https://raraaviseditorial.ipzmarketing.com/f/oFNtkPy7MGQ" target="_blank" rel="noopener" style="left:calc(1143.78 * var(--u))">Newsletter</a>
     <div class="pinkbar"></div>
   </footer>
 
@@ -226,5 +272,8 @@
 <script src="js/common.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/splash.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/slider.js"></script>
 </body>
 </html>

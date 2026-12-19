@@ -106,3 +106,28 @@
 .o1 .pinb .pg{margin-left:auto;font-size:calc(18.715 * var(--u));text-decoration:underline;text-underline-position:from-font;color:var(--ink2)}
 /* Destacados: Ver más */
 .o1 .vm{position:absolute;width:calc(200 * var(--u));height:calc(56 * var(--u));display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:calc(20 * var(--u));font-weight:500;letter-spacing:0}
+
+/* Agregar al carrito rápido (aparece al pasar el mouse o con foco) */
+.o1 .qa{position:absolute;right:calc(10 * var(--u));top:calc(10 * var(--u));z-index:3;height:calc(36 * var(--u));padding:0 calc(12 * var(--u));border:0;background:var(--lime);color:#000;font-size:calc(16 * var(--u));font-weight:500;letter-spacing:0;opacity:0;transform:translateY(calc(-4 * var(--u)));transition:opacity 160ms ease-out,transform 160ms ease-out,background-color 160ms ease-out}
+.o1 .card:hover .qa,.o1 .pic:hover .qa,.o1 .qa:focus-visible{opacity:1;transform:none}
+.o1 .qa:hover{background:var(--pink)}
+@media (hover:none){.o1 .qa{opacity:1;transform:none}}
+
+/* Autorxs: carrusel de 4 columnas */
+.o1 .actl{display:flex;align-items:center;gap:calc(10 * var(--u));letter-spacing:0}
+.o1 .acount{font-size:calc(18 * var(--u));color:var(--ink2);margin-right:calc(10 * var(--u));font-variant-numeric:tabular-nums}
+.o1 .actl button{width:calc(52 * var(--u));height:calc(52 * var(--u));border:0;background:var(--grey);color:var(--ink);font-size:calc(24 * var(--u));display:flex;align-items:center;justify-content:center;transition:background-color 160ms ease-out}
+.o1 .actl button:hover:not(:disabled){background:var(--lime)}
+.o1 .actl button:disabled{color:#bbb;cursor:default}
+.o1 .aview{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.o1 .aview::-webkit-scrollbar{display:none}
+.o1 .aview.drag{cursor:grabbing;scroll-snap-type:none}
+.o1 .aview.drag a{pointer-events:none}
+.o1 .atrack{list-style:none;display:flex;gap:calc(20 * var(--u))}
+.o1 .as{flex:0 0 calc(354 * var(--u));scroll-snap-align:start}
+.o1 .as a{display:block;color:#000}
+.o1 .as img,.o1 .as .noimg{display:block;width:calc(354 * var(--u));height:calc(354 * var(--u));object-fit:cover;background:var(--grey);user-select:none;-webkit-user-drag:none}
+.o1 .as .nm{display:block;margin-top:calc(16 * var(--u));font-size:calc(22.224 * var(--u));font-weight:700}
+.o1 .as .ds{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;margin-top:calc(4 * var(--u));font-size:calc(17 * var(--u));line-height:1.25;letter-spacing:-.03em}
+.o1 .as a:hover .nm{text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)))}
+.o1 .aview:focus-visible{outline:3px solid #111;outline-offset:4px}

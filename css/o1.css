@@ -248,3 +248,13 @@
 .o1 .foot .h{top:calc(40 * var(--u))}
 .o1 .fsoc{right:calc(18 * var(--u));display:flex;gap:calc(32 * var(--u))}
 .o1 .fsoc a:hover{text-decoration:underline;text-underline-offset:max(4px,calc(6 * var(--u)))}
+/* Cuerpo de texto a la base de la escala (14), con largo de línea de lectura (~75 caracteres) */
+.o1 .mfd{font-size:calc(14 * var(--u));line-height:1.5;max-width:calc(560 * var(--u));margin-top:calc(16 * var(--u))}
+.o1 .info .fs{font-size:calc(14 * var(--u));line-height:1.5;width:calc(560 * var(--u))}
+.o1 .blk .ds{font-size:calc(14 * var(--u))}
+.o1 .blk .ds.av{line-height:1.5}
+.o1 .mf{height:calc(360 * var(--u))}
+.o1 .mfp{height:calc(360 * var(--u))}
+.o1 .mfp img{height:calc(280 * var(--u))!important}
+.o1 .info{top:0;height:calc(697 * var(--u));justify-content:center}
+.o1 .info .btns{margin-top:calc(24 * var(--u))!important;flex:none}

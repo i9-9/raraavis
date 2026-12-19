@@ -12,6 +12,6 @@
   document.querySelectorAll('.idx .ix a[data-cover]').forEach(function (a) {
     a.addEventListener('mouseenter', function () { peek.src = a.dataset.cover; peek.classList.add('on'); });
     a.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
-    a.addEventListener('mousemove', function (e) { peek.style.left = (window.innerWidth - 250) + 'px'; peek.style.top = Math.max(48, Math.min(e.clientY - 110, window.innerHeight - 240)) + 'px';
+    a.addEventListener('mousemove', function (e) { peek.style.left = (window.innerWidth - 250) + 'px'; peek.style.top = Math.max(48, Math.min(e.clientY - 110, window.innerHeight - 240)) + 'px'; });
   });
 })();

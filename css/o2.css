@@ -102,3 +102,7 @@
 .o2 .qa2.show,.o2 .qa2:focus-visible,.o2 .qa2:hover{opacity:1}
 .o2 .qa2:hover{background:var(--tinta);color:#fff}
 @media (hover:none){.o2 .qa2{opacity:1}}
+
+/* Afinado: área táctil de 44 px en links de texto sueltos, sin cambiar el dibujo */
+.o2 a.a.cuerpo::after,.o2 .nav a::after{content:"";position:absolute;inset:-11px -4px}
+.o2 .nav a{position:relative}

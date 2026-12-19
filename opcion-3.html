@@ -17,10 +17,10 @@
       <a href="#" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
       <a href="#" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
       <a href="#" class="ct" data-cart-count data-fmt="%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L21 7H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>0</span></a>
-      <a href="#" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></a>
+      <button type="button" class="mbtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
   </div>
-  <nav class="big" aria-label="Secciones"><a href="#">libros</a><a href="#">autorxs</a><a href="#">blog</a><a href="#">editorial</a></nav>
+  <nav class="big" id="big" aria-label="Secciones"><div class="ni"><a class="nt" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="dd-libros">libros</a><ul class="dd" id="dd-libros"><li><a href="#">novedades</a></li><li><a href="#">todos los libros (28)</a></li><li><a href="#">colección rara avis</a></li><li><a href="#">colección ensayo</a></li><li><a href="#">colección gallinero</a></li><li><a href="#">futuras colecciones</a></li><li class="gap" aria-hidden="true"></li><li><a href="#">descargar catálogo (pdf)</a></li><li><a href="#">otros productos</a></li></ul></div><div class="ni"><a class="nt" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="dd-autorxs">autorxs</a><ul class="dd" id="dd-autorxs"><li><a href="#">ariel farace</a></li><li><a href="#">diana bellessi</a></li><li><a href="#">donna j. haraway</a></li><li><a href="#">mariana gardella</a></li><li><a href="#">ursula k. le guin</a></li><li><a href="#">virginia woolf</a></li><li class="gap" aria-hidden="true"></li><li><a href="#">ver lxs 36 autorxs</a></li></ul></div><div class="ni"><a class="nt" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="dd-blog">blog</a><ul class="dd" id="dd-blog"><li><a href="#">todas las entradas (22)</a></li><li><a href="#">colección ensayo</a></li><li><a href="#">colección rara avis</a></li><li><a href="#">general</a></li><li><a href="#">agenda</a></li><li class="gap" aria-hidden="true"></li><li><a href="#">fijada: rara avis cumple 10 años</a></li></ul></div><div class="ni"><a class="nt" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="dd-editorial">editorial</a><ul class="dd" id="dd-editorial"><li><a href="#">acerca de</a></li><li><a href="#">10 años</a></li><li><a href="#">distribución</a></li><li><a href="#">contacto</a></li><li><a href="#">manuscritos</a></li><li class="gap" aria-hidden="true"></li><li><a href="#">newsletter</a></li><li><a href="#">instagram</a></li><li><a href="#">facebook</a></li><li><a href="#">x</a></li><li><a href="#">youtube</a></li></ul></div></nav>
 </header>
 
 <main>
@@ -143,5 +143,6 @@
 <script src="js/splash.js"></script>
 <script src="js/catalog.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/menu3.js"></script>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rara Avis — Presentación</title>
+<meta name="claude:search" content="Presentación de 11 láminas de la propuesta de nueva web para una editorial: punto de partida, requerimientos, criterios, las dos opciones de diseño, comparativa y próximos pasos. Se avanza con flechas del teclado o botones. Fondo gris claro, láminas blancas.">
+<style>
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tinta:#2c2c2c;--linea:#dedede;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{height:100%;background:#f1f1f1;color:var(--tinta);font-family:"Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;grid-template-rows:1fr auto}
+.view{position:relative;min-height:0;padding:24px 24px 8px;display:flex;align-items:center;justify-content:center}
+.slide{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 96px) * 16 / 9));background:#fff;box-shadow:0 1px 0 #00000012,0 8px 24px #00000014}
+.slide img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 200ms ease-out}
+.slide img.on{opacity:1}
+.hit{position:absolute;top:0;bottom:0;width:18%;background:none;border:0;cursor:pointer;z-index:2}
+.hit.prev{left:0}.hit.next{right:0}
+.hit:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
+.hit[disabled]{cursor:default}
+.ctl{display:flex;align-items:center;justify-content:center;gap:20px;padding:10px 20px 18px;font-size:14px}
+.ctl button{appearance:none;border:1px solid var(--tinta);background:#fff;color:var(--tinta);font:inherit;font-size:14px;line-height:20px;padding:8px 16px;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,transform 80ms ease-out}
+.ctl button:hover:not([disabled]){background:var(--tinta);color:#fff}
+.ctl button:active:not([disabled]){background:#000;color:#fff;transform:translateY(1px)}
+.ctl button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.ctl button[disabled]{border-color:var(--linea);color:#8a8a8a;cursor:default}
+.cnt{min-width:210px;text-align:center}
+.cnt b{font-weight:500}
+.cnt span{color:#737373;margin-left:10px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+@media (max-width:640px){.view{padding:12px}.cnt{min-width:0}.cnt span{display:none}}
+</style>
+</head>
+<body>
+<main class="view">
+  <div class="slide" id="slide" role="group" aria-roledescription="lámina" aria-live="polite">
+    <button class="hit prev" aria-label="Lámina anterior"></button>
+    <button class="hit next" aria-label="Lámina siguiente"></button>
+  </div>
+</main>
+<footer class="ctl">
+  <button id="prev">← Anterior</button>
+  <p class="cnt" id="cnt"></p>
+  <button id="next">Siguiente →</button>
+</footer>
+<script>
+(function(){
+  var T=['Portada','Punto de partida','Requerimientos','Criterios de diseño','Dos caminos','Opción 1 · Continuidad','Opción 1 · Secciones','Opción 2 · Catálogo razonado','Opción 2 · Secciones','Comparativa','Próximos pasos'];
+  var slide=document.getElementById('slide'), cnt=document.getElementById('cnt'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  var imgs=T.map(function(t,i){
+    var im=new Image(); im.src='img/pres/'+String(i+1).padStart(2,'0')+'.webp'; im.alt='Lámina '+(i+1)+': '+t; im.width=1920; im.height=1080;
+    im.loading=i<2?'eager':'lazy'; slide.insertBefore(im,slide.firstChild); return im;
+  });
+  var cur=-1;
+  function go(n,push){
+    n=Math.max(0,Math.min(T.length-1,n)); if(n===cur) return;
+    if(cur>=0) imgs[cur].classList.remove('on');
+    cur=n; imgs[n].classList.add('on'); imgs[n].loading='eager';
+    if(imgs[n+1]) imgs[n+1].loading='eager';
+    cnt.innerHTML='<b>'+String(n+1).padStart(2,'0')+' / '+T.length+'</b><span>'+T[n]+'</span>';
+    prev.disabled=n===0; next.disabled=n===T.length-1;
+    document.querySelector('.hit.prev').disabled=prev.disabled; document.querySelector('.hit.next').disabled=next.disabled;
+    if(push!==false) try{history.replaceState(null,'','#'+(n+1))}catch(_){}
+  }
+  prev.onclick=function(){go(cur-1)}; next.onclick=function(){go(cur+1)};
+  document.querySelector('.hit.prev').onclick=prev.onclick; document.querySelector('.hit.next').onclick=next.onclick;
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') {e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+    else if(e.key==='Home') go(0); else if(e.key==='End') go(T.length-1);
+    else if('1234'.indexOf(e.key)>-1&&e.key.length===1&&parent!==window) parent.postMessage('tab:'+e.key,'*');
+  });
+  window.addEventListener('message',function(e){ if(e.data==='pres:next') go(cur+1); else if(e.data==='pres:prev') go(cur-1); });
+  var h=parseInt(location.hash.slice(1),10);
+  go(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

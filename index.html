@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rara Avis — Propuestas de diseño web</title>
-<meta name="claude:search" content="Página de presentación de dos propuestas de diseño para la home de una web editorial. Se alterna entre Opción 1, Opción 2 y una vista lado a lado con pestañas o teclas 1, 2 y 3. Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
+<meta name="claude:search" content="Página de presentación de dos propuestas de diseño para la home de una web editorial. Se alterna entre Opción 1, Opción 2 y una vista lado a lado con pestañas o teclas 1 a 4, y la presentación de la propuesta (11 láminas). Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
 <style>
 @font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
@@ -24,13 +24,15 @@ html,body{height:100%;background:#fff;color:var(--tinta);font-family:"Rubik",sys
 .pane{display:none;min-width:0;min-height:0;flex-direction:column;background:#fff}
 .pane iframe{flex:1;width:100%;border:0;min-height:0;background:#fff}
 .pane .tag{display:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-bottom:1px solid var(--linea);background:#fff}
-.stage[data-mode="1"] .p1,.stage[data-mode="2"] .p2,.stage[data-mode="both"] .pane{display:flex}
+.stage[data-mode="1"] .p1,.stage[data-mode="2"] .p2,.stage[data-mode="pres"] .p3,.stage[data-mode="both"] .p1,.stage[data-mode="both"] .p2{display:flex}
 .stage[data-mode="both"]{grid-template-columns:1fr 1fr}
 .stage[data-mode="both"] .p1{border-right:1px solid var(--tinta)}
 .stage[data-mode="both"] .tag{display:block}
+.seg button:hover:not([aria-selected=true]){background:#f1f1f1}
 @media (max-width:899px){
   .bar{grid-template-columns:1fr auto;padding:0 12px}
   .hint,.brand span,.seg [data-mode=both]{display:none}
+  .bar{grid-template-columns:auto 1fr;gap:10px}.seg{justify-self:end}.seg button{padding:8px 10px;font-size:13px;white-space:nowrap}
 }
 </style>
 </head>
@@ -41,39 +43,45 @@ html,body{height:100%;background:#fff;color:var(--tinta);font-family:"Rubik",sys
     <button role="tab" data-mode="1">Opción 1</button>
     <button role="tab" data-mode="2">Opción 2</button>
     <button role="tab" data-mode="both">Lado a lado</button>
+    <button role="tab" data-mode="pres">Presentación</button>
   </nav>
-  <div class="hint">Teclas 1 · 2 · 3</div>
+  <div class="hint">Teclas 1 · 2 · 3 · 4</div>
 </header>
 
 <main class="stage" data-mode="1">
   <section class="pane p1"><div class="tag">Opción 1</div><iframe src="opcion-1.html" title="Opción 1 — Home"></iframe></section>
   <section class="pane p2"><div class="tag">Opción 2 · Catálogo razonado</div><iframe src="opcion-2.html" title="Opción 2 — Home"></iframe></section>
+  <section class="pane p3"><iframe src="presentacion.html" title="Presentación de la propuesta" data-own-keys></iframe></section>
 </main>
 
 <script>
 (function(){
   var stage=document.querySelector('.stage'), tabs=[].slice.call(document.querySelectorAll('.seg button'));
-  var map={'opcion-1':'1','opcion-2':'2','lado-a-lado':'both'}, rev={'1':'opcion-1','2':'opcion-2','both':'lado-a-lado'};
+  var map={'opcion-1':'1','opcion-2':'2','lado-a-lado':'both','presentacion':'pres'}, rev={'1':'opcion-1','2':'opcion-2','both':'lado-a-lado','pres':'presentacion'};
   function set(mode,push){
     if(mode==='both'&&window.innerWidth<900) mode='1';
     stage.dataset.mode=mode;
     tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.mode===mode))});
     if(push!==false) history.replaceState(null,'','#'+rev[mode]);
-    document.title='Rara Avis — '+(mode==='1'?'Opción 1':mode==='2'?'Opción 2':'Lado a lado');
+    document.title='Rara Avis — '+(mode==='1'?'Opción 1':mode==='2'?'Opción 2':mode==='pres'?'Presentación':'Lado a lado');
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode)})});
   function key(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
-    var m={'1':'1','2':'2','3':'both'}[e.key];
+    var m={'1':'1','2':'2','3':'both','4':'pres'}[e.key];
     if(m) set(m);
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      var order=['1','2','both'], i=order.indexOf(stage.dataset.mode);
-      set(order[(i+(e.key==='ArrowRight'?1:2))%3]);
+      if(stage.dataset.mode==='pres'){
+        var f=document.querySelector('.p3 iframe'); f.contentWindow.postMessage(e.key==='ArrowRight'?'pres:next':'pres:prev','*'); return;
+      }
+      var order=['1','2','both','pres'], i=order.indexOf(stage.dataset.mode);
+      set(order[(i+(e.key==='ArrowRight'?1:3))%4]);
     }
   }
   document.addEventListener('keydown',key);
+  window.addEventListener('message',function(e){ if(typeof e.data==='string'&&e.data.indexOf('tab:')===0) { window.focus(); key({key:e.data.slice(4)}); } });
   // las teclas también funcionan con el foco dentro de las páginas
-  [].forEach.call(document.querySelectorAll('iframe'),function(f){
+  [].forEach.call(document.querySelectorAll('iframe:not([data-own-keys])'),function(f){
     f.addEventListener('load',function(){try{f.contentDocument.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input'))return;key(e)})}catch(_){}})
   });
   set(map[location.hash.slice(1)]||'1',false);

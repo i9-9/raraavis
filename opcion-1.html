@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/o1.css">
 <link rel="stylesheet" href="css/states.css">
+<link rel="stylesheet" href="css/splash.css">
 </head>
 <body>
 <div class="page">
@@ -22,14 +23,24 @@
     <div class="a acct"><a href="#">Mi&nbsp;cuenta&nbsp;</a><a href="#">Carrito(0)</a></div>
   </header>
 
-  <!-- Hero -->
-  <img class="hero" src="img/hero-o1.webp" alt="" width="1994" height="789">
-
   <!-- Novedades -->
-  <section class="sec" style="height:calc(529 * var(--u))">
+  <section class="sec" style="height:calc(839 * var(--u))">
     <h2 class="a h nw" style="left:calc(12.44 * var(--u));top:calc(18.89 * var(--u))">Novedades</h2>
     <a class="a h nw" href="#" style="left:calc(1320.98 * var(--u));top:calc(19.89 * var(--u))">Ver todo</a>
-    <div class="a" style="left:calc(15 * var(--u));top:calc(84.42 * var(--u));width:calc(1479 * var(--u));height:calc(426 * var(--u))">
+    
+    <!-- micro ficha: libro destacado -->
+    <div class="mf">
+      <a class="mfp" href="#" aria-label="Las gemelas, el sueño"><img class="cover sh" src="img/tapa-las-gemelas.webp" alt="" style="height:calc(244 * var(--u))"></a>
+      <div class="mft">
+        <p class="mfk">LIBRO DESTACADO</p>
+        <h3 class="mfh">LAS GEMELAS, EL SUEÑO</h3>
+        <p class="mfa av">Diana Bellessi y Ursula K. Le Guin</p>
+        <p class="mfd av">Entre 1969 y 1975, Bellessi recorrió a pie el continente americano y llegó a Estados Unidos sabiendo apenas una canción de Bob Dylan en inglés. De ese viaje nació una correspondencia de tres décadas con Ursula K. Le Guin.</p>
+        <p class="mfi av">ISBN 978-631-90091-5-6 · <b>$ 38.000</b></p>
+        <div class="mfb"><a class="btn buy" href="#">Comprar</a><a class="btn cart" href="#">Agregar al carrito</a></div>
+      </div>
+    </div>
+    <div class="a" style="left:calc(15 * var(--u));top:calc(394.42 * var(--u));width:calc(1479 * var(--u));height:calc(426 * var(--u))">
 
       <article class="card" style="left:0;width:calc(355.77 * var(--u))">
         <a class="cl" href="#" aria-label="Estos son los huesos"></a>
@@ -59,15 +70,16 @@
   </section>
 
   <!-- Blog -->
-  <section class="sec" style="height:calc(749 * var(--u))">
+  <section class="sec" style="height:calc(845 * var(--u))">
     <h2 class="a h nw" style="left:calc(12.63 * var(--u));top:calc(18.86 * var(--u))">Blog</h2>
     <a class="a h nw" href="#" style="left:calc(1318.13 * var(--u));top:calc(18.65 * var(--u))">Ver todo</a>
-    <div class="a" style="left:calc(19.36 * var(--u));top:calc(95.15 * var(--u));width:calc(1478 * var(--u));height:calc(635.42 * var(--u))">
+        <a class="a pinb" href="#" style="left:calc(18 * var(--u));top:calc(92 * var(--u))"><span class="pk">FIJADA · #10AÑOS</span><b>Rara Avis cumple 10 años en 2027</b><span class="pg">Leer más</span></a>
+    <div class="a" style="left:calc(19.36 * var(--u));top:calc(191.15 * var(--u));width:calc(1478 * var(--u));height:calc(635.42 * var(--u))">
 
       <article class="post" style="left:0">
         <div class="pic" style="left:calc(1.34 * var(--u))">
           <img src="img/blog-presentacion.webp" alt="" style="width:calc(477 * var(--u));height:calc(636 * var(--u));left:50%;top:calc(50% - calc(27.2 * var(--u)));transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Evento</div>
+          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">#Eventos</div>
         </div>
         <p class="date" style="left:calc(10.64 * var(--u))">22 junio, 2026</p>
         <h3 class="ttl" style="left:calc(10.64 * var(--u))">Presentación de “Generar parentesco, no población.”</h3>
@@ -78,7 +90,7 @@
       <article class="post" style="left:calc(496.09 * var(--u))">
         <div class="pic" style="left:calc(2.25 * var(--u))">
           <img src="img/blog-que-me-estas-haciendo.webp" alt="" style="width:calc(715.5 * var(--u));height:calc(477 * var(--u));left:calc(50% + calc(107.07 * var(--u)));top:calc(50% - calc(17.22 * var(--u)));transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">Opinión</div>
+          <div class="bar soft" style="left:calc(-0.7 * var(--u));width:calc(478 * var(--u))">#Reseñas</div>
         </div>
         <p class="date" style="left:calc(10.55 * var(--u))">14 de mayo, 2026</p>
         <h3 class="ttl" style="left:calc(10.55 * var(--u))">¿Qué me estás haciendo?</h3>
@@ -89,7 +101,7 @@
       <article class="post" style="left:calc(998.77 * var(--u))">
         <div class="pic" style="left:0">
           <img src="img/blog-dictadura.webp" alt="" style="width:calc(477 * var(--u));height:calc(596.21 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)">
-          <div class="bar soft" style="left:calc(-0.13 * var(--u));width:calc(477 * var(--u))">Efeméride</div>
+          <div class="bar soft" style="left:calc(-0.13 * var(--u));width:calc(477 * var(--u))">#Prensa</div>
         </div>
         <p class="date" style="left:calc(10 * var(--u))">23 de marzo, 2026</p>
         <h3 class="ttl" style="left:calc(10 * var(--u))">A 50 años de la útima dictadura</h3>
@@ -101,9 +113,8 @@
   </section>
 
   <!-- Destacados -->
-  <section class="sec" style="height:calc(614 * var(--u))">
+  <section class="sec" style="height:calc(716 * var(--u))">
     <h2 class="a h nw" style="left:calc(16 * var(--u));top:calc(18 * var(--u))">Destacados</h2>
-    <a class="a h nw" href="#" style="left:calc(1316 * var(--u));top:calc(18 * var(--u))">Ver todo</a>
     <div class="a" style="left:calc(18.89 * var(--u));top:calc(95 * var(--u));width:calc(1472 * var(--u));height:calc(483 * var(--u))">
 
       <div class="pic" style="left:calc(1.06 * var(--u));top:calc(-0.42 * var(--u));width:calc(353 * var(--u))">
@@ -131,49 +142,7 @@
       <p class="tg t" style="left:calc(1116.04 * var(--u));top:calc(371.93 * var(--u))">CRISTALES, TEJIDOS Y CAMPOS<br>Donna J. Haraway</p><p class="tg g" style="left:calc(1419.04 * var(--u));right:auto;top:calc(371.93 * var(--u))">NOVELA</p><p class="tg y" style="left:calc(1437.16 * var(--u));right:auto;top:calc(386.93 * var(--u))">2022</p><p class="tg p" style="left:calc(1117.38 * var(--u));top:calc(470 * var(--u))">$100.000</p>
 
     </div>
-  </section>
-
-  <!-- Libro destacado -->
-  <section class="sec" style="height:calc(707 * var(--u))">
-    <div class="lp">
-      <img src="img/destacado-1.webp" alt="" style="left:calc(471.11 * var(--u));top:calc(38.89 * var(--u));width:calc(569.31 * var(--u));height:calc(711.64 * var(--u))">
-      <img src="img/destacado-2.webp" alt="" style="left:calc(233.5 * var(--u));top:calc(0.38 * var(--u));width:calc(1045 * var(--u));height:calc(696.67 * var(--u))">
-      <img src="img/destacado-3.webp" alt="" style="left:calc(-0.59 * var(--u));top:calc(-1.5 * var(--u));width:calc(1512.59 * var(--u));height:calc(699.7 * var(--u))">
-      <div class="a" style="left:calc(-80.56 * var(--u));top:calc(-29.29 * var(--u));width:calc(751.56 * var(--u));height:calc(756 * var(--u));overflow:hidden">
-        <img src="img/destacado-4.webp" alt="Las gemelas, el sueño" style="left:0;top:0;height:100%;width:201.18%">
-      </div>
-    </div>
-    <div class="rp"></div>
-    <div class="limebar"></div>
-    <div class="info">
-      <h2 class="ft">LAS GEMELAS, EL SUEÑO</h2>
-      <p class="fa">Diana Bellessi y Ursula K. Le Guin</p>
-      <p class="fs av">Entre 1969 y 1975, Bellessi recorrió a pie el continente americano y llegó a Estados Unidos sabiendo apenas una canción de Bob Dylan en inglés, idioma que aprendió con compañeras obreras de una fábrica y libros de gramática. Ese es el mito de origen de la poeta-traductora, que años después traería al español a poetas estadounidenses como Muriel Rukeyser, Adrienne Rich y June Jordan. De ese recorrido nace el vínculo con Le Guin: una correspondencia que duró tres décadas e incluyó tres encuentros.</p>
-      <div class="btns"><a class="btn buy" href="#">Comprar</a><a class="btn cart" href="#">Agregar al carrito</a></div>
-    </div>
-  </section>
-
-  <!-- Colecciones -->
-  <section class="sec" style="height:calc(702 * var(--u))">
-    <h2 class="a h nw" style="left:calc(18 * var(--u));top:calc(16 * var(--u))">Colecciones</h2>
-    <div class="a" style="left:calc(18 * var(--u));top:calc(93 * var(--u));width:calc(1475 * var(--u));height:calc(609 * var(--u))">
-
-      <article class="blk" style="left:calc(-0.34 * var(--u));top:calc(0.42 * var(--u))">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img src="img/tapa-la-espada-de-pasto.webp" alt="" style="width:calc(254.72 * var(--u));height:calc(381.18 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Gallinero</span><span class="ds av">Dirigida por Antonio Villa se centra en la difusión de la nueva dramaturgia contemporánea nacional.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(498 * var(--u));top:calc(0.15 * var(--u))">
-        <div class="pic" style="left:0;top:calc(0.27 * var(--u))"><img src="img/tapa-ensayo.webp" alt="" style="width:calc(245.44 * var(--u));height:calc(376.05 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt" style="top:calc(493.56 * var(--u))"><span class="nm">Ensayo</span><span class="ds av">Enfocada en la traducción y edición de textos de ensayo, principalmente filosóficos, de política, metafísica, feminismo y estética.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(997.1 * var(--u));top:calc(0.42 * var(--u))">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img class="sh" src="img/tapa-rara-avis.webp" alt="" style="width:calc(244.23 * var(--u));height:calc(375.81 * var(--u));left:50%;top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Rara Avis</span><span class="ds av">Compuesta por autorxs inclasificables, libros únicos, rarezas y rescates en ediciones cuidadas y anotadas.</span></div>
-      </article>
-
-    </div>
+    <a class="vm" href="#" style="left:calc(18 * var(--u));top:calc(610 * var(--u))">Ver más</a>
   </section>
 
   <!-- Newsletter -->
@@ -186,29 +155,6 @@
       <button type="submit">Enviar</button>
       <p class="msg" role="status"></p>
     </form>
-  </section>
-
-  <!-- Autorxs -->
-  <section class="sec" style="height:calc(815.28 * var(--u))">
-    <h2 class="a h nw" style="left:calc(18 * var(--u));top:calc(16 * var(--u))">Autorxs</h2>
-    <div class="a" style="left:calc(18 * var(--u));top:calc(93 * var(--u));width:calc(1476 * var(--u));height:calc(706.29 * var(--u))">
-
-      <article class="blk" style="left:0">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img src="img/autor-farace.webp" alt="Ariel Farace" style="width:calc(779.08 * var(--u));height:calc(519.45 * var(--u));left:calc(50% + calc(14.9 * var(--u)));top:50%;transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Ariel Farace</span><span class="ds">Dramaturgo, director y docente de dramaturgia nacido en Lanús en 1982. Estudió dramaturgia en la Escuela Metropolitana de Arte Dramático y Letras en la UBA. Entre 2017 y 2018 fue curador en el Teatro Nacional Cervantes y creó la editorial Libros Drama. Su escritura, poética y musical, busca salirse de las reglas del teatro convencional. En Gallinero publicó Un secreto sucio.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(498.34 * var(--u))">
-        <div class="pic" style="left:0"><img src="img/autor-bellessi.webp" alt="Diana Bellessi" style="width:calc(485.26 * var(--u));height:calc(727.89 * var(--u));left:calc(-4.13 * var(--u));top:calc(-81.58 * var(--u))"></div>
-        <div class="txt"><span class="nm">Diana Bellessi</span><span class="ds">Poeta argentina nacida en Zavalla, Santa Fe, en 1946. Estudió filosofía en la Universidad Nacional del Litoral. Entre 1969 y 1975 recorrió a pie el continente latinoamericano. Rara Avis publica Las Gemelas, El Sueño / The Twins, The Dream, un libro de culto en edición bilingüe, corregida y ampliada, escrito junto con Ursula K. Le Guin.</span></div>
-      </article>
-
-      <article class="blk" style="left:calc(997.43 * var(--u))">
-        <div class="pic" style="left:calc(1.34 * var(--u))"><img src="img/autor-haraway.webp" alt="Donna J. Haraway" style="width:calc(624.58 * var(--u));height:calc(648.97 * var(--u));left:calc(50% - calc(72.45 * var(--u)));top:calc(50% + calc(69.59 * var(--u)));transform:translate(-50%,-50%)"></div>
-        <div class="txt"><span class="nm">Donna J. Haraway</span><span class="ds">Nació en Denver, Colorado, en 1944, y es profesora del programa de Historia de la Conciencia en la Universidad de California, Santa Cruz. Es una de las figuras centrales del feminismo y los estudios de la ciencia. En el catálogo de Rara Avis está Generar parentesco, no población, el volumen que editó junto con Adele Clarke.</span></div>
-      </article>
-
-    </div>
   </section>
 
   <!-- Footer -->
@@ -224,5 +170,6 @@
 </div>
 <script src="js/common.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/splash.js"></script>
 </body>
 </html>

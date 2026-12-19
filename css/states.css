@@ -106,6 +106,27 @@
 .o2 .mcol a:active,.o2 .mcard:active{color:#000}
 .o2 .mcol a:focus-visible,.o2 .mcard:focus-visible{outline:2px solid #2c2c2c;outline-offset:3px}
 
+/* Subdesplegables y piezas nuevas (O2) */
+.o2 .sb{transition:color 160ms ease-out}
+.o2 .sb:hover{color:#000;text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .sb:focus-visible,.o2 .pin:focus-visible,.o2 .dl:focus-visible,.o2 .fcover:focus-visible{outline:2px solid #2c2c2c;outline-offset:3px}
+.o2 .meta a{transition:color 160ms ease-out}
+.o2 .meta a:hover{color:#000;text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .pin{transition:background-color 160ms ease-out}
+.o2 .pin:hover{background:#ffd3ff}.o2 .pin:active{background:#ffc6ff}
+.o2 .pin:hover .go{text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .dl{transition:background-color 160ms ease-out}
+.o2 .dl:hover{background:#0000000a}.o2 .dl:active{background:#00000014}
+.o2 a.entrada:hover{text-decoration:underline;text-underline-offset:max(3px,calc(4 * var(--u)));text-decoration-thickness:max(1px,calc(1 * var(--u)))}
+.o2 .fcover:hover{opacity:.92}
+
+/* O1: ficha, fijada, Ver más */
+.o1 .vm,.o1 .pinb,.o1 .mfp{transition:background-color 160ms ease-out,color 160ms ease-out,opacity 160ms ease-out}
+.o1 .vm:hover{background:var(--pink);color:var(--ink)}.o1 .vm:active{background:#ff86ff;color:#000}
+.o1 .pinb:hover{background:#ffd3ff}.o1 .pinb:active{background:#ffc6ff}
+.o1 .mfp:hover{opacity:.9}
+.o1 .vm:focus-visible,.o1 .pinb:focus-visible,.o1 .mfp:focus-visible{outline:3px solid #111;outline-offset:3px}
+
 /* ---------- Movimiento reducido: estado final, cambios de color instantáneos ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}

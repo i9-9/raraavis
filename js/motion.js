@@ -12,19 +12,30 @@
     });
   });
 
-  // Desplegable "Libros" (Opción 2): abre con mouse (hover) o teclado (Enter/clic), Esc cierra.
-  var dd = document.querySelector('.o2 .nav .dd'), mega = document.getElementById('mega-libros');
-  if (dd && mega) {
-    var t;
-    mega.querySelectorAll('.mcol li, .mcard').forEach(function (el, i) { el.style.setProperty('--i', el.classList.contains('mcard') ? 2 + (el.classList.contains('c2') ? 1 : 0) : (Array.prototype.indexOf.call(el.parentNode.children, el))); });
-    function open() { clearTimeout(t); mega.classList.add('open'); dd.setAttribute('aria-expanded', 'true'); }
-    function close() { clearTimeout(t); mega.classList.remove('open'); dd.setAttribute('aria-expanded', 'false'); }
+  // Desplegables del menú (Opción 2): Libros, Blog y Editorial.
+  // Abren con mouse (hover) o teclado (Enter/clic); Esc cierra. Dentro de un panel, los botones .sb abren sublistas.
+  var dds = Array.prototype.slice.call(document.querySelectorAll('.o2 .nav .dd'));
+  if (dds.length) {
+    var t, current = null;
+    dds.forEach(function (dd) {
+      var mega = document.getElementById(dd.dataset.mega); dd.mega = mega;
+      mega.querySelectorAll('.mcol li, .mcard').forEach(function (el, i) {
+        el.style.setProperty('--i', el.classList.contains('mcard') ? (el.classList.contains('c2') ? 3 : 2) : Array.prototype.indexOf.call(el.parentNode.children, el));
+      });
+    });
+    function close() { clearTimeout(t); dds.forEach(function (d) { d.mega.classList.remove('open'); d.setAttribute('aria-expanded', 'false'); }); current = null; }
+    function open(dd) { clearTimeout(t); if (current === dd) return; close(); dd.mega.classList.add('open'); dd.setAttribute('aria-expanded', 'true'); current = dd; }
     function later() { clearTimeout(t); t = setTimeout(close, 180); }
-    dd.addEventListener('click', function (e) { e.preventDefault(); mega.classList.contains('open') ? close() : open(); });
-    dd.addEventListener('mouseenter', open); dd.addEventListener('mouseleave', later);
-    mega.addEventListener('mouseenter', function () { clearTimeout(t); }); mega.addEventListener('mouseleave', later);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mega.classList.contains('open')) { close(); dd.focus(); } });
-    mega.addEventListener('focusout', function (e) { if (!mega.contains(e.relatedTarget) && e.relatedTarget !== dd) close(); });
-    document.addEventListener('click', function (e) { if (mega.classList.contains('open') && !mega.contains(e.target) && !dd.contains(e.target)) close(); });
+    dds.forEach(function (dd) {
+      dd.addEventListener('click', function (e) { e.preventDefault(); current === dd ? close() : open(dd); });
+      dd.addEventListener('mouseenter', function () { open(dd); }); dd.addEventListener('mouseleave', later);
+      dd.mega.addEventListener('mouseenter', function () { clearTimeout(t); }); dd.mega.addEventListener('mouseleave', later);
+      dd.mega.addEventListener('focusout', function (e) { if (!dd.mega.contains(e.relatedTarget) && e.relatedTarget !== dd) close(); });
+      dd.mega.querySelectorAll('.sb').forEach(function (b) {
+        b.addEventListener('click', function () { b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
+      });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) { var d = current; close(); d.focus(); } });
+    document.addEventListener('click', function (e) { if (current && !current.mega.contains(e.target) && !current.contains(e.target)) close(); });
   }
 })();

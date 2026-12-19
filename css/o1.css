@@ -13,7 +13,7 @@
 /* Header (sticky, 69) */
 .o1 .hdr{position:sticky;top:0;z-index:20;height:calc(69 * var(--u));background:#fff}
 .o1 .hdr .logo{left:calc(20 * var(--u));top:calc(15.75 * var(--u));width:calc(96.24 * var(--u));height:calc(37.77 * var(--u))}
-.o1 .nav,.o1 .acct{top:calc(24.14 * var(--u));display:flex;gap:calc(15 * var(--u));font-size:calc(18 * var(--u));font-weight:300;white-space:nowrap}
+.o1 .nav,.o1 .acct{top:calc(24.14 * var(--u));display:flex;gap:calc(15 * var(--u));font-size:calc(18 * var(--u));font-weight:400;white-space:nowrap}
 .o1 .nav{left:50%;transform:translateX(-50%)}
 .o1 .acct{right:calc(14 * var(--u))}
 
@@ -86,3 +86,23 @@
 .o1 .foot{height:calc(103 * var(--u))}
 .o1 .foot .h{top:calc(13.5 * var(--u));white-space:nowrap}
 .o1 .pinkbar{position:absolute;left:0;bottom:calc(-0.02 * var(--u));width:100%;height:calc(19 * var(--u));background:var(--pink)}
+
+/* Micro ficha del libro destacado (dentro de Novedades) */
+.o1 .mf{position:absolute;left:calc(15 * var(--u));top:calc(84.42 * var(--u));width:calc(1479 * var(--u));height:calc(290 * var(--u));display:flex;gap:calc(32 * var(--u))}
+.o1 .mfp{flex:none;position:relative;width:calc(355.77 * var(--u));height:calc(290 * var(--u));background:var(--grey);display:flex;align-items:center;justify-content:center}
+.o1 .mfp img{position:static;left:auto;top:auto;transform:none;width:auto;max-width:none;display:block}
+.o1 .mft{position:relative;flex:1;max-width:calc(760 * var(--u))}
+.o1 .mfk{font-size:calc(14 * var(--u));font-weight:500;color:var(--ink2);white-space:nowrap}
+.o1 .mfh{font-size:calc(30 * var(--u));font-weight:500;margin-top:calc(6 * var(--u));color:var(--ink)}
+.o1 .mfa{font-size:calc(18.715 * var(--u));margin-top:calc(4 * var(--u));color:var(--ink)}
+.o1 .mfd{font-size:calc(18.715 * var(--u));line-height:1.188;margin-top:calc(14 * var(--u));max-width:calc(658 * var(--u));color:var(--ink)}
+.o1 .mfi{font-size:calc(18.715 * var(--u));margin-top:calc(14 * var(--u));color:var(--ink)}
+.o1 .mfi b{font-weight:500}
+.o1 .mfb{position:relative;height:calc(42 * var(--u));margin-top:calc(18 * var(--u))}
+/* Blog: entrada fijada */
+.o1 .pinb{letter-spacing:0;display:flex;align-items:center;gap:calc(32 * var(--u));width:calc(1475 * var(--u));height:calc(72 * var(--u));padding:0 calc(24 * var(--u));box-sizing:border-box;background:var(--soft);color:var(--ink)}
+.o1 .pinb .pk{flex:none;width:calc(230 * var(--u));font-size:calc(14 * var(--u));font-weight:500;color:var(--ink2);white-space:nowrap}
+.o1 .pinb b{font-size:calc(22.224 * var(--u));font-weight:700;color:#000}
+.o1 .pinb .pg{margin-left:auto;font-size:calc(18.715 * var(--u));text-decoration:underline;text-underline-position:from-font;color:var(--ink2)}
+/* Destacados: Ver más */
+.o1 .vm{position:absolute;width:calc(200 * var(--u));height:calc(56 * var(--u));display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:calc(20 * var(--u));font-weight:500;letter-spacing:0}

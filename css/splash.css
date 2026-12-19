@@ -1,0 +1,7 @@
+.splash{position:fixed;inset:0;z-index:1000;background:#ffe3ff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:"Rubik",system-ui,sans-serif;color:#2c2c2c;opacity:1;transition:opacity 400ms ease-out}
+.splash.out{opacity:0;pointer-events:none}
+.splash-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.splash-in img{width:min(34vw,260px);height:auto;mix-blend-mode:multiply}
+.splash-in p{font-size:clamp(28px,5vw,64px);font-weight:500;letter-spacing:-.02em}
+.splash-in small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#595959}
+@media (prefers-reduced-motion:reduce){.splash{transition:none}}

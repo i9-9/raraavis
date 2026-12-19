@@ -173,3 +173,78 @@
 .o1 .nl button{font-size:calc(18 * var(--u))}
 .o1 .nav a,.o1 .acct a{position:relative}
 .o1 .nav a::after,.o1 .acct a::after,.o1 .vt::after{content:"";position:absolute;inset:-11px -4px}
+
+/* ===== Escala áurea (×1,618, base 14): 14 · 23 · 36 · 59 — y más aire vertical =====
+   59 títulos de sección · 36 título de ficha · 23 cuerpo y títulos de tarjeta grande · 14 meta, menú y botones.
+   Un solo margen lateral de 18 en toda la página (con compensación óptica en los títulos grandes). */
+.o1 .h{font-size:calc(59 * var(--u));line-height:1.1;letter-spacing:-.04em}
+.o1 .hdr .logo{left:calc(18 * var(--u))}
+.o1 .acct{right:calc(18 * var(--u))}
+.o1 .nav,.o1 .acct{font-size:calc(14 * var(--u));letter-spacing:0;top:calc(26 * var(--u))}
+.o1 .vt{font-size:calc(14 * var(--u))}
+/* Tarjeta de libro (Novedades y Destacados: mismo componente) */
+.o1 .card{height:calc(452 * var(--u))}
+.o1 .tg{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u))}
+.o1 .tg.t,.o1 .tg.g{top:calc(380 * var(--u))}
+.o1 .tg.y{top:calc(400 * var(--u))}
+.o1 .tg.p{top:calc(432 * var(--u))}
+.o1 .bar{font-size:calc(14 * var(--u))}
+.o1 .qa{font-size:calc(14 * var(--u))}
+/* Micro ficha */
+.o1 .mf{left:calc(18 * var(--u));top:calc(152 * var(--u));width:calc(1476 * var(--u));height:calc(400 * var(--u))}
+.o1 .mfp{width:calc(354 * var(--u));height:calc(400 * var(--u))}
+.o1 .mfp img{height:calc(300 * var(--u))!important;width:auto!important}
+.o1 .mft{max-width:calc(860 * var(--u))}
+.o1 .mfk{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u))}
+.o1 .mfh{font-size:calc(36 * var(--u));line-height:1.15;letter-spacing:-.03em;margin-top:calc(8 * var(--u))}
+.o1 .mfa{font-size:calc(23 * var(--u));line-height:1.3;margin-top:calc(8 * var(--u))}
+.o1 .mfd{font-size:calc(23 * var(--u));line-height:1.3;margin-top:calc(16 * var(--u));max-width:calc(860 * var(--u))}
+.o1 .mfi{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));margin-top:calc(16 * var(--u))}
+.o1 .mfb{margin-top:calc(24 * var(--u))}
+.o1 .btn{font-size:calc(14 * var(--u));font-weight:500;padding:0 calc(16 * var(--u))}
+.o1 .mfb,.o1 .info .btns{display:flex;gap:calc(8 * var(--u));width:auto}
+.o1 .mfb .btn,.o1 .btns .btn{position:static}
+/* Blog */
+.o1 .pinb{height:calc(80 * var(--u))}
+.o1 .pinb .pk{font-size:calc(14 * var(--u))}
+.o1 .pinb b{font-size:calc(23 * var(--u));font-weight:500;letter-spacing:-.01em}
+.o1 .pinb .pg{font-size:calc(14 * var(--u))}
+.o1 .post{width:calc(478.67 * var(--u));height:calc(640 * var(--u))}
+.o1 .post .pic{left:0;width:calc(478.67 * var(--u));height:calc(478 * var(--u))}
+.o1 .post .bar{left:0;width:100%}
+.o1 .post .date{left:0;top:calc(494 * var(--u));font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));width:100%}
+.o1 .post .ttl{left:0;top:calc(518 * var(--u));font-size:calc(23 * var(--u));line-height:1.2;font-weight:500;letter-spacing:-.01em;width:100%}
+.o1 .post .rule{left:0;top:calc(592 * var(--u));width:100%}
+.o1 .post .by,.o1 .post .more{top:calc(608 * var(--u));font-size:calc(14 * var(--u));line-height:calc(20 * var(--u))}
+.o1 .post .by{left:0}
+.o1 .post .more{left:auto;right:0}
+/* Libro destacado: ficha en columna con aire */
+.o1 .info{top:calc(120 * var(--u));height:auto;display:flex;flex-direction:column;align-items:flex-start}
+.o1 .info > *{position:static!important}
+.o1 .info .ft{font-size:calc(36 * var(--u));line-height:1.15;letter-spacing:-.03em;white-space:normal}
+.o1 .info .fa{font-size:calc(23 * var(--u));line-height:1.3;margin-top:calc(8 * var(--u))}
+.o1 .info .fs{font-size:calc(23 * var(--u));line-height:1.3;margin-top:calc(16 * var(--u));width:calc(658 * var(--u))}
+.o1 .info .btns{position:relative!important;margin-top:calc(24 * var(--u))}
+/* Colecciones */
+.o1 .blk{width:calc(478.67 * var(--u))}
+.o1 .blk .pic{left:0;width:calc(478.67 * var(--u))}
+.o1 .blk .txt{top:calc(493 * var(--u));width:100%}
+.o1 .blk .nm{font-size:calc(23 * var(--u));line-height:1.3;letter-spacing:-.01em}
+.o1 .blk .ds{font-size:calc(23 * var(--u));margin-top:calc(4 * var(--u))}
+.o1 .blk .ds.av{line-height:1.3}
+/* Newsletter */
+.o1 .news{height:calc(234 * var(--u))}
+.o1 .news .nt{left:calc(16 * var(--u));top:calc(48 * var(--u));font-size:calc(59 * var(--u));line-height:1.1;letter-spacing:-.04em}
+.o1 .news .ns{left:calc(18 * var(--u));top:calc(126 * var(--u));width:calc(640 * var(--u));font-size:calc(23 * var(--u));line-height:1.3}
+.o1 .nl{left:calc(774 * var(--u));top:calc(48 * var(--u))}
+.o1 .nl input{font-size:calc(23 * var(--u))}
+.o1 .nl button{font-size:calc(23 * var(--u))}
+/* Autorxs */
+.o1 .acount{font-size:calc(14 * var(--u))}
+.o1 .as .nm{font-size:calc(23 * var(--u));line-height:1.3;letter-spacing:-.01em;margin-top:calc(16 * var(--u))}
+.o1 .as .ds{font-size:calc(14 * var(--u));line-height:1.45;margin-top:calc(8 * var(--u))}
+/* Pie */
+.o1 .foot{height:calc(170 * var(--u))}
+.o1 .foot .h{top:calc(40 * var(--u))}
+.o1 .fsoc{right:calc(18 * var(--u));display:flex;gap:calc(32 * var(--u))}
+.o1 .fsoc a:hover{text-decoration:underline;text-underline-offset:max(4px,calc(6 * var(--u)))}

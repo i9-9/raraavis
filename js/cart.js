@@ -3,7 +3,7 @@
 (function () {
   var B = window.RA_BOOKS || {};
   var canvas = document.querySelector('.canvas');
-  var opt = canvas && canvas.classList.contains('o2') ? 'o2' : 'o1';
+  var opt = document.body.dataset.opt || (canvas && canvas.classList.contains('o2') ? 'o2' : 'o1');
   var KEY = 'ra-cart-' + opt;
   var items = [];
   try { items = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) {}
@@ -31,7 +31,8 @@
 
   function renderCount() {
     document.querySelectorAll('[data-cart-count]').forEach(function (el) {
-      el.textContent = (el.dataset.fmt || 'Carrito (%)').replace('%', count());
+      var f = el.dataset.fmt || 'Carrito (%)', sp = el.querySelector('span');
+      if (sp && f === '%') sp.textContent = count(); else el.textContent = f.replace('%', count());
       el.setAttribute('aria-label', 'Abrir carrito, ' + count() + (count() === 1 ? ' libro' : ' libros'));
     });
   }

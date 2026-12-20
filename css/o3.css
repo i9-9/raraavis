@@ -51,7 +51,7 @@ ul{list-style:none}
 /* Menú completo (botón hamburguesa): todas las columnas abiertas */
 .top.full .nt{background:var(--pink)}
 .top.full .dd{min-height:min(640px,calc(100vh - 110px))}
-.top.full .big{background:var(--pink)}
+.top.full .big{background:var(--pink);border-bottom-color:transparent}
 .dd{left:-1px;padding-left:calc(var(--pad) + 1px)}
 .mbtn{display:flex;align-items:center;border:0;background:none;padding:0}
 .mbtn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7}

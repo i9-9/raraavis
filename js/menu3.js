@@ -16,7 +16,7 @@
     n.addEventListener('focusout', function (e) { if (!n.contains(e.relatedTarget)) n.classList.remove('open'); });
   });
   function setFull(on) {
-    top.classList.toggle('full', on); closeAll();
+    top.classList.toggle('full', on); document.body.classList.toggle('mlock', on); closeAll();
     btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú');
   }
   btn.addEventListener('click', function () { setFull(!top.classList.contains('full')); });

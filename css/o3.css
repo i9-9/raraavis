@@ -94,7 +94,7 @@ ul{list-style:none}
 .qa{position:absolute;right:10px;top:10px;z-index:2;border:0;background:#000;color:#fff;border-radius:999px;padding:4px 16px;font-size:var(--s1);opacity:0;transition:opacity .16s,background-color .16s,color .16s}
 .pc:hover .qa,.qa:focus-visible{opacity:1}
 .qa:hover{background:var(--pink);color:#000}
-@media (hover:none){.qa{opacity:1}}
+@media (hover:none){.qa{opacity:1;padding:12px 16px}}
 
 /* Colecciones */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 4px}
@@ -142,6 +142,8 @@ ul{list-style:none}
 /* Pie */
 .foot{background:#f5f5f5;color:#000;padding:40px var(--pad) 24px}
 .foot .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.foot .cols > *{min-width:0}
+.foot a{overflow-wrap:anywhere}
 .foot h3{font-size:var(--s3);font-weight:500;margin-bottom:8px}
 .foot li{font-size:var(--s2);line-height:28px;color:#333}
 .foot a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
@@ -163,6 +165,7 @@ ul{list-style:none}
 @media (max-width:560px){.hero{grid-template-columns:1fr}.hero .h2{display:none}.grid3{grid-template-columns:1fr}}
 /* Menú en pantallas angostas: una columna, rubros como títulos y ítems con área táctil de 44 px */
 @media (max-width:900px){
+  body.mlock{overflow:hidden}
   .o3{--sp:32px}
   .foot .legal{flex-direction:column;align-items:flex-start;gap:8px}
   .dd a{font-size:var(--s2);line-height:20px;padding:12px 0}

@@ -102,7 +102,7 @@
   .mob2 .mn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;margin-bottom:24px;border-top:1px solid var(--ink);font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase}
   .mob2 .mn a{text-transform:none;letter-spacing:0}
   .mob2 .ms{padding-top:40px}
-  .mob2 .mban img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .mob2 .mban img{width:100%;aspect-ratio:16/9;object-fit:cover}
   .mob2 .mban figcaption{padding:8px var(--p);font-size:12px;line-height:16px;color:var(--mute)}
   .mob2 .mcv{width:62%;margin:0 0 24px;box-shadow:0 4px 8px #00000030}
   .mob2 .ms h2{font-size:32px;line-height:40px;letter-spacing:-.01em}

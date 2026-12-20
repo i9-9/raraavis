@@ -29,7 +29,7 @@ ul{list-style:none}
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:0 var(--m)}
 .hero a{display:flex;flex-direction:column;gap:8px;font-size:15px}
-.hero img{width:100%;aspect-ratio:1;object-fit:cover}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .hero a:hover span{text-decoration:underline;text-underline-offset:3px}
 
 /* Filas */

@@ -57,7 +57,7 @@ ul{list-style:none}
 @media (hover:none){.qa{opacity:1}}
 
 /* Frase institucional */
-.stmt{padding:72px var(--m) 24px;font-size:clamp(34px,4.35vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.035em;max-width:1500px}
+.stmt{padding:72px var(--m) 24px;font-size:clamp(34px,4.35vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.025em;word-spacing:.05em;max-width:1500px}
 
 /* Blog */
 .post{display:flex;flex-direction:column;gap:8px}

@@ -74,7 +74,7 @@ ul{list-style:none}
 .fimg{position:relative;display:block;aspect-ratio:4/3;background:#a5e225}
 .fimg img{position:absolute;left:50%;top:7%;translate:-50% 0;height:86%;width:auto;box-shadow:0 8px 20px #00000033}
 /* texto: título arriba, ficha en el medio, precio y botones abajo; alinea con el alto de la imagen */
-.ftx{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:0}
+.ftx{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:0 0 0 40px}
 .ftx .kick{display:inline-flex;align-items:center;height:30px;padding:0 9px;border:1px solid var(--ink);border-radius:999px;font-size:15px;margin-bottom:24px}
 .ftx h2{font-size:clamp(28px,3.2vw,48px);line-height:1.04;font-weight:700;letter-spacing:-.03em;max-width:14ch}
 .ftx .au{font-size:21px;line-height:1.2;margin-top:16px}

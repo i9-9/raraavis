@@ -71,13 +71,19 @@ ul{list-style:none}
 
 /* Preventa (bloque partido como "Sample sale") */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:44px var(--m) 0}
-.fimg{position:relative;display:block;aspect-ratio:2/1.15;background:#a5e225}
-.fimg img{position:absolute;left:50%;top:8%;translate:-50% 0;height:84%;width:auto;box-shadow:0 8px 20px #00000033}
-.ftx{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:4px 0 0;max-width:640px}
-.ftx h2{font-size:21px;font-weight:600}
-.ftx p{font-size:15px;line-height:1.35}
-.ftx .fp{font-size:28px;font-weight:600;letter-spacing:-.02em}
-.ftx .fp span{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:#555}
+.fimg{position:relative;display:block;aspect-ratio:4/3;background:#a5e225}
+.fimg img{position:absolute;left:50%;top:7%;translate:-50% 0;height:86%;width:auto;box-shadow:0 8px 20px #00000033}
+/* texto: título arriba, ficha en el medio, precio y botones abajo; alinea con el alto de la imagen */
+.ftx{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:0}
+.ftx .kick{display:inline-flex;align-items:center;height:30px;padding:0 9px;border:1px solid var(--ink);border-radius:999px;font-size:15px;margin-bottom:24px}
+.ftx h2{font-size:clamp(28px,3.2vw,48px);line-height:1.04;font-weight:700;letter-spacing:-.03em;max-width:14ch}
+.ftx .au{font-size:21px;line-height:1.2;margin-top:16px}
+.fd{border-top:1px solid var(--ink);font-size:15px}
+.fd div{display:grid;grid-template-columns:140px 1fr;gap:var(--g);padding:10px 0;border-bottom:1px solid var(--ink)}
+.fd dt{color:#555}
+.ftx .fp{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.ftx .fp span{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:#555;margin-top:4px}
+.fz{display:flex;flex-direction:column;gap:16px}
 .fb{display:flex;gap:8px}
 
 /* Autorxs */

@@ -33,7 +33,12 @@ ul{list-style:none}
 .dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--pink);padding:10px var(--pad) 26px;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);
   transition:clip-path .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
 .dd a{display:block;font-size:clamp(22px,2.2vw,32px);line-height:1.12;padding:1px 0}
-.dd a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.dd a{transition:background-color .16s,color .16s}
+@media (min-width:901px){
+  .dd a{margin:0 calc(var(--pad) * -1);padding:1px var(--pad)}
+  .dd a:hover,.dd a:focus-visible{background:#000;color:var(--pink)}
+}
+@media (max-width:900px){.dd a:active{background:#000;color:var(--pink)}}
 .dd .gap{height:clamp(14px,1.4vw,22px)}
 .ni.open .nt{background:var(--pink)}
 /* Animación: la columna se revela de arriba hacia abajo (ease-out expo suave, 420 ms) y sus ítems entran escalonados;
@@ -130,10 +135,10 @@ ul{list-style:none}
 .nl .msg{position:absolute;left:0;right:0;top:64px;font-size:16px;display:none}
 .nl[data-state=error] .msg,.nl[data-state=ok] .msg{display:block}
 .nl[data-state=error] input{border-color:#d22}
-.nlsec{padding-bottom:84px}
+.nlsec{padding-bottom:84px;border-bottom:0}
 
 /* Pie */
-.foot{background:#f5f5f5;color:#000;border-top:1px solid #000;padding:36px var(--pad) 22px}
+.foot{background:#f5f5f5;color:#000;padding:36px var(--pad) 22px}
 .foot .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .foot h3{font-size:24px;font-weight:500;margin-bottom:12px}
 .foot li{font-size:18px;line-height:1.55;color:#333}
@@ -153,6 +158,16 @@ ul{list-style:none}
   .pin{flex-wrap:wrap}
 }
 @media (max-width:560px){.hero{grid-template-columns:1fr}.hero .h2{display:none}.grid3{grid-template-columns:1fr}}
+/* Menú en pantallas angostas: una columna, rubros como títulos y ítems con área táctil de 44 px */
+@media (max-width:900px){
+  .dd a{font-size:18px;line-height:1.3;padding:10px 0}
+  .dd .gap{height:8px}
+  .top.full .big{grid-template-columns:1fr;background:var(--pink)}
+  .top.full .ni{border-top:1px solid #000}
+  .top.full .ni:first-child{border-top:0}
+  .top.full .nt{font-size:24px;font-weight:500;padding:16px var(--pad) 4px}
+  .top.full .dd{padding:0 var(--pad) 16px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Afinado: áreas táctiles de 44 px sin cambiar el dibujo */

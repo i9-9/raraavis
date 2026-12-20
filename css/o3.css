@@ -153,6 +153,16 @@ ul{list-style:none}
   .pin{flex-wrap:wrap}
 }
 @media (max-width:560px){.hero{grid-template-columns:1fr}.hero .h2{display:none}.grid3{grid-template-columns:1fr}}
+/* Menú en pantallas angostas: una columna, rubros como títulos y ítems con área táctil de 44 px */
+@media (max-width:900px){
+  .dd a{font-size:18px;line-height:1.3;padding:10px 0}
+  .dd .gap{height:8px}
+  .top.full .big{grid-template-columns:1fr;background:var(--pink)}
+  .top.full .ni{border-top:1px solid #000}
+  .top.full .ni:first-child{border-top:0}
+  .top.full .nt{font-size:24px;font-weight:500;padding:16px var(--pad) 4px}
+  .top.full .dd{padding:0 var(--pad) 16px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Afinado: áreas táctiles de 44 px sin cambiar el dibujo */

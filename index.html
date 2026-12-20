@@ -6,43 +6,47 @@
 <title>Rara Avis — Propuestas de diseño web</title>
 <meta name="claude:search" content="Página de presentación de cinco propuestas de diseño para la home de una web editorial. Se alterna entre las opciones 1 a 5, una vista lado a lado con dos opciones a elección y la presentación de la propuesta (11 láminas), con pestañas o teclas 1 a 7. Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
 <style>
-@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Helvetica Now Display";font-weight:700;font-display:swap;src:url(fonts/HelveticaNowDisplay-Bold.ttf) format("truetype")}
+@font-face{font-family:"Helvetica Now Text";font-weight:400;font-display:swap;src:url(fonts/HelveticaNowText-Regular.ttf) format("truetype")}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--tinta:#2c2c2c;--linea:#dedede;--bar:56px}
-html,body{height:100%;background:#fff;color:var(--tinta);font-family:"Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;background:#fff;border-bottom:1px solid var(--tinta);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px}
-.brand{font-size:14px;font-weight:500;white-space:nowrap}
-.brand span{font-weight:400;color:#737373;margin-left:10px}
-.seg{display:flex;border:1px solid var(--tinta)}
-.seg button{appearance:none;border:0;background:#fff;color:var(--tinta);font:inherit;font-size:14px;line-height:20px;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.seg button+button{border-left:1px solid var(--tinta)}
-.seg button[aria-selected=true]{background:var(--tinta);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
-.hint{justify-self:end;display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#737373;white-space:nowrap}
+/* Estilo de inevares.com: monocromo, Helvetica Now, base 14 px, escala áurea, módulo de 48 px */
+:root{--fondo:#fafafa;--tinta:#1f1f1f;--mute:#666;--linea:#e5e5e5;--bar:48px;--ease:cubic-bezier(.16,1,.3,1);
+  --micro:calc(14px / 1.272);--label:14px}
+html,body{height:100%;background:var(--fondo);color:var(--tinta);font-family:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;background:var(--fondo);box-shadow:inset 0 -1px 0 var(--linea);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em}
+.brand{font-size:var(--label);line-height:20px;white-space:nowrap}
+.brand span{font-family:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:0;font-size:var(--micro);color:var(--mute);margin-left:16px}
+.seg{display:flex;gap:24px}
+.seg button{appearance:none;border:0;background:none;color:var(--tinta);font:inherit;font-size:var(--label);line-height:20px;letter-spacing:inherit;padding:14px 0;cursor:pointer;white-space:nowrap;position:relative;opacity:.45;transition:opacity .3s var(--ease)}
+.seg button::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.seg button:hover{opacity:1}
+.seg button[aria-selected=true]{opacity:1}
+.seg button[aria-selected=true]::after{transform:scaleX(1)}
+.seg button:focus-visible{outline:1px solid var(--tinta);outline-offset:4px}
+.hint{justify-self:end;display:flex;align-items:center;gap:24px;font-family:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:var(--micro);letter-spacing:0;color:var(--mute);white-space:nowrap}
 .nobar{--bar:0px}.nobar .bar{display:none}
 .stage{position:fixed;inset:var(--bar) 0 0 0;display:grid;grid-template-columns:1fr;grid-template-rows:1fr}
 .pane{display:none;min-width:0;min-height:0;flex-direction:column;background:#fff}
 .pane iframe{flex:1;width:100%;border:0;min-height:0;background:#fff}
-.pane .tag{display:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-bottom:1px solid var(--linea);background:#fff}
+.pane .tag{display:none;font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:var(--micro);letter-spacing:-.02em;padding:0 24px;height:32px;border-bottom:1px solid var(--linea);background:var(--fondo)}
 .stage[data-mode="1"] .p1,.stage[data-mode="2"] .p2,.stage[data-mode="3"] .p4,.stage[data-mode="4"] .p5,.stage[data-mode="pres"] .p3{display:flex}
 .stage[data-mode="both"]{grid-template-columns:1fr 1fr}
 .stage[data-mode="both"] .pane.on{display:flex}
-.stage[data-mode="both"] .pane.on.left{order:0;border-right:1px solid var(--tinta)}
+.stage[data-mode="both"] .pane.on.left{order:0;border-right:1px solid var(--linea)}
 .stage[data-mode="both"] .pane.on.right{order:1}
 .stage[data-mode="both"] .tag{display:flex;align-items:center;gap:8px}
-.tag select{font:inherit;letter-spacing:inherit;text-transform:inherit;border:1px solid var(--linea);background:#fff;padding:2px 4px;color:var(--tinta)}
-.seg button:hover:not([aria-selected=true]){background:#f1f1f1}
-#splash-btn{appearance:none;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--tinta);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-#splash-btn:hover{color:#000}
-#splash-btn:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.tag select{font:inherit;letter-spacing:inherit;border:0;background:none;padding:0 4px;color:var(--tinta);cursor:pointer}
+#splash-btn{appearance:none;border:0;background:none;font:inherit;letter-spacing:inherit;color:var(--mute);cursor:pointer;padding:4px 0;transition:color .3s var(--ease)}
+#splash-btn:hover{color:var(--tinta)}
+#splash-btn:focus-visible{outline:1px solid var(--tinta);outline-offset:3px}
 #splash-btn[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.seg button,.seg button::after{transition:none}}
 @media (max-width:1360px){.brand span{display:none}}
 @media (max-width:1180px){.hint{display:none}.bar{grid-template-columns:auto 1fr}.seg{justify-self:end}}
 @media (max-width:899px){
-  .bar{grid-template-columns:1fr auto;padding:0 12px}
+  .bar{grid-template-columns:1fr auto;padding:0 16px}
   .hint,.brand span,.seg [data-mode=both]{display:none}
-  .bar{grid-template-columns:auto 1fr;gap:10px}.seg{justify-self:end}.seg{max-width:calc(100vw - 110px);overflow-x:auto}.seg button{padding:8px 10px;font-size:13px;white-space:nowrap}
+  .bar{grid-template-columns:auto 1fr;gap:10px}.seg{justify-self:end}.seg{max-width:calc(100vw - 110px);overflow-x:auto}.seg{gap:16px}.seg button{white-space:nowrap}
 }
 </style>
 </head>

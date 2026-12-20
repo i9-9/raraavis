@@ -1,11 +1,9 @@
 /* ===== Opción 3 — inspirada en slanted.de =====
-   Barra negra, navegación grande, hero partido con píldora, intros en serif grande,
+   Barra negra, navegación grande, hero partido con píldora, intros en Avenir grande,
    grilla de libros sobre gris claro con etiquetas, filetes entre secciones. */
 @font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(../fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(../fonts/rubik-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:400;font-display:swap;src:url(../fonts/newsreader-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:500;font-display:swap;src:url(../fonts/newsreader-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(../fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 img{display:block;max-width:100%}
@@ -17,7 +15,7 @@ ul{list-style:none}
 
 .o3{--ink:#111;--pink:#ff9fff;--lime:#a5e225;--soft:#ffe3ff;--tile:#f1f2f4;--pad:clamp(14px,1.6vw,24px);
   font-family:"Rubik",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-size:18px;line-height:1.35}
-.ser{font-family:"Newsreader",Georgia,serif;font-weight:400;letter-spacing:-.005em}
+.ser{font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-weight:400;letter-spacing:0}
 
 /* Barra superior + navegación grande */
 .top{position:sticky;top:0;z-index:30;background:#fff}
@@ -66,7 +64,7 @@ ul{list-style:none}
 /* Secciones */
 .sec{padding:clamp(28px,3vw,44px) var(--pad) clamp(40px,4vw,64px);border-bottom:1px solid var(--ink)}
 .sec h2{text-align:center;font-size:clamp(20px,1.6vw,24px);font-weight:500;margin-bottom:clamp(14px,1.6vw,24px)}
-.sec .big{all:unset;display:block;font-family:"Newsreader",Georgia,serif;font-size:clamp(26px,2.65vw,40px);line-height:1.2;max-width:none}
+.sec .big{all:unset;display:block;font-family:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;font-size:clamp(26px,2.65vw,40px);line-height:1.2;max-width:none}
 .sec .big strong{font-weight:400;font-style:italic}
 .sec .mid{font-size:clamp(22px,2.12vw,32px);line-height:1.25;margin-bottom:clamp(20px,2.4vw,36px)}
 .lnk{display:inline-block;margin-top:clamp(16px,1.6vw,24px);font-size:clamp(20px,2.12vw,32px);color:#000;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
@@ -111,7 +109,7 @@ ul{list-style:none}
 .post .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .post:hover .pimg img{transform:scale(1.03)}
 .post .meta{font-size:14px;color:#555}
-.post b{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(20px,1.6vw,24px);line-height:1.2}
+.post b{font-family:"Rubik",system-ui,sans-serif;font-weight:500;font-size:clamp(20px,1.6vw,24px);line-height:1.2}
 .post:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* Autorxs */

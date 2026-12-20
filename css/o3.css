@@ -135,10 +135,10 @@ ul{list-style:none}
 .nl .msg{position:absolute;left:0;right:0;top:64px;font-size:16px;display:none}
 .nl[data-state=error] .msg,.nl[data-state=ok] .msg{display:block}
 .nl[data-state=error] input{border-color:#d22}
-.nlsec{padding-bottom:84px}
+.nlsec{padding-bottom:84px;border-bottom:0}
 
 /* Pie */
-.foot{background:#f5f5f5;color:#000;border-top:1px solid #000;padding:36px var(--pad) 22px}
+.foot{background:#f5f5f5;color:#000;padding:36px var(--pad) 22px}
 .foot .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .foot h3{font-size:24px;font-weight:500;margin-bottom:12px}
 .foot li{font-size:18px;line-height:1.55;color:#333}

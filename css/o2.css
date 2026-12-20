@@ -17,6 +17,8 @@
 .o2 .rule.l{background:var(--linea)}
 .o2 .rule.w{background:#fff}
 .o2 .sect{position:relative;background:var(--fondo);overflow:clip}
+/* Ritmo vertical: X = 8; cada sección tiene 48 (6X) arriba y 48 abajo. --dy desplaza el contenido bajo el filete superior */
+.o2 .sect > *:not(.rule:first-child){margin-top:var(--dy,0px)}
 
 /* Header */
 .o2 .nav{left:calc(562 * var(--u));top:calc(94 * var(--u));display:flex;align-items:center;gap:calc(58 * var(--u));height:calc(24 * var(--u))}

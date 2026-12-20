@@ -21,7 +21,15 @@
 .o2 .sect > *:not(.rule:first-child){margin-top:var(--dy,0px)}
 
 /* Header */
-.o2 .nav{left:calc(562 * var(--u));top:calc(94 * var(--u));display:flex;align-items:center;gap:calc(58 * var(--u));height:calc(24 * var(--u))}
+.o2 .nav{left:calc(562 * var(--u));top:calc(64 * var(--u));width:calc(910 * var(--u));display:flex;align-items:center;gap:calc(48 * var(--u));height:calc(16 * var(--u) + 8px);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.o2 .nav .ut{margin-left:auto;display:flex;gap:calc(32 * var(--u))}
+.o2 .nav .ut a{position:relative}
+/* Marquee de la bajada: chico, continuo, sin pausa */
+.o2 .mq{overflow:hidden;display:flex;align-items:center;font-size:calc(12 * var(--u));line-height:calc(16 * var(--u));letter-spacing:.04em;white-space:nowrap}
+.o2 .mq-t{display:flex;flex:none;animation:o2mq 60s linear infinite}
+.o2 .mq-t span{flex:none;padding-right:calc(48 * var(--u))}
+@keyframes o2mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.o2 .mq-t{animation:none}}
 .o2 .nav .dd{display:flex;align-items:center;gap:calc(8 * var(--u))}
 .o2 .nav .dd img{width:calc(6.93 * var(--u));height:calc(4.5 * var(--u));transform:rotate(180deg)}
 
@@ -58,7 +66,7 @@
 .o2 .zocalo{height:calc(72 * var(--u));background:var(--tinta);color:#fff;position:relative}
 
 /* Desplegable Libros */
-.o2 .mega{position:absolute;left:0;top:calc(163 * var(--u));width:100%;height:calc(340 * var(--u));background:#fff;border-bottom:max(1px,calc(1 * var(--u))) solid var(--tinta);z-index:30}
+.o2 .mega{position:absolute;left:0;top:calc(121 * var(--u));width:100%;height:calc(340 * var(--u));background:#fff;border-bottom:max(1px,calc(1 * var(--u))) solid var(--tinta);z-index:30}
 /* apertura: la hoja baja (clip) y aparece; cierre más corto */
 .o2 .mega{visibility:hidden;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity 140ms ease-out,clip-path 140ms ease-out,visibility 0s linear 140ms}
 .o2 .mega.open{visibility:visible;opacity:1;clip-path:inset(0 0 -2px 0);transition:opacity 220ms cubic-bezier(.2,.7,.2,1),clip-path 320ms cubic-bezier(.2,.7,.2,1),visibility 0s}

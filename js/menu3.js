@@ -6,7 +6,9 @@
   function closeAll() { items.forEach(function (n) { n.classList.remove('open'); n.querySelector('.nt').setAttribute('aria-expanded', 'false'); }); }
   function open(n) { clearTimeout(t); if (top.classList.contains('full')) return; closeAll(); n.classList.add('open'); n.querySelector('.nt').setAttribute('aria-expanded', 'true'); }
   function later() { clearTimeout(t); t = setTimeout(closeAll, 160); }
-  items.forEach(function (n) {
+  items.forEach(function (n, c) {
+    n.style.setProperty('--c', c);
+    [].forEach.call(n.querySelectorAll('.dd li'), function (li, i) { li.style.setProperty('--i', i); });
     var a = n.querySelector('.nt');
     n.addEventListener('mouseenter', function () { open(n); });
     n.addEventListener('mouseleave', later);

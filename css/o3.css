@@ -153,3 +153,4 @@ ul{list-style:none}
 .top .icons a,.mbtn,.foot a{position:relative}
 .top .icons a::after,.mbtn::after{content:"";position:absolute;inset:-11px}
 .foot a::after{content:"";position:absolute;inset:-12px -4px}
+@media (max-width:560px){.nl{flex-wrap:wrap}.nl input{flex:1 1 100%;min-width:0}.nl button{flex:1 1 100%}}

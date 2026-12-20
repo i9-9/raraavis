@@ -106,7 +106,7 @@ ul{list-style:none}
 .nl[data-state=error] input{border-color:#d22}
 
 /* Pie */
-.foot{padding:0 var(--m) 24px;font-size:15px}
+.foot{padding:40px var(--m) 24px;font-size:15px;background:#f5f5f5}
 .f1,.f2{display:flex;justify-content:space-between;gap:24px}
 .f1{padding-bottom:56px}
 .foot h3{font-size:15px;font-weight:600;margin-bottom:8px}

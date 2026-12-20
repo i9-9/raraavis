@@ -21,7 +21,7 @@
 .o2 .sect > *:not(.rule:first-child){margin-top:var(--dy,0px)}
 
 /* Header */
-.o2 .nav{left:calc(557.66 * var(--u));top:calc(64 * var(--u));width:calc(930.34 * var(--u));display:flex;align-items:center;gap:calc(48 * var(--u));height:calc(16 * var(--u) + 8px);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.o2 .nav{left:calc(557.66 * var(--u));top:calc(64 * var(--u));width:calc(930.34 * var(--u));display:flex;align-items:center;gap:calc(48 * var(--u));height:calc(16 * var(--u) + 8px);text-transform:uppercase;font-weight:700;letter-spacing:0;font-size:calc(14 * var(--u));line-height:calc(24 * var(--u))}
 .o2 .nav .ut{margin-left:auto;display:flex;gap:calc(32 * var(--u))}
 .o2 .nav .ut a{position:relative}
 /* Marquee de la bajada: chico, continuo, sin pausa */

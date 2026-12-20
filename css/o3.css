@@ -33,12 +33,12 @@ ul{list-style:none}
 .dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--pink);padding:8px var(--pad) 24px;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);
   transition:clip-path .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
 .dd a{display:block;font-size:var(--s4);line-height:1.25;padding:0}
-.dd a{transition:background-color .16s,color .16s}
-@media (min-width:901px){
-  .dd a{margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
-  .dd a:hover,.dd a:focus-visible{background:#000;color:var(--pink)}
+.dd a{transition:color .3s cubic-bezier(.22,1,.36,1)}
+/* Hover como en la referencia: solo cambia el color; el ítem apuntado queda en negro y los demás bajan de tono */
+@media (hover:hover) and (min-width:901px){
+  .dd:has(a:hover) a:not(:hover),.dd:has(a:focus-visible) a:not(:focus-visible){color:rgba(0,0,0,.42)}
 }
-@media (max-width:900px){.dd a:active{background:#000;color:var(--pink)}}
+@media (max-width:900px){.dd a:active{color:rgba(0,0,0,.42)}}
 .dd .gap{height:clamp(14px,1.4vw,22px)}
 .ni.open .nt{background:var(--pink)}
 /* Animación: la columna se revela de arriba hacia abajo (ease-out expo suave, 420 ms) y sus ítems entran escalonados;

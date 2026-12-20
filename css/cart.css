@@ -59,7 +59,7 @@ html.rc-lock{overflow:hidden}
 .rc-o3 .rc-tag{background:#a5e225}
 .rc-o3 .rc-ti{font-family:"Rubik",system-ui,sans-serif}
 /* Opción 4: grotesca, píldoras de contorno */
-.rc-o4 .rc-panel{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.rc-o4 .rc-panel{font-family:"Rubik",system-ui,sans-serif;letter-spacing:0}
 .rc-o4 .rc-head{border-bottom:1px solid #111}
 .rc-o4 .rc-head h2{font-weight:600;font-size:20px}
 .rc-o4 .rc-go{background:#111;color:#fff;border-radius:999px;height:46px}

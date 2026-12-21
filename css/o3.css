@@ -29,11 +29,11 @@ ul{list-style:none}
 .top .ct span{min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--pink);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:var(--s1);font-weight:500}
 .big{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink);background:#fff}
 .ni{position:relative}
-.nt{display:block;padding:4px var(--pad);font-size:var(--s3);line-height:1.2;transition:background-color .2s cubic-bezier(.22,1,.36,1)}
+.nt{display:block;padding:4px var(--pad);font-size:var(--s4);line-height:1.2;transition:background-color .2s cubic-bezier(.22,1,.36,1)}
 /* Desplegable: columna rosa del ancho del ítem, mismo tamaño de letra */
 .dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--pink);padding:8px var(--pad) 21px;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);
   transition:clip-path .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
-.dd a{display:block;font-size:var(--s3);line-height:1.25;padding:0}
+.dd a{display:block;font-size:var(--s4);line-height:1.25;padding:0}
 .dd a{transition:color .3s cubic-bezier(.22,1,.36,1)}
 /* Hover como en la referencia: solo cambia el color; el ítem apuntado queda en negro y los demás bajan de tono */
 @media (hover:hover) and (min-width:901px){

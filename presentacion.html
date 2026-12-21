@@ -4,33 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rara Avis — Presentación</title>
-<meta name="claude:search" content="Presentación de 11 láminas de la propuesta de nueva web para una editorial: punto de partida, requerimientos, criterios, las dos opciones de diseño, comparativa y próximos pasos. Se avanza con flechas del teclado o botones. Fondo gris claro, láminas blancas.">
+<meta name="claude:search" content="Presentación de 12 láminas de la propuesta de nueva web para una editorial: punto de partida, requerimientos, criterios, las cuatro opciones de diseño con capturas de escritorio y mobile, comparativa y próximos pasos y cierre. Se avanza con flechas del teclado o botones.">
 <style>
 @font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Helvetica Now Display";font-weight:700;font-display:swap;src:url(fonts/HelveticaNowDisplay-Bold.ttf) format("truetype")}
+@font-face{font-family:"Helvetica Now Text";font-weight:400;font-display:swap;src:url(fonts/HelveticaNowText-Regular.ttf) format("truetype")}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--tinta:#2c2c2c;--linea:#dedede;--ease:cubic-bezier(.2,.7,.2,1)}
-html,body{height:100%;background:#f1f1f1;color:var(--tinta);font-family:"Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--tinta:#2c2c2c;--linea:#dedede;--rosa:#ff9fff;--mute:#737373;--ease:cubic-bezier(.22,1,.36,1);--iv:#1f1f1f;--ivf:#fafafa;--ivl:#e5e5e5;--ivm:#666;--hd:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;--tx:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+html,body{height:100%;background:var(--ivf);color:var(--tinta);font-family:"Rubik",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{display:grid;grid-template-rows:1fr auto}
 .view{position:relative;min-height:0;padding:24px 24px 8px;display:flex;align-items:center;justify-content:center}
-.slide{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 96px) * 16 / 9));background:#fff;box-shadow:0 1px 0 #00000012,0 8px 24px #00000014}
-.slide img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 200ms ease-out}
-.slide img.on{opacity:1}
-.hit{position:absolute;top:0;bottom:0;width:18%;background:none;border:0;cursor:pointer;z-index:2}
-.hit.prev{left:0}.hit.next{right:0}
-.hit:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
-.hit[disabled]{cursor:default}
-.ctl{display:flex;align-items:center;justify-content:center;gap:20px;padding:10px 20px 18px;font-size:14px}
-.ctl button{appearance:none;border:1px solid var(--tinta);background:#fff;color:var(--tinta);font:inherit;font-size:14px;line-height:20px;padding:8px 16px;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,transform 80ms ease-out}
-.ctl button:hover:not([disabled]){background:var(--tinta);color:#fff}
-.ctl button:active:not([disabled]){background:#000;color:#fff;transform:translateY(1px)}
-.ctl button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
-.ctl button[disabled]{border-color:var(--linea);color:#8a8a8a;cursor:default}
-.cnt{min-width:210px;text-align:center}
-.cnt b{font-weight:500}
-.cnt span{color:#737373;margin-left:10px}
+.slide{--u:calc(100cqw / 1920);container-type:inline-size;position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 96px) * 16 / 9));background:#fff;box-shadow:0 0 0 1px var(--ivl);overflow:hidden}
+.sl{position:absolute;inset:0;padding:calc(48*var(--u)) calc(56*var(--u));opacity:0;visibility:hidden;transition:opacity 200ms ease-out,visibility 0s linear 200ms;font-size:calc(26*var(--u));line-height:1.35}
+.sl.on{opacity:1;visibility:visible;transition:opacity 300ms var(--ease),visibility 0s}
+.hd{display:flex;justify-content:space-between;font-size:calc(20*var(--u));line-height:1}
+.k{display:flex;align-items:center;gap:calc(10*var(--u))}.k i{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:var(--rosa)}
+h1,h2{font-weight:500;letter-spacing:-.045em;line-height:1}
+h2{font-size:calc(120*var(--u));margin:calc(40*var(--u)) 0 calc(56*var(--u))}
+.cover{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:calc(56*var(--u))}
+.cover .brand{font-size:calc(28*var(--u))}
+.cover h1{font-size:calc(250*var(--u));font-weight:500}.cover h1 span{display:block;font-weight:400;font-size:calc(100*var(--u));letter-spacing:-.04em;margin-top:calc(8*var(--u))}
+.cover .meta{font-size:calc(26*var(--u))}
+.band{position:absolute;left:0;right:0;bottom:0;height:calc(40*var(--u));background:var(--rosa)}
+.split{display:grid;grid-template-columns:calc(560*var(--u)) 1fr;gap:calc(64*var(--u));align-items:start}
+.lead{font-size:calc(34*var(--u));line-height:1.3}
+.rows{list-style:none;border-top:1px solid var(--tinta)}
+.rows li{display:grid;grid-template-columns:calc(56*var(--u)) calc(400*var(--u)) 1fr;gap:calc(16*var(--u));padding:calc(38*var(--u)) 0;font-size:calc(30*var(--u));border-bottom:1px solid var(--tinta);align-items:baseline}
+.rows.wide li{grid-template-columns:calc(80*var(--u)) calc(520*var(--u)) 1fr;padding:calc(44*var(--u)) 0;font-size:calc(34*var(--u))}
+.rows b{font-weight:500;font-size:calc(60*var(--u));letter-spacing:-.02em}.rows.wide b{font-size:calc(68*var(--u))}
+.n{font-size:calc(20*var(--u));align-self:start}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(48*var(--u))}
+.col{border-top:1px solid var(--tinta);padding-top:calc(24*var(--u))}
+.col h3{font-weight:500;font-size:calc(64*var(--u));letter-spacing:-.02em;margin:calc(20*var(--u)) 0 calc(28*var(--u))}
+.col ul{list-style:none;display:grid;gap:calc(16*var(--u));font-size:calc(30*var(--u))}.col p{font-size:calc(32*var(--u))}.col p{max-width:22em}
+.foot2{position:absolute;left:calc(56*var(--u));right:calc(56*var(--u));bottom:calc(56*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(48*var(--u));border-top:1px solid var(--tinta);padding-top:calc(24*var(--u))}
+.foot2 small,.otxt small,figcaption small,th small{display:block;font-size:calc(18*var(--u));letter-spacing:.04em;margin-bottom:calc(10*var(--u));color:var(--tinta)}
+.foot2 p{font-size:calc(28*var(--u))}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(32*var(--u))}
+.four img{width:100%;height:auto;aspect-ratio:1512/1260;object-fit:cover;object-position:top;border:1px solid var(--linea)}
+figcaption{margin-top:calc(24*var(--u))}figcaption b{display:block;font-weight:500;font-size:calc(46*var(--u));letter-spacing:-.02em;line-height:1.1;margin-bottom:calc(12*var(--u))}figcaption span{font-size:calc(28*var(--u));display:block}
+.opt .otxt{position:absolute;left:calc(56*var(--u));top:calc(128*var(--u));width:calc(420*var(--u))}
+.opt h2{font-size:calc(76*var(--u));margin:0 0 calc(32*var(--u))}
+.opt ul{list-style:none;margin-top:calc(40*var(--u));border-top:1px solid var(--tinta)}
+.opt li{padding:calc(20*var(--u)) 0;border-bottom:1px solid var(--tinta);font-size:calc(24*var(--u));line-height:1.3}
+.opt img{position:absolute;border:1px solid var(--linea);background:#fff}
+.opt .dk{left:calc(520*var(--u));top:calc(128*var(--u));width:calc(920*var(--u));height:calc(766.7*var(--u))}
+.opt .mb{left:calc(1488*var(--u));top:calc(128*var(--u));width:calc(354*var(--u));height:calc(766.7*var(--u));object-fit:cover;object-position:top}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;font-weight:400;vertical-align:top;padding:calc(20*var(--u)) calc(28*var(--u)) calc(20*var(--u)) 0;border-bottom:1px solid var(--tinta);font-size:calc(27*var(--u));line-height:1.3}
+thead th{font-weight:500;font-size:calc(46*var(--u));letter-spacing:-.02em;border-bottom:1px solid var(--tinta);padding-bottom:calc(24*var(--u))}
+tbody th{font-size:calc(20*var(--u));letter-spacing:.04em;width:calc(250*var(--u))}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:48px;padding:0 24px;margin-top:8px;box-shadow:inset 0 1px 0 var(--ivl);font-family:var(--hd);font-weight:700;letter-spacing:-.02em;font-size:14px}
+.hit{position:absolute;top:0;bottom:0;width:18%;background:none;border:0;cursor:pointer;z-index:2}.hit.prev{left:0}.hit.next{right:0}
+.hit:focus-visible{outline:1px solid var(--iv);outline-offset:-4px}.hit[disabled]{cursor:default}
+.cnt{white-space:nowrap}.cnt span{font-family:var(--tx);font-weight:400;letter-spacing:0;font-size:calc(14px / 1.272);color:var(--ivm);margin-left:16px}
+.nav{display:flex;gap:24px;justify-self:center}
+.ctl button{appearance:none;border:0;background:none;color:var(--iv);font:inherit;letter-spacing:inherit;padding:14px 0;cursor:pointer;position:relative;opacity:.45;transition:opacity .3s var(--ease)}
+.ctl button::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--iv);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.ctl button:hover:not([disabled]){opacity:1}.ctl button:hover:not([disabled])::after{transform:scaleX(1)}
+.ctl button:focus-visible{outline:1px solid var(--iv);outline-offset:4px}
+.ctl button[disabled]{opacity:.18;cursor:default}
+.keys{justify-self:end;font-family:var(--tx);font-weight:400;letter-spacing:0;font-size:calc(14px / 1.272);color:var(--ivm)}
+/* Portada y cierre: identidad de inevares.com */
+.iv{background:var(--ivf);color:var(--iv);font-family:var(--tx);display:flex;flex-direction:column;justify-content:space-between;padding:calc(56*var(--u))}
+.iv .ivh{display:flex;justify-content:space-between;font-family:var(--hd);font-weight:700;letter-spacing:-.02em;font-size:calc(30*var(--u));line-height:1.2}
+.iv .ivm h1{font-family:var(--hd);font-weight:700;letter-spacing:-.02em;font-size:calc(205*var(--u));line-height:1;margin:calc(24*var(--u)) 0}
+.iv .ivs{font-size:calc(48.5*var(--u));line-height:1.2;letter-spacing:-.02em}
+.iv .ivf{display:grid;grid-template-columns:1fr 1fr 1fr;box-shadow:inset 0 1px 0 var(--ivl);padding-top:calc(24*var(--u));font-size:calc(30*var(--u));line-height:1.2}
+.iv .ivf b{font-family:var(--hd);font-weight:700;letter-spacing:-.02em}.iv .ivf span{color:var(--ivm)}
+@media (max-width:640px){.ctl{grid-template-columns:1fr auto;padding:0 16px}.keys{display:none}.cnt span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
-@media (max-width:640px){.view{padding:12px}.cnt{min-width:0}.cnt span{display:none}}
+@media (max-width:640px){.view{padding:12px}}
 </style>
 </head>
 <body>
@@ -38,44 +83,49 @@ body{display:grid;grid-template-rows:1fr auto}
   <div class="slide" id="slide" role="group" aria-roledescription="lámina" aria-live="polite">
     <button class="hit prev" aria-label="Lámina anterior"></button>
     <button class="hit next" aria-label="Lámina siguiente"></button>
+<section class="sl iv cover"><div class="ivh"><span>Propuesta de diseño web</span><span>Diciembre 2026</span></div><div class="ivm"><p class="ivs">Rara Avis Editorial</p><h1>Nueva web</h1><p class="ivs">Cuatro opciones de diseño</p></div><div class="ivf"><b>Ivan Nevares</b><span>graphic design &amp; front end development</span><span>inevares.com</span></div></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>02 — Punto de partida</span><span class="pg">02 / 12</span></header><h2>Un solo sitio</h2><div class="split"><p class="lead">Hoy la editorial vive en dos webs: la institucional y la tienda. La nueva las une.</p><ol class="rows"><li><span class="n">01</span><b>Dos webs</b><span>La institucional y la tienda casi no se linkean entre sí.</span></li><li><span class="n">02</span><b>Pop-ups</b><span>Los libros se abren en ventanas emergentes.</span></li><li><span class="n">03</span><b>Navegación</b><span>Es incómoda de recorrer y hay que scrollear demasiado.</span></li><li><span class="n">04</span><b>Inicio</b><span>Logo, menú y banners ocupan casi toda la pantalla.</span></li></ol></div></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>03 — Brief</span><span class="pg">03 / 12</span></header><h2>Requerimientos</h2><div class="cols"><div class="col"><span class="n">01</span><h3>Libros primero</h3><ul><li>Novedades destacadas</li><li>Ficha con precio, ISBN y colección</li><li>Libros relacionados y temas clickeables</li></ul></div><div class="col"><span class="n">02</span><h3>Más contenido</h3><ul><li>Blog con más peso</li><li>Agenda de eventos</li><li>Los 10 años, con la ilustración de Tito</li><li>Catálogo en PDF</li></ul></div><div class="col"><span class="n">03</span><h3>Menos fricción</h3><ul><li>Sin pop-ups</li><li>Todo clickeable y relacionado</li><li>Un inicio sin tanto scroll</li><li>Tienda e institucional en un solo sitio</li></ul></div></div></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>04 — Racional</span><span class="pg">04 / 12</span></header><h2>Criterios</h2><div class="cols"><div class="col"><span class="n">01</span><h3>Limpio</h3><p>Aire, pocas decisiones por pantalla y una navegación evidente.</p></div><div class="col"><span class="n">02</span><h3>Editorial</h3><p>Jerarquía tipográfica, grilla visible y autorxs con presencia, como en una revista.</p></div><div class="col"><span class="n">03</span><h3>Libros al centro</h3><p>La tapa es la protagonista y el color de la interfaz sale de las tapas.</p></div></div><div class="foot2"><div><small>CON PERSONALIDAD</small><p>Autor en versalitas, líneas finas como grilla y color por colección.</p></div><div><small>REFERENCIAS</small><p>Hoxton Mini Press, MACK Books, Blackie Books, Thames &amp; Hudson, Kein &amp; Aber, Fitzcarraldo.</p></div></div></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>05 — Opciones</span><span class="pg">05 / 12</span></header><h2>Cuatro caminos</h2><div class="four"><figure><img src="img/pres/o1-d.webp" alt="Home de la opción 1" width="1512" height="1260" loading="lazy"><figcaption><small>OPCIÓN 1</small><b>Continuidad</b><span>Los bloques de la web actual, ordenados y completos.</span></figcaption></figure><figure><img src="img/pres/o2-d.webp" alt="Home de la opción 2" width="1512" height="1260" loading="lazy"><figcaption><small>OPCIÓN 2</small><b>Catálogo razonado</b><span>La home como entrada al catálogo anotado de la editorial.</span></figcaption></figure><figure><img src="img/pres/o3-d.webp" alt="Home de la opción 3" width="1512" height="1260" loading="lazy"><figcaption><small>OPCIÓN 3</small><b>Navegación grande</b><span>Un menú grande y directo, con la portada partida en dos.</span></figcaption></figure><figure><img src="img/pres/o4-d.webp" alt="Home de la opción 4" width="1512" height="1260" loading="lazy"><figcaption><small>OPCIÓN 4</small><b>Imagen y tapas</b><span>Márgenes mínimos, imágenes grandes y filas de tapas.</span></figcaption></figure></div></section>
+<section class="sl opt"><header class="hd"><span class="k"><i></i>06 — Opciones</span><span class="pg">06 / 12</span></header><div class="otxt"><small>OPCIÓN 1</small><h2>Continuidad</h2><p class="lead">Los bloques de la web actual, ordenados y completos.</p><ul><li>Home completa: portada, novedades, blog, destacados, colecciones, newsletter y autorxs.</li><li>Verde lima y rosa como acento, con tipografía grande.</li><li>Carrito lateral.</li></ul></div><img class="dk" src="img/pres/o1-d.webp" alt="Opción 1, versión de escritorio" width="1512" height="1260" loading="lazy"><img class="mb" src="img/pres/o1-m.webp" alt="Opción 1, versión mobile" width="390" height="844" loading="lazy"></section>
+<section class="sl opt"><header class="hd"><span class="k"><i></i>07 — Opciones</span><span class="pg">07 / 12</span></header><div class="otxt"><small>OPCIÓN 2</small><h2>Catálogo razonado</h2><p class="lead">La home como entrada al catálogo anotado de la editorial.</p><ul><li>Libro destacado con ficha y lista de novedades.</li><li>Blanco, gris y negro; el color aparece solo por colección.</li><li>Menús desplegables de Libros, Blog y Editorial.</li></ul></div><img class="dk" src="img/pres/o2-d.webp" alt="Opción 2, versión de escritorio" width="1512" height="1260" loading="lazy"><img class="mb" src="img/pres/o2-m.webp" alt="Opción 2, versión mobile" width="390" height="844" loading="lazy"></section>
+<section class="sl opt"><header class="hd"><span class="k"><i></i>08 — Opciones</span><span class="pg">08 / 12</span></header><div class="otxt"><small>OPCIÓN 3</small><h2>Navegación grande</h2><p class="lead">Un menú grande y directo, con la portada partida en dos.</p><ul><li>Barra negra y cuatro secciones en grande: Libros, Autorxs, Blog y Editorial.</li><li>Portada partida con el botón «Comprar libros».</li><li>Grilla de libros con etiquetas de preventa y destacado.</li></ul></div><img class="dk" src="img/pres/o3-d.webp" alt="Opción 3, versión de escritorio" width="1512" height="1260" loading="lazy"><img class="mb" src="img/pres/o3-m.webp" alt="Opción 3, versión mobile" width="390" height="844" loading="lazy"></section>
+<section class="sl opt"><header class="hd"><span class="k"><i></i>09 — Opciones</span><span class="pg">09 / 12</span></header><div class="otxt"><small>OPCIÓN 4</small><h2>Imagen y tapas</h2><p class="lead">Márgenes mínimos, imágenes grandes y filas de tapas.</p><ul><li>Dos imágenes grandes con epígrafe.</li><li>Filas de seis tapas con precio.</li><li>Frase institucional enorme y botones de contorno.</li></ul></div><img class="dk" src="img/pres/o4-d.webp" alt="Opción 4, versión de escritorio" width="1512" height="1260" loading="lazy"><img class="mb" src="img/pres/o4-m.webp" alt="Opción 4, versión mobile" width="390" height="844" loading="lazy"></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>10 — Opciones</span><span class="pg">10 / 12</span></header><h2>Lado a lado</h2><table><thead><tr><th></th><th><small>OPCIÓN 1</small>Continuidad</th><th><small>OPCIÓN 2</small>Catálogo razonado</th><th><small>OPCIÓN 3</small>Navegación grande</th><th><small>OPCIÓN 4</small>Imagen y tapas</th></tr></thead><tbody><tr><th>PUNTO DE PARTIDA</th><td>La home actual y sus bloques.</td><td>El catálogo anotado de la editorial.</td><td>La navegación: un menú grande y directo.</td><td>Las imágenes grandes y las filas de tapas.</td></tr><tr><th>COLOR</th><td>Verde lima como acento.</td><td>Solo por colección.</td><td>Rosa de la marca sobre negro y blanco.</td><td>Negro y blanco; el color lo ponen las tapas.</td></tr><tr><th>TIPOGRAFÍA</th><td>Rubik, con escala tradicional.</td><td>Rubik, con jerarquía de grilla suiza.</td><td>Rubik, con Avenir en los textos de apertura.</td><td>Rubik, con Avenir en los textos descriptivos.</td></tr><tr><th>NAVEGACIÓN</th><td>Siete ítems en una fila.</td><td>Tres menús con desplegable.</td><td>Cuatro secciones grandes y menú completo.</td><td>Siete ítems, con Agenda y Acerca de.</td></tr><tr><th>CAMBIO RESPECTO DE HOY</th><td>Bajo</td><td>Alto</td><td>Medio</td><td>Medio</td></tr></tbody></table></section>
+<section class="sl"><header class="hd"><span class="k"><i></i>11 — Siguiente</span><span class="pg">11 / 12</span></header><h2>Cómo seguimos</h2><ol class="rows wide"><li><span class="n">01</span><b>Elegir</b><span>Una dirección, o combinar elementos de las cuatro.</span></li><li><span class="n">02</span><b>Ajustar</b><span>La home, a partir de las devoluciones.</span></li><li><span class="n">03</span><b>Diseñar</b><span>El resto: ficha de libro, autorxs, blog, agenda y 10 años.</span></li><li><span class="n">04</span><b>Llevar a la web</b><span>El diseño, con sus animaciones.</span></li></ol></section>
+<section class="sl iv cover"><div class="ivh"><span>Rara Avis Editorial</span><span>Nueva web</span></div><div class="ivm"><h1>Gracias</h1><p class="ivs">Cuatro opciones de diseño, una sola web.</p></div><div class="ivf"><b>Ivan Nevares</b><span>graphic design &amp; front end development</span><span>inevares.com</span></div></section>
   </div>
 </main>
 <footer class="ctl">
-  <button id="prev">← Anterior</button>
   <p class="cnt" id="cnt"></p>
-  <button id="next">Siguiente →</button>
+  <div class="nav"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+  <p class="keys">← → para navegar</p>
 </footer>
 <script>
 (function(){
-  var T=['Portada','Punto de partida','Requerimientos','Criterios de diseño','Dos caminos','Opción 1 · Continuidad','Opción 1 · Secciones','Opción 2 · Catálogo razonado','Opción 2 · Secciones','Comparativa','Próximos pasos'];
-  var slide=document.getElementById('slide'), cnt=document.getElementById('cnt'), prev=document.getElementById('prev'), next=document.getElementById('next');
-  var imgs=T.map(function(t,i){
-    var im=new Image(); im.src='img/pres/'+String(i+1).padStart(2,'0')+'.webp'; im.alt='Lámina '+(i+1)+': '+t; im.width=1920; im.height=1080;
-    im.loading=i<2?'eager':'lazy'; slide.insertBefore(im,slide.firstChild); return im;
-  });
-  var cur=-1;
+  var T=["Portada", "Punto de partida", "Requerimientos", "Criterios de diseño", "Cuatro caminos", "Opción 1 · Continuidad", "Opción 2 · Catálogo razonado", "Opción 3 · Navegación grande", "Opción 4 · Imagen y tapas", "Comparativa", "Próximos pasos", "Cierre"];
+  var slide=document.getElementById('slide'),cnt=document.getElementById('cnt'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  var S=[].slice.call(slide.querySelectorAll('.sl')),cur=-1,hp=slide.querySelector('.hit.prev'),hn=slide.querySelector('.hit.next');
+  function load(s){[].forEach.call(s.querySelectorAll('img'),function(i){i.loading='eager'})}
   function go(n,push){
     n=Math.max(0,Math.min(T.length-1,n)); if(n===cur) return;
-    if(cur>=0) imgs[cur].classList.remove('on');
-    cur=n; imgs[n].classList.add('on'); imgs[n].loading='eager';
-    if(imgs[n+1]) imgs[n+1].loading='eager';
+    if(cur>=0) S[cur].classList.remove('on');
+    cur=n; S[n].classList.add('on'); load(S[n]); if(S[n+1]) load(S[n+1]);
     cnt.innerHTML='<b>'+String(n+1).padStart(2,'0')+' / '+T.length+'</b><span>'+T[n]+'</span>';
-    prev.disabled=n===0; next.disabled=n===T.length-1;
-    document.querySelector('.hit.prev').disabled=prev.disabled; document.querySelector('.hit.next').disabled=next.disabled;
+    prev.disabled=hp.disabled=n===0; next.disabled=hn.disabled=n===T.length-1;
     if(push!==false) try{history.replaceState(null,'','#'+(n+1))}catch(_){}
   }
-  prev.onclick=function(){go(cur-1)}; next.onclick=function(){go(cur+1)};
-  document.querySelector('.hit.prev').onclick=prev.onclick; document.querySelector('.hit.next').onclick=next.onclick;
+  prev.onclick=hp.onclick=function(){go(cur-1)}; next.onclick=hn.onclick=function(){go(cur+1)};
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') {e.preventDefault();go(cur+1)}
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
     else if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
     else if(e.key==='Home') go(0); else if(e.key==='End') go(T.length-1);
     else if('1234567hH'.indexOf(e.key)>-1&&e.key.length===1&&parent!==window) parent.postMessage('tab:'+e.key,'*');
   });
   window.addEventListener('message',function(e){ if(e.data==='pres:next') go(cur+1); else if(e.data==='pres:prev') go(cur-1); });
-  var h=parseInt(location.hash.slice(1),10);
-  go(isNaN(h)?0:h-1,false);
+  var h=parseInt(location.hash.slice(1),10); go(isNaN(h)?0:h-1,false);
 })();
 </script>
 </body>

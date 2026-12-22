@@ -87,7 +87,7 @@ ul{list-style:none}
 .pc .pimg img{position:absolute;left:50%;top:9%;translate:-50% 0;height:82%;width:auto;box-shadow:0 6px 14px #0000002e;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 .pc:hover .pimg img{transform:translateY(-4px)}
 .bd{position:absolute;left:0;top:0;z-index:1;padding:4px 8px;font-size:var(--s2);line-height:1.3}
-.bd.pre{background:var(--pink)}
+.bd.pre{background:var(--lime)}
 .bd.dst{background:var(--pink)}
 .pc .pt{overflow-wrap:anywhere;display:flex;flex-direction:column;padding-top:8px;font-size:var(--s2);line-height:1.25}
 .pc .pt b{font-weight:500}
@@ -205,6 +205,6 @@ ul{list-style:none}
 
 /* Categoría por color: un cuadrado al final de la fila que nombra la colección (Rara Avis, Ensayo, Gallinero).
    Los fondos quedan en gris; el rosa de la marca es el único acento de la interfaz. */
-.cn,.post .mrow{display:flex;align-items:center;justify-content:space-between;gap:13px;padding-right:13px}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:13px;padding-right:13px}
 .sq{flex:none;display:block;width:16px;height:16px;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f}
-.o3.gradq .sq{width:56px;height:16px;background:linear-gradient(90deg,var(--tile),var(--c))}
+.gradq .sq{width:56px;height:16px;background:linear-gradient(90deg,var(--tile),var(--c))}

@@ -1,55 +1,34 @@
-/* Opción 1: búsqueda editorial del rosa. Tres usos, uno por clase en <body> (.ra, .rb, .rosa-c). */
-.o2 [data-ph]{background:var(--tinta2)}.o2 [data-pc]{color:var(--sobre)}
-.o2 .dark-t{color:var(--tinta)}
-.o2 .dark{background:none}
-.o2 ::selection,.mob2 ::selection{background:#ff9fff}
-/* La fila apuntada de Novedades */
+/* Opción 1: el margen. La columna de los títulos corre en papel rosa claro de punta a punta;
+   el rosa pleno aparece una sola vez, en 10 años. --papel es más claro que el rosa de Gallinero para no confundirse con esa colección. */
+.o2{--papel:#ffecff;--margen:calc(382 * var(--u))}
+.o2 main .sect:not(:first-of-type){background:linear-gradient(90deg,var(--papel) var(--margen),#fff 0)}
+.o2 main .sect:not(:first-of-type)>.rule:first-child{left:0!important;width:100%!important}
+/* Novedades arranca pegada a la sección anterior para que el margen no se corte */
+.o2 .sect:has(>.fcv){height:calc(836 * var(--u))!important}
+.o2 .nov{display:flow-root}.o2 .nov .nvl{margin-top:0!important}
+.o2 .nvl>.nv:first-child .rule.l{background:var(--tinta)}
 .o2 .nvb.rowlink:hover,.o2 .nvb.rowlink:active{background:none}
+.o2 .nvh{transition:height .45s cubic-bezier(.22,1,.36,1),background-color .16s}
+.o2 .nv:not(.open) .nvh:has(.nvb:hover,.nvb:focus-visible,.qa2:hover){background:var(--papel);box-shadow:calc(-17 * var(--u)) 0 var(--papel),calc(24 * var(--u)) 0 var(--papel)}
+/* 10 años */
+.o2 .sect:has(>.dark)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:max(1px,calc(1 * var(--u)));background:var(--tinta)}
+.o2 .dark{left:var(--margen);right:0;width:auto;height:100%;background:var(--c-ra)}
+.o2 .dark-t{color:var(--tinta)}.o2 .ul.dark-t:hover{color:#fff}
+.o2 [data-ph]{background:var(--papel)}.o2 [data-pc]{color:var(--tinta)}
+/* Bajada y menú desplegado siguen el mismo papel */
+.o2 .mq{background:var(--papel)}
+.o2 .mega{background:linear-gradient(90deg,var(--papel) var(--margen),#fff 0)}
+.o2 .pin:hover{background:none}
+.o2 ::selection,.mob2 ::selection{background:#ff9fff}
 
-/* ---- A. Rúbrica: el rosa es la segunda tinta. Filetes gruesos de apertura, folios y subrayados ---- */
-.rosa-a .o2 main .sect:not(:first-of-type)>.rule:first-child{height:calc(8 * var(--u));width:calc(341.46 * var(--u))!important;background:var(--c-ra)}
-.rosa-a .o2 main .sect:not(:first-of-type):not(.nov)::after{content:"";position:absolute;left:calc(398.18 * var(--u));right:calc(24 * var(--u));top:0;height:max(1px,calc(1 * var(--u)));background:var(--tinta)}
-.rosa-a .o2 .dark{display:none}
-.rosa-a .o2 .ul{box-shadow:0 calc(2 * var(--u)) 0 var(--c-ra)}
-.rosa-a .o2 .nv.open .ix,.rosa-a .o2 .nvh:has(.nvb:hover) .ix{background:var(--c-ra);box-shadow:0 0 0 calc(4 * var(--u)) var(--c-ra)}
-.rosa-a .o2 .nv.open .ix{left:calc(4 * var(--u))!important}
-.rosa-a .o2 [data-ph]{background:none;border:max(1px,calc(1 * var(--u))) solid var(--tinta)}.rosa-a .o2 [data-pc]{color:var(--tinta)}
-.rosa-a .o2 .mq{background:none;border-bottom:calc(8 * var(--u)) solid var(--c-ra);height:calc(32 * var(--u))!important}
-
-/* ---- B. Margen: la columna de títulos corre en papel rosa de punta a punta, como el margen de un cuaderno de notas ---- */
-.rosa-b{--papel:#ffecff}
-.rosa-b .o2 main .sect:not(:first-of-type){background:linear-gradient(90deg,var(--papel) calc(382 * var(--u)),#fff 0)}
-.rosa-b .o2 main .sect:not(:first-of-type)>.rule:first-child{left:0!important;width:100%!important}
-.rosa-b .o2 .dark{left:calc(382 * var(--u));width:auto;right:0;background:var(--c-ra)}
-.rosa-b .o2 [data-ph]{background:var(--papel)}.rosa-b .o2 [data-pc]{color:var(--tinta)}
-.rosa-b .o2 .nvh:has(.nvb:hover,.nvb:focus-visible){background:var(--papel)}
-.rosa-b .o2 .mq{background:var(--papel)}
-
-/* ---- C. Lámina: el rosa solo aparece detrás de una imagen, en su caja de la grilla ---- */
-.rosa-c .o2 .fcv{background:var(--c-ra);box-sizing:border-box;padding:calc(80 * var(--u));object-fit:contain!important}
-.rosa-c .o2 [data-ph]{background:var(--c-ra)}.rosa-c .o2 [data-pc]{color:var(--tinta)}
-.rosa-c .o2 .nvc{background:var(--c-ra);height:calc(300 * var(--u))}
-.rosa-c .o2 .nvc img{width:calc(148 * var(--u));height:calc(226 * var(--u));margin:calc(37 * var(--u)) auto}
-.rosa-c .o2 .mq{background:none;border-bottom:max(1px,calc(1 * var(--u))) solid var(--linea)}
-.rosa-c .o2 .nvh:has(.nvb:hover) .lista{color:var(--sec)}
-
-.rosa-a .o2 .sect:has(>.dark)::before{content:"";position:absolute;left:calc(24 * var(--u));width:calc(341.46 * var(--u));height:calc(8 * var(--u));background:var(--c-ra)}
-.rosa-b .o2 .sect:has(>.fcv){height:calc(836 * var(--u))!important}
-.rosa-b .o2 .nvl>.nv:first-child .rule.l{background:var(--tinta)}
-.rosa-b .o2 .nov{display:flow-root}.rosa-b .o2 .nov .nvl{margin-top:0!important}
-.rosa-b .o2 .sect:has(>.dark)>.dark{height:100%}
+/* Mobile y tableta: el margen se vuelve la banda de cada título */
 @media (max-width:1239px){
-  body[class*=rosa-] .mob2 .mdark{background:none;color:var(--ink);margin-top:0}
-  body[class*=rosa-] .mob2 .mdark .mn{border-color:var(--ink)}body[class*=rosa-] .mob2 .mdark p{color:var(--ink)}
-  body[class*=rosa-] .mob2 .mrange{color:var(--ink)!important}
-  body[class*=rosa-] .mob2 .mb.inv{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .rosa-a .mob2 .ms .mn{border-top:6px solid #ff9fff}
-  body.rosa-a .mob2 .mdark .mn{border-color:#ff9fff}
-  .rosa-a .mob2 .mmq{background:none;border-bottom:6px solid #ff9fff;height:30px}
-  .rosa-a .mob2 .mn a,.rosa-a .mob2 .mcl a{text-decoration-color:#ff9fff;text-decoration-thickness:2px}
-  .rosa-b .mob2 .ms .mn{margin:0 calc(-1 * var(--p)) 24px;padding:12px var(--p);background:#ffecff;min-height:56px}
-  .rosa-b .mob2 .mmq{background:#ffecff}
-  body.rosa-b .mob2 .mdark{margin-top:48px;padding-top:0;background:#ff9fff}
-  .rosa-c .mob2 .mmq{background:none;border-bottom:1px solid var(--line)}
-  .rosa-c .mob2 .ms>.mcv,.rosa-c .mob2 .mnb .mcv{box-sizing:border-box;width:100%;height:320px;object-fit:contain;padding:32px;background:#ff9fff;box-shadow:none}
+  .mob2{--papel:#ffecff}
+  body .mob2 .mmq{background:var(--papel)}
+  body .mob2 .ms>.mn{margin:0 calc(-1 * var(--p)) 24px;padding:0 var(--p);min-height:56px;background:var(--papel)}
+  body .mob2 .ms.mdark{margin-top:48px;padding-top:0;background:#ff9fff;color:var(--ink)}
+  body .mob2 .mdark>.mn{border-color:var(--ink);color:var(--ink)}body .mob2 .mdark p{color:var(--ink)}
+  body .mob2 .mdark .mrange{color:var(--ink)!important}
+  body .mob2 .mb.inv{background:var(--ink);color:#fff;border-color:var(--ink)}
+  body .mob2 .mnv[open]>summary{background:none}
 }

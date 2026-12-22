@@ -198,3 +198,5 @@ ul{list-style:none}
 .cn{display:flex;align-items:center;justify-content:space-between;gap:13px;padding-right:13px}
 .sq{flex:none;display:block;width:16px;height:16px;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f}
 .gradq .sq{width:56px;height:16px;background:linear-gradient(90deg,var(--tile),var(--c))}
+
+@media (max-width:560px){.lnk{font-size:var(--s3)}}

@@ -113,6 +113,7 @@
   .mob2 .mfd div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
   .mob2 .mfd dt{color:var(--mute)}
   .mob2 .mfe{margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--ink)}
+  .mob2 .mrows,.mob2 .mal{list-style:none;margin-left:0;padding-left:0}
   .mob2 .mrows li{border-top:1px solid var(--line)}
   .mob2 .mnv summary{display:grid;grid-template-columns:28px 1fr auto;gap:8px 12px;align-items:center;padding:12px 0;min-height:44px;cursor:pointer;list-style:none}
   .mob2 .mnv summary::-webkit-details-marker{display:none}

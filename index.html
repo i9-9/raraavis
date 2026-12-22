@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rara Avis — Propuestas de diseño web</title>
-<meta name="claude:search" content="Página de presentación de cinco propuestas de diseño para la home de una web editorial. Se alterna entre las opciones 1 a 5, una vista lado a lado con dos opciones a elección y la presentación de la propuesta (11 láminas), con pestañas o teclas 1 a 7. Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
+<meta name="claude:search" content="Página de presentación de tres propuestas de diseño para la home de una web editorial. Se alterna entre las opciones 1 a 3, una vista lado a lado con dos opciones a elección y la presentación de la propuesta (11 láminas), con pestañas o teclas 1 a 7. Estilo sobrio de editorial: tapas de libros, tipografía Rubik, fondo blanco.">
 <style>
 @font-face{font-family:"Helvetica Now Display";font-weight:700;font-display:swap;src:url(fonts/HelveticaNowDisplay-Bold.ttf) format("truetype")}
 @font-face{font-family:"Helvetica Now Text";font-weight:400;font-display:swap;src:url(fonts/HelveticaNowText-Regular.ttf) format("truetype")}
@@ -29,7 +29,7 @@ html,body{height:100%;background:var(--fondo);color:var(--tinta);font-family:"He
 .pane{display:none;min-width:0;min-height:0;flex-direction:column;background:#fff}
 .pane iframe{flex:1;width:100%;border:0;min-height:0;background:#fff}
 .pane .tag{display:none;font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:var(--micro);letter-spacing:-.02em;padding:0 24px;height:32px;border-bottom:1px solid var(--linea);background:var(--fondo)}
-.stage[data-mode="1"] .p1,.stage[data-mode="2"] .p2,.stage[data-mode="3"] .p4,.stage[data-mode="4"] .p5,.stage[data-mode="pres"] .p3{display:flex}
+.stage[data-mode="1"] .p2,.stage[data-mode="2"] .p4,.stage[data-mode="3"] .p5,.stage[data-mode="pres"] .p3{display:flex}
 .stage[data-mode="both"]{grid-template-columns:1fr 1fr}
 .stage[data-mode="both"] .pane.on{display:flex}
 .stage[data-mode="both"] .pane.on.left{order:0;border-right:1px solid var(--linea)}
@@ -57,25 +57,23 @@ html,body{height:100%;background:var(--fondo);color:var(--tinta);font-family:"He
     <button role="tab" data-mode="1">Opción 1</button>
     <button role="tab" data-mode="2">Opción 2</button>
     <button role="tab" data-mode="3">Opción 3</button>
-    <button role="tab" data-mode="4">Opción 4</button>
     <button role="tab" data-mode="both">Lado a lado</button>
     <button role="tab" data-mode="pres">Presentación</button>
   </nav>
-  <div class="hint"><button id="splash-btn" type="button">Ver splash</button><span>Teclas 1–6 · H oculta la barra</span></div>
+  <div class="hint"><button id="splash-btn" type="button">Ver splash</button><span>Teclas 1–5 · H oculta la barra</span></div>
 </header>
 
 <main class="stage" data-mode="1">
-  <section class="pane p1" data-o="1"><div class="tag">Opción 1</div><iframe src="opcion-1.html" title="Opción 1 — Home"></iframe></section>
-  <section class="pane p2" data-o="2"><div class="tag">Opción 2 · Catálogo razonado</div><iframe src="opcion-2.html" title="Opción 2 — Home"></iframe></section>
-  <section class="pane p4" data-o="3"><div class="tag">Opción 3 · En la línea de Slanted</div><iframe src="opcion-3.html" title="Opción 3 — Home" loading="lazy"></iframe></section>
-  <section class="pane p5" data-o="4"><div class="tag">Opción 4 · En la línea de Counter-Print</div><iframe src="opcion-4.html" title="Opción 4 — Home" loading="lazy"></iframe></section>
+  <section class="pane p2" data-o="1"><div class="tag">Opción 1 · Catálogo razonado</div><iframe src="opcion-2.html" title="Opción 1 — Home"></iframe></section>
+  <section class="pane p4" data-o="2"><div class="tag">Opción 2 · En la línea de Slanted</div><iframe src="opcion-3.html" title="Opción 2 — Home" loading="lazy"></iframe></section>
+  <section class="pane p5" data-o="3"><div class="tag">Opción 3 · En la línea de Counter-Print</div><iframe src="opcion-4.html" title="Opción 3 — Home" loading="lazy"></iframe></section>
   <section class="pane p3"><iframe src="presentacion.html" title="Presentación de la propuesta" data-own-keys></iframe></section>
 </main>
 
 <script>
 (function(){
   var stage=document.querySelector('.stage'), tabs=[].slice.call(document.querySelectorAll('.seg button'));
-  var map={'opcion-1':'1','opcion-2':'2','opcion-3':'3','opcion-4':'4','lado-a-lado':'both','presentacion':'pres'}, rev={'1':'opcion-1','2':'opcion-2','3':'opcion-3','4':'opcion-4','both':'lado-a-lado','pres':'presentacion'};
+  var map={'opcion-1':'1','opcion-2':'2','opcion-3':'3','lado-a-lado':'both','presentacion':'pres'}, rev={'1':'opcion-1','2':'opcion-2','3':'opcion-3','both':'lado-a-lado','pres':'presentacion'};
   var panes=[].slice.call(document.querySelectorAll('.pane[data-o]')), pair=['1','2'];
   function paneOf(o){return document.querySelector('.pane[data-o="'+o+'"]')}
   function layoutPair(){
@@ -83,7 +81,7 @@ html,body{height:100%;background:var(--fondo);color:var(--tinta);font-family:"He
     var a=paneOf(pair[0]), b=paneOf(pair[1]); a.classList.add('on','left'); if(b!==a) b.classList.add('on','right');
     [a,b].forEach(function(p,i){var f=p.querySelector('iframe'); if(f.loading==='lazy') f.loading='eager'; var sel=p.querySelector('.tag select'); if(sel) sel.value=pair[i];});
   }
-  panes.forEach(function(p){var t=p.querySelector('.tag'); var lbl=t.textContent; t.innerHTML='<select aria-label="Opción de este lado">'+[1,2,3,4].map(function(i){return '<option value="'+i+'">Opción '+i+'</option>'}).join('')+'</select><span></span>';
+  panes.forEach(function(p){var t=p.querySelector('.tag'); var lbl=t.textContent; t.innerHTML='<select aria-label="Opción de este lado">'+[1,2,3].map(function(i){return '<option value="'+i+'">Opción '+i+'</option>'}).join('')+'</select><span></span>';
     t.querySelector('span').textContent=lbl.indexOf('·')>-1?lbl.slice(lbl.indexOf('·')):'';
     t.querySelector('select').addEventListener('change',function(e){var side=p.classList.contains('left')?0:1; pair[side]=e.target.value; if(pair[0]===pair[1]) pair[1-side]=String(pair[side]==='1'?2:1); layoutPair();});
   });
@@ -99,13 +97,13 @@ html,body{height:100%;background:var(--fondo);color:var(--tinta);font-family:"He
   function key(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     if(e.key==='h'||e.key==='H'||(e.key==='Escape'&&document.body.classList.contains('nobar'))){document.body.classList.toggle('nobar');return}
-    var m={'1':'1','2':'2','3':'3','4':'4','5':'both','6':'pres'}[e.key];
+    var m={'1':'1','2':'2','3':'3','4':'both','5':'pres'}[e.key];
     if(m) set(m);
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       if(stage.dataset.mode==='pres'){
         var f=document.querySelector('.p3 iframe'); f.contentWindow.postMessage(e.key==='ArrowRight'?'pres:next':'pres:prev','*'); return;
       }
-      var order=['1','2','3','4','both','pres'], i=order.indexOf(stage.dataset.mode);
+      var order=['1','2','3','both','pres'], i=order.indexOf(stage.dataset.mode);
       set(order[(i+(e.key==='ArrowRight'?1:order.length-1))%order.length]);
     }
   }

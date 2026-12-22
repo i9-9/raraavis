@@ -113,13 +113,18 @@
   .mob2 .mfd div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
   .mob2 .mfd dt{color:var(--mute)}
   .mob2 .mfe{margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--ink)}
-  .mob2 .mrows li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"n t p" ". q q";gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-  .mob2 .rn{grid-area:n;font-size:12px;color:var(--mute)}
-  .mob2 .rt{grid-area:t;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+  .mob2 .mrows li{border-top:1px solid var(--line)}
+  .mob2 .mnv summary{display:grid;grid-template-columns:28px 1fr auto;gap:8px 12px;align-items:center;padding:12px 0;min-height:44px;cursor:pointer;list-style:none}
+  .mob2 .mnv summary::-webkit-details-marker{display:none}
+  .mob2 .mnv[open] summary b{font-weight:600}
+  .mob2 .rn{font-size:12px;color:var(--mute)}
+  .mob2 .rt{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
   .mob2 .rt img{width:44px;aspect-ratio:2/3;object-fit:cover}
   .mob2 .rt b{display:block;font-weight:500;font-size:16px;line-height:20px}
   .mob2 .rt em{display:block;font-style:normal;font-size:14px;line-height:20px;color:var(--mute)}
-  .mob2 .rp{grid-area:p;font-size:14px;white-space:nowrap}
+  .mob2 .rp{font-size:14px;white-space:nowrap}
+  .mob2 .mnb{padding:8px 0 32px}
+  .mob2 .mnb .mk{margin-bottom:8px}
   .mob2 .mrows .mq{grid-area:q;position:static;justify-self:start}
   .mob2 .mcl{display:grid;gap:8px}
   .mob2 .mcl article{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:16px;background:var(--bg)}
@@ -127,7 +132,7 @@
   .mob2 .mcl h3{font-size:24px;line-height:32px}
   .mob2 .mcl p{font-size:14px;line-height:20px}
   .mob2 .mcl a{align-self:end;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-  .mob2 .mpin{background:var(--soft,#ffe3ff);margin-bottom:16px}
+  .mob2 .mpin{background:none;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:16px}
   .mob2 .mbi{width:100%;aspect-ratio:4/3;object-fit:cover}
   .mob2 .mbl li{display:grid;gap:4px;padding:16px 0;border-top:1px solid var(--line)}
   .mob2 .mbl a{font-size:20px;line-height:28px;font-weight:500}

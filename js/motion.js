@@ -15,6 +15,19 @@
     });
   });
 
+  // Novedades (Opción 1) como acordeón: al abrir un libro se cierra el que estaba abierto; un segundo clic lo cierra.
+  document.querySelectorAll('.o2 .nvl').forEach(function (list) {
+    var items = [].slice.call(list.querySelectorAll('.nv'));
+    function set(it, on) { it.classList.toggle('open', on); it.querySelector('.nvb').setAttribute('aria-expanded', String(on)); }
+    items.forEach(function (it) {
+      it.querySelector('.nvb').addEventListener('click', function () {
+        var was = it.classList.contains('open');
+        items.forEach(function (x) { set(x, false); });
+        set(it, !was);
+      });
+    });
+  });
+
   // Desplegables del menú (Opción 2): Libros, Blog y Editorial.
   // Abren con mouse (hover) o teclado (Enter/clic); Esc cierra. Dentro de un panel, los botones .sb abren sublistas.
   var dds = Array.prototype.slice.call(document.querySelectorAll('.o2 .nav .dd'));

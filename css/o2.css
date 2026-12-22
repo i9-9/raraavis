@@ -97,7 +97,9 @@
 
 /* Home: ficha de novedades, blog fijado, destacados */
 .o2 .fcover{display:block;overflow:clip}
-.o2 .pin{display:flex;align-items:center;gap:calc(32 * var(--u));padding:0 calc(24 * var(--u));box-sizing:border-box;background:var(--c-ga);color:var(--tinta)}
+.o2 .pin{display:flex;align-items:center;gap:calc(32 * var(--u));padding:0;box-sizing:border-box;border-top:max(1px,calc(1 * var(--u))) solid var(--tinta);border-bottom:max(1px,calc(1 * var(--u))) solid var(--linea);color:var(--tinta)}
+.o2 .pin:hover b{color:var(--sec)}
+.o2 .pin b{transition:color .2s}
 .o2 .pin .meta{flex:none;width:calc(200 * var(--u))}
 .o2 .pin .meta i{font-style:normal;color:var(--tinta)}
 .o2 .pin b{flex:1;font-size:calc(20 * var(--u));line-height:calc(28 * var(--u));font-weight:500}
@@ -116,3 +118,39 @@
 /* Afinado: área táctil de 44 px en links de texto sueltos, sin cambiar el dibujo */
 .o2 a.a.cuerpo::after,.o2 .nav a::after{content:"";position:absolute;inset:-11px -4px}
 .o2 .nav a{position:relative}
+
+/* ===== Novedades como acordeón: se abre un libro por vez; el primero viene abierto ===== */
+.o2 .nov{padding-bottom:calc(73 * var(--u))}
+.o2 .nvl{position:relative;margin-left:calc(398.18 * var(--u));width:calc(1089.82 * var(--u))}
+.o2 .nvh{position:relative;height:calc(96 * var(--u))}
+.o2 .nvb{position:absolute;inset:0;width:100%;border:0;background:none;padding:0;cursor:pointer;z-index:1}
+.o2 .nvb:focus-visible{outline:2px solid var(--tinta);outline-offset:-2px}
+.o2 .nvh .qa2{z-index:2}
+.o2 .nv.open .nvh .lista{font-weight:500}
+.o2 .nvp{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+.o2 .nv.open .nvp{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+.o2 .nvi{min-height:0;overflow:hidden}
+.o2 .nvg{display:grid;grid-template-columns:calc(204.47 * var(--u)) calc(478.46 * var(--u)) calc(341.46 * var(--u));column-gap:calc(32.71 * var(--u));padding:calc(8 * var(--u)) 0 calc(40 * var(--u))}
+.o2 .nvc{display:block;width:calc(204.47 * var(--u));height:calc(300 * var(--u));overflow:clip}
+.o2 .nvc img{display:block;width:100%;height:100%;object-fit:cover}
+.o2 .nvx h3{margin:calc(8 * var(--u)) 0 calc(12 * var(--u))}
+.o2 .nvx .meta+.cuerpo,.o2 .nvx h3+.meta{margin-bottom:0}
+.o2 .nvx .cuerpo{margin-top:calc(16 * var(--u))}
+.o2 .nvd{align-self:start}
+.o2 .nvd .dr{display:grid;grid-template-columns:calc(92.01 * var(--u)) 1fr;align-items:center;min-height:calc(40 * var(--u));border-top:max(1px,calc(1 * var(--u))) solid var(--linea)}
+.o2 .nvd .dr:first-child{border-top-color:var(--linea)}
+.o2 .nvd .dr:nth-last-child(2){min-height:calc(48 * var(--u));border-bottom:max(1px,calc(1 * var(--u))) solid var(--linea)}
+.o2 .nvd .dr>.sq{grid-column:2;display:inline-block;width:calc(12.27 * var(--u));height:calc(12 * var(--u));margin-right:calc(8 * var(--u))}
+.o2 .nvd .dr:first-child{grid-template-columns:calc(92.01 * var(--u)) auto 1fr}
+.o2 .nvd .dr:first-child .sq{grid-column:2;grid-row:1;justify-self:start}
+.o2 .nvd .dr:first-child .sq+.cuerpo{grid-column:3;margin-left:calc(-1 * calc(0 * var(--u)))}
+.o2 .nvbt{display:flex;gap:calc(8 * var(--u));margin-top:calc(32 * var(--u))}
+.o2 .nvbt .btn{position:static;flex:none}
+@media (prefers-reduced-motion:reduce){.o2 .nvp{transition:none!important}}
+.o2 .nvh{transition:height .45s cubic-bezier(.22,1,.36,1)}
+.o2 .nv.open .nvh{height:calc(48 * var(--u))}
+.o2 .nvh .a{transition:opacity .25s ease-out}
+.o2 .nv.open .nvh .a:not(.ix){opacity:0;pointer-events:none}
+.o2 .nv.open .nvh .ix{top:calc(16 * var(--u))!important}
+.o2 .nv.open .nvh .lista{font-weight:400}
+@media (prefers-reduced-motion:reduce){.o2 .nvh,.o2 .nvh .a{transition:none!important}}

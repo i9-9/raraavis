@@ -27,7 +27,7 @@ ul{list-style:none}
 .top .icons svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7}
 .top .icons a:hover svg{stroke:var(--pink)}
 .top .ct span{min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--pink);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:var(--s1);font-weight:500}
-.big{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink);background:#fff}
+.big{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff}
 .ni{position:relative}
 .nt{display:block;padding:4px var(--pad);font-size:var(--s4);line-height:1.2;transition:background-color .2s cubic-bezier(.22,1,.36,1)}
 /* Desplegable: columna rosa del ancho del ítem, mismo tamaño de letra */

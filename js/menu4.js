@@ -13,9 +13,6 @@
     n.querySelector('.nt').addEventListener('click', function (e) { if (wide() && n.querySelector('.dd')) { e.preventDefault(); n.classList.contains('open') ? closeAll() : open(n); } });
     n.addEventListener('focusout', function (e) { if (!n.contains(e.relatedTarget)) closeAll(); });
   });
-  /* Como en la referencia, la cabecera se compacta al bajar */
-  function onScroll() { top.classList.toggle('compact', window.scrollY > 60); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
   document.addEventListener('click', function (e) { if (!top.contains(e.target)) closeAll(); });
 })();

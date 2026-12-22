@@ -186,32 +186,20 @@ ul{list-style:none}
 /* Cabecera de fila: en pantallas muy angostas el botón baja debajo del título */
 @media (max-width:400px){.rh{flex-wrap:wrap;align-items:flex-start}}
 
-/* ===== Newsletter y pie en la línea de victionary.com (Opción 3) =====
-   Banda rosa a todo el ancho con título y campo enormes; pie sobre blanco con enlaces grandes en tres columnas. */
-.nlrow{display:block;background:#ff9fff;padding:clamp(48px,7vw,104px) var(--m)}
-.nlrow h2{font-size:clamp(40px,5.8vw,88px);line-height:1;letter-spacing:-.04em;margin-bottom:16px}
-.nlrow p{font-size:var(--l);margin-bottom:clamp(32px,5vw,72px)}
-.nl{align-items:center;gap:24px}
-.nl input{height:auto;border:0;border-radius:0;background:transparent;padding:0;font-size:clamp(28px,4.4vw,68px);letter-spacing:-.03em;line-height:1.2}
-.nl input::placeholder{color:rgba(0,0,0,.38)}
-.nl input:focus{box-shadow:none}
-.nl button{height:auto;flex:none;border:2px solid var(--ink);border-radius:999px;background:transparent;padding:.35em 1.1em;font-size:clamp(20px,2.6vw,40px);letter-spacing:-.02em;transition:background-color .16s,color .16s}
-.nl button:hover{background:var(--ink);color:#fff}
-.nl .msg{top:calc(100% + 8px);font-size:var(--l)}
-.nl[data-state=error] input{color:#a00}
-.foot{background:#fff;padding:clamp(40px,5vw,72px) var(--m) 32px;font-size:var(--t)}
-.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--g)}
-.fgrid .fa{font-size:var(--t);line-height:1.3}
-.fgrid .fa p+p{margin-top:16px;color:#555}
-.fgrid .fc{grid-column:auto}
-.foot .fgrid{display:grid;grid-template-columns:1fr repeat(3,minmax(0,.66fr))}
-.foot h3{font-size:var(--s1);font-weight:400;color:#777;margin-bottom:12px}
-.fc ul{gap:6px}.fc li{line-height:1.25;font-size:var(--t)}
-.fcopy{margin-top:clamp(48px,8vw,120px);font-size:var(--s1);color:#555}
-@media (max-width:1100px){.foot .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid .fa{grid-column:1/-1}}
-@media (max-width:760px){
-  .foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nl{flex-wrap:wrap}.nl input{flex:1 1 100%}.nl button{padding:.4em 1.2em}
-}
-.fgrid .fa a{overflow-wrap:anywhere}
-.nl input{min-width:0}
+/* ===== Pie en la línea de victionary.com (Opción 3) =====
+   Grilla de 12 columnas: marca en 3 y tres columnas de enlaces en 3 cada una.
+   Jerarquía: nombre (24) > enlaces (20) > rótulos y datos (16). Espacios de 8, 16, 24, 40 y 80. */
+.foot{background:#fff;padding:80px var(--m) 40px;font-size:16px;line-height:1.3;color:var(--ink)}
+.foot .fgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--g)}
+.foot .fa{grid-column:span 3}
+.foot .fc{grid-column:span 3}
+.foot .fn{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin-bottom:16px}
+.foot .fa p+p{margin:0;color:#555;font-size:16px;line-height:24px}
+.foot .fa a{overflow-wrap:anywhere}
+.foot h3{font-size:16px;line-height:24px;font-weight:500;color:var(--ink);margin-bottom:16px}
+.foot .fc ul{display:flex;flex-direction:column;gap:4px}
+.foot .fc li{font-size:20px;line-height:28px}
+.foot .fcopy{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font-size:16px;line-height:24px;color:#555}
+.foot a:hover{text-decoration:none;color:#777}
+@media (max-width:1100px){.foot .fa{grid-column:1/-1}.foot .fc{grid-column:span 4}}
+@media (max-width:760px){.foot{padding-top:40px}.foot .fc{grid-column:span 6}.foot .fcopy{margin-top:40px}}

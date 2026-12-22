@@ -192,16 +192,6 @@ ul{list-style:none}
 .foot a::after{content:"";position:absolute;inset:-12px -4px}
 @media (max-width:560px){.nl{flex-wrap:wrap}.nl input{flex:1 1 100%;min-width:0}.nl button{flex:1 1 100%}}
 
-/* ===== Grilla de libros en la línea de i-n-g-a.com (solo "Nuestros libros") =====
-   4 columnas con aire generoso, mosaico gris vertical 3:4 con la tapa chica y centrada, y título y precio debajo, en texto simple. */
-.grid4:has(.pc){gap:clamp(40px,5vw,72px) clamp(16px,2vw,30px)}
-.grid4:has(.pc) .pc .pimg{aspect-ratio:3/4}
-.grid4:has(.pc) .pc .pimg img{top:50%;translate:-50% -50%;height:48%;box-shadow:none}
-.grid4:has(.pc) .pc:hover .pimg img{transform:none}
-.grid4:has(.pc) .pc .pt{padding-top:6px;line-height:1.25}
-.grid4:has(.pc) .pc .pt b{font-weight:400}
-.grid4:has(.pc) .pc .pt span{color:inherit}
-@media (max-width:900px){.grid4:has(.pc){gap:32px 8px}}
 
 /* Categoría por color: un cuadrado al final de la fila que nombra la colección (Rara Avis, Ensayo, Gallinero).
    Los fondos quedan en gris; el rosa de la marca es el único acento de la interfaz. */

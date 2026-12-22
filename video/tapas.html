@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Rara Avis — Tapas en movimiento</title>
+<style>
+@font-face{font-family:Rubik;font-weight:500;src:url(../fonts/rubik-latin-500-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:400;src:url(../fonts/rubik-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{background:#000;overflow:hidden}
+#v{position:relative;width:1920px;height:960px;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;background:#000}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.bw{filter:grayscale(1) contrast(1.7) brightness(.9)}
+img{display:block}
+.big{position:absolute;font-weight:500;letter-spacing:-.045em;line-height:.9;white-space:nowrap}
+.cv{position:absolute;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.small{position:absolute;font-size:26px;letter-spacing:-.01em}
+</style>
+<div id="v">
+ <div class="sc" id="A"><div id="Abg" style="position:absolute;left:-10%;top:-30%;width:120%;display:flex;flex-wrap:wrap" class="bw"></div><img id="Acv" class="cv" src="../img/libros/producir-la-muerte-y-la-vida-en-palestin.webp"><div class="small" id="Atag" style="left:0;top:0;background:#fff;color:#000;padding:8px 14px;border-radius:99px">Preventa exclusiva</div></div>
+ <div class="sc" id="B" style="background:#111"><div id="Bstrip" style="position:absolute;top:150px;left:0;display:flex;gap:24px" class="bw"></div><div class="big" id="Bt" style="font-size:250px;left:60px;bottom:30px;mix-blend-mode:difference">Ensayo y<br>dramaturgia</div></div>
+ <div class="sc" id="C" style="background:#000"><div id="Cl" class="cv"></div><div id="Cr" class="cv"></div><div class="small" id="Cc" style="left:80px;bottom:70px;line-height:1.25"></div><div class="big" id="Ct" style="font-size:150px;right:60px;bottom:50px;text-align:right"></div></div>
+ <div class="sc" id="D" style="background:#000"><div id="Dg" style="position:absolute;inset:0"></div><div id="Dband" style="position:absolute;left:0;right:0;bottom:0;height:480px;background:linear-gradient(transparent,#000 70%)"></div><div class="big" id="Dt" style="font-size:230px;left:60px;bottom:30px">Inclasificables<br>y perdidos.</div></div>
+ <div class="sc" id="E" style="background:#ff9fff;color:#000"><img id="Elogo" src="../img/logo-o2.svg" style="position:absolute;left:80px;top:80px;height:120px;mix-blend-mode:multiply"><div class="big" id="Et" style="font-size:210px;left:70px;bottom:150px">Rara Avis<br>Editorial</div><div class="small" id="Ey" style="left:80px;bottom:70px;font-size:34px">2017 – 2027 · Ensayo y dramaturgia</div></div>
+</div>
+<script>
+const L=['producir-la-muerte-y-la-vida-en-palestin','ni-bosque-ni-sonido','las-gemelas-el-sueno','generar-parentesco-no-poblacion','un-secreto-sucio','derecho-de-nacimiento','correspondencia-erotica','cuadernos','besada-por-cipris','cristales-tejidos-y-campos','vigo-y-el-arte-in-sonoro','la-teoria-de-la-bolsa-de-la-ficcion','liturgia','shinigami','hacer-un-fuego','contra-la-verdad','estos-son-los-huesos','fantasias-filosoficas','feminismo-para-el-99','teoria-de-las-aguas','obra-espastica','luces-blancas-intermitentes'];
+const u=n=>'../img/libros/'+n+'.webp';
+const $=id=>document.getElementById(id);
+const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,4), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+// build
+$('Abg').innerHTML=L.slice(0,12).map(n=>`<img src="${u(n)}" style="width:25%;height:auto">`).join('');
+$('Bstrip').innerHTML=[...L,...L].map(n=>`<img src="${u(n)}" style="height:660px;width:auto">`).join('');
+$('Dg').innerHTML=L.slice(0,18).map((n,i)=>`<img data-i="${i}" src="${u(n)}" style="position:absolute;width:${1920/9}px;height:${960/2}px;object-fit:cover;left:${(i%9)*1920/9}px;top:${Math.floor(i/9)*480}px">`).join('');
+$('Cl').innerHTML=`<img src="${u('liturgia')}" style="height:100%">`;
+$('Cr').innerHTML=`<img src="${u('shinigami')}" style="height:100%">`;
+$('Cc').innerHTML='Colección Gallinero<br>Dramaturgia';$('Ct').innerHTML='Dramaturgia<br>y ensayo';
+const sc={A:[0,3.4],B:[3.4,6.8],C:[6.8,10],D:[10,12.6],E:[12.6,14]};
+function render(t){
+ for(const k in sc){const [a,b]=sc[k];$(k).style.visibility=(t>=a&&t<b)?'visible':'hidden'}
+ let p;
+ if(t<3.4){p=t/3.4; const bg=$('Abg'); bg.style.transform=`translate(${-p*160}px,${-p*100}px) scale(${1.1+p*.15})`;
+  const h=640, cv=$('Acv'); const s=1.12-.12*eo(seg(t,0,1.4)); cv.style.height=h+'px'; cv.style.left=(1920-h*0.665)/2+'px'; cv.style.top='160px'; cv.style.transform=`scale(${s}) translateY(${(1-eo(seg(t,0,1.2)))*60}px)`; cv.style.opacity=eo(seg(t,0,.5));
+  const tg=$('Atag'); tg.style.left=(1920-h*0.665)/2+(h*0.665)+30+'px'; tg.style.top='200px'; tg.style.opacity=eo(seg(t,1,1.6));
+ } else if(t<6.8){p=(t-3.4)/3.4; $('Bstrip').style.transform=`translateX(${-ez(p)*3300}px)`; $('Bt').style.transform=`translateX(${(1-eo(seg(p,0,.35)))*-900}px)`;
+ } else if(t<10){p=(t-6.8)/3.2; const hh=760, w=hh*.665; const gap=eo(seg(p,0,.25)); const cx=1920/2; const z=1+p*.12;
+  const l=$('Cl'), r=$('Cr'); [l,r].forEach(e=>{e.style.height=hh+'px';e.style.top='100px'});
+  l.style.left=cx-w-(1-gap)*500+'px'; r.style.left=cx+(1-gap)*500+'px'; l.style.transform=r.style.transform=`scale(${z})`; l.style.transformOrigin='100% 50%'; r.style.transformOrigin='0 50%';
+  $('Cc').style.opacity=eo(seg(p,.3,.5)); $('Ct').style.opacity=eo(seg(p,.35,.55)); $('Ct').style.transform=`translateY(${(1-eo(seg(p,.35,.6)))*40}px)`;
+ } else if(t<12.6){p=(t-10)/2.6; document.querySelectorAll('#Dg img').forEach(im=>{const i=+im.dataset.i; const s=eo(seg(p,i*.025,i*.025+.25)); im.style.opacity=s; im.style.transform=`scale(${.85+.15*s})`; im.style.filter=i===7?'none':'grayscale(1) contrast(1.6)'});
+  $('Dt').style.opacity=eo(seg(p,.35,.6));$('Dband').style.opacity=eo(seg(p,.3,.55));
+ } else {p=(t-12.6)/1.4; $('Et').style.transform=`translateY(${(1-eo(seg(p,0,.5)))*80}px)`; $('Et').style.opacity=eo(seg(p,0,.4)); $('Elogo').style.opacity=eo(seg(p,.1,.5)); $('Ey').style.opacity=eo(seg(p,.4,.8));}
+}
+window.render=render; window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]); render(0);
+</script></html>

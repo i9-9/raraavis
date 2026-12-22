@@ -141,7 +141,7 @@
   .mob2 .mdark .mn{border-color:#fff}
   .mob2 .mdark h2{font-size:32px;line-height:40px}
   .mob2 .mdark p{margin-top:12px;color:#bdbdbd}
-  .mob2 .mrange{font-size:48px;line-height:56px;font-weight:500;color:var(--ink)!important;margin:24px 0}
+  .mob2 .mrange{font-size:48px;line-height:56px;font-weight:500;color:#fff!important;margin:24px 0}
   .mob2 .mb.inv{background:#fff;color:var(--ink);border-color:#fff}
   .mob2 .mal{columns:2;column-gap:16px}
   .mob2 .mal li{padding:8px 0;border-top:1px solid var(--line);break-inside:avoid}
@@ -211,23 +211,4 @@
   .mob2 .mbl a{position:relative}.mob2 .mbl a::after{content:"";position:absolute;inset:-8px 0}
   .mob2 .mal li{padding:0}.mob2 .mal a{display:flex;align-items:center;min-height:44px}
   .mob2 .mbi{width:100%;max-height:480px;object-fit:cover}
-}
-
-/* Rosa de la Opción 1 en mobile: tapa, pliego de los 10 años y contratapa */
-@media (max-width:1239px){
-  .mob2 .mh,.mob2 .mnav,.mob2 .mban{background:var(--rosa)}
-  .mob2 .mmq{border-bottom:1px solid var(--ink)}
-  .mob2 .mban{padding:16px var(--p) 0}
-  .mob2 .mban figcaption{padding:8px 0 24px;color:var(--ink)}
-  .mob2 .mdark{background:var(--rosa);color:var(--ink)}
-  .mob2 .mdark .mn{border-color:var(--ink)}
-  .mob2 .mdark p{color:var(--ink)}
-  .mob2 .mb.inv{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .mob2 .mrosa{margin-top:48px;padding-bottom:48px;background:var(--rosa)}
-  .mob2 .mrosa .nl .msg{color:var(--ink)}
-  .mob2 .mz{margin-top:0;background:var(--rosa);color:var(--ink);padding-top:0}
-  .mob2 .mz>span{border-top:1px solid var(--ink);padding-top:24px}
-}
-@media (max-width:1239px){
-  .mob2 .mban+.ms .mn,.mob2 .mdark .mn,.mob2 .mrosa .mn{border-top:0;padding-top:0}
 }

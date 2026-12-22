@@ -35,11 +35,11 @@ ul{list-style:none}
   transition:clip-path .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
 .dd a{display:block;font-size:var(--s4);line-height:1.25;padding:0}
 .dd a{transition:color .3s cubic-bezier(.22,1,.36,1)}
-/* Hover como en la referencia: solo cambia el color; el ítem apuntado queda en negro y los demás bajan de tono */
+/* Hover: solo cambia el color del título apuntado (blanco); los demás no se atenúan */
 @media (hover:hover) and (min-width:901px){
-  .dd:has(a:hover) a:not(:hover),.dd:has(a:focus-visible) a:not(:focus-visible){color:rgba(0,0,0,.42)}
+  .dd a:hover,.dd a:focus-visible{color:#fff}
 }
-@media (max-width:900px){.dd a:active{color:rgba(0,0,0,.42)}}
+@media (max-width:900px){.dd a:active{color:#fff}}
 .dd .gap{height:clamp(14px,1.4vw,22px)}
 .ni.open .nt{background:var(--pink)}
 /* Animación: la columna se revela de arriba hacia abajo (ease-out expo suave, 420 ms) y sus ítems entran escalonados;

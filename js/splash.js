@@ -17,7 +17,7 @@
   function show() {
     if (el) return;
     el = document.createElement('div'); el.className = 'splash'; el.setAttribute('role', 'presentation');
-    el.innerHTML = '<div class="splash-in"><img src="img/logo-o2.svg" alt="Rara Avis"><p>10 años · 2017–2027</p><small>Ilustración de Tito · en proceso · 1920 × 1080</small></div>';
+    el.innerHTML = '<div class="splash-in"><img src="img/logo-o2.svg" alt="Rara Avis"><p>10 años · 2017–2027</p><small>Ilustración de Tito · en proceso</small></div>';
     document.body.appendChild(el);
     el.addEventListener('click', hide);
     document.addEventListener('keydown', onKey);

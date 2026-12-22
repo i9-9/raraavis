@@ -66,3 +66,5 @@ html.rc-lock{overflow:hidden}
 .rc-o4 .rc-go:hover{background:#000}
 .rc-o4 .rc-q{border-radius:999px;overflow:hidden}
 .rc-o4 .rc-tag{background:#111;color:#fff;border-radius:999px;padding:2px 8px}
+
+@media (hover:none){.rc-q{height:44px}.rc-q button{width:44px;height:42px}.rc-rm,.rc-x{min-height:44px;margin-top:0}.rc-sec{height:44px}}

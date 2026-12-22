@@ -160,3 +160,29 @@
 .o2 .ul{transition:color 160ms ease-out}.o2 .ul:hover{color:var(--sec)}.o2 .ul.dark-t:hover{color:var(--sobre)}
 @media (max-width:1400px){.o2 .meta{letter-spacing:.02em}}
 .o2 a.lista{transition:color 160ms ease-out}.o2 a.lista:hover{color:var(--sec)}
+
+/* ===== Rosa de la Opción 1: la página como libro =====
+   Tapa (encabezado y foto), pliego de los 10 años y contratapa (newsletter y pie) en papel rosa; el interior queda blanco.
+   Sobre rosa todo el texto va en tinta. */
+.o2 .rosa{background:var(--c-ra)}
+.o2 .rosa .sec2{color:var(--tinta)}
+.o2 .rosa .mq{border-bottom:max(1px,calc(1 * var(--u))) solid var(--tinta)}
+.o2 .dark{background:var(--c-ra)}
+.o2 .dark-t{color:var(--tinta)}
+.o2 .ul.dark-t:hover,.o2 .rosa a:hover,.o2 .zocalo a:hover{color:#fff}
+.o2 [data-ph]{background:var(--c-ga)}
+.o2 .zocalo{background:var(--c-ra);color:var(--tinta)}
+.o2 .zocalo::before{content:"";position:absolute;left:calc(24 * var(--u));right:calc(24 * var(--u));top:0;height:max(1px,calc(1 * var(--u)));background:var(--tinta)}
+/* Menú desplegado: continúa la tapa */
+.o2 .mega{background:var(--c-ra)}
+.o2 .mcol i{box-shadow:inset 0 0 0 1px var(--tinta)}
+.o2 .mcard .meta,.o2 .mega .meta{color:var(--tinta)}
+.o2 .mega .mcol a:hover,.o2 .mega .mcard:hover,.o2 .mega .mcard:hover .meta,.o2 .mega .sb:hover{color:#fff}
+/* Novedades: la fila apuntada se marca como con resaltador */
+.o2 .nv:not(.open) .nvh{transition:height .45s cubic-bezier(.22,1,.36,1),background-color .16s,box-shadow .16s}
+.o2 .nv:not(.open) .nvh:has(.nvb:hover,.nvb:focus-visible,.qa2:hover){background:var(--c-ra);box-shadow:calc(-12 * var(--u)) 0 var(--c-ra),calc(12 * var(--u)) 0 var(--c-ra)}
+.o2 .nv:not(.open) .nvh:has(.nvb:hover,.nvb:focus-visible,.qa2:hover) .sec2{color:var(--tinta)}
+.o2 ::selection{background:var(--c-ra);color:var(--tinta)}
+.o2 .nv .nvb.rowlink:hover,.o2 .nv .nvb.rowlink:active{background:none}
+/* El cambio de color ya separa: sin filete en el borde del pleno */
+.o2 .rosa+.sect:not(.rosa)>.rule:first-child,.o2 section.rosa>.rule:first-child{display:none}

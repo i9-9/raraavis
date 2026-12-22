@@ -154,3 +154,31 @@
 .o2 .nv.open .nvh .ix{top:calc(16 * var(--u))!important}
 .o2 .nv.open .nvh .lista{font-weight:400}
 @media (prefers-reduced-motion:reduce){.o2 .nvh,.o2 .nvh .a{transition:none!important}}
+
+/* ===== Índice (prototipo): los 28 títulos en dos columnas, ordenables; la tapa aparece en la columna izquierda ===== */
+.o2 .ix{display:flow-root;padding-bottom:calc(72 * var(--u))}
+.o2 .ixw{margin-left:calc(398.18 * var(--u));width:calc(1089.82 * var(--u));padding-top:calc(24 * var(--u))}
+.ixs{display:flex}
+.ixs button{border:0;background:none;padding:0;font:inherit;color:var(--sec,#6b6b6b);cursor:pointer}
+.ixs button[aria-pressed=true],.ixs button:hover{color:#2c2c2c}
+.ixs button[aria-pressed=true]{font-weight:500}
+.ixl{list-style:none;margin:0;padding:0}
+.ixl a{display:grid;align-items:center;color:inherit;text-decoration:none}
+.ixl .it,.ixl .ia{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ixl i{display:block;box-shadow:inset 0 0 0 1px #0000001f}
+.o2 .ixs{gap:calc(32 * var(--u));font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));margin-bottom:calc(16 * var(--u))}
+.o2 .ixs button{min-height:calc(24 * var(--u))}
+.o2 .ixl{display:grid;grid-template-rows:repeat(14,auto);grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:calc(32.71 * var(--u))}
+.o2 .ixl li{border-top:max(1px,calc(1 * var(--u))) solid var(--linea)}
+.o2 .ixl li:nth-child(14n+1){border-top-color:var(--tinta)}
+.o2 .ixl li:nth-child(14n){border-bottom:max(1px,calc(1 * var(--u))) solid var(--linea)}
+.o2 .ixl a{grid-template-columns:calc(28 * var(--u)) 1fr calc(136 * var(--u)) calc(12 * var(--u));column-gap:calc(8 * var(--u));height:calc(40 * var(--u));font-size:calc(16 * var(--u))}
+.o2 .ixl .it{font-weight:500}
+.o2 .ixl .in{font-size:calc(12 * var(--u));font-variant-numeric:tabular-nums;color:var(--sec)}
+.o2 .ixl .ia{color:var(--sec)}
+.o2 .ixl i{width:calc(12 * var(--u));height:calc(12 * var(--u))}
+.o2 .ixl a:hover .it{color:var(--sec)}
+.o2 .ixv{position:absolute;left:calc(24 * var(--u));top:calc(136 * var(--u));width:calc(341.46 * var(--u))}
+.o2 .ixv img{width:calc(300 * var(--u));aspect-ratio:.655;object-fit:cover}
+.o2 .ixf{font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));margin-top:calc(16 * var(--u))}
+.o2 .ixd{font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));color:var(--sec)}

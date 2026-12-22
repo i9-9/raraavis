@@ -209,3 +209,27 @@ ul{list-style:none}
 .foot a:hover{text-decoration:none;color:#777}
 @media (max-width:1100px){.foot .fa{grid-column:1/-1}.foot .fc{grid-column:span 4}}
 @media (max-width:760px){.foot{padding-top:40px}.foot .fc{grid-column:span 6}.foot .fcopy{margin-top:40px}}
+
+/* ===== Muro (prototipo): 28 tapas = 7 x 4, sin fondo gris; el título del libro apuntado reemplaza al de la sección ===== */
+.wall{padding:88px var(--m) 0}
+.wh{position:sticky;top:80px;z-index:10;background:#fff;display:flex;align-items:baseline;gap:24px;padding:8px 0 16px}
+.wt{flex:0 1 auto;min-width:0;font-size:var(--s4);line-height:1.15;font-weight:500;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm{display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.wm[hidden]{display:none}
+.wf{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
+.wf button{border:0;background:none;padding:8px 0;color:#6b6b6b}
+.wf button[aria-pressed=true],.wf button:hover{color:var(--ink)}
+.wf button[aria-pressed=true]{font-weight:500}
+.wf sup{font-size:var(--s0);margin-left:2px}
+.wg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--g)}
+.wg img{width:100%;aspect-ratio:.655;object-fit:cover}
+.wg a{display:block;transition:opacity .2s}
+.wg li.off a{opacity:.1}
+.wg a.on{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.wg a.on{outline:0}.wm .pill{display:none}}
+@media (max-width:1100px){.wh{flex-wrap:wrap;gap:0 16px}.wt{flex:1 1 100%}.wf{margin-left:0}.wf button{min-height:44px}}
+@media (max-width:760px){.wall{padding-top:56px}.wg{grid-template-columns:repeat(4,minmax(0,1fr))}.wm{flex:1 1 100%;justify-content:space-between;min-height:44px;align-items:center}.wa{overflow:hidden;text-overflow:ellipsis}}
+.wm{margin-left:auto}.wm .pill{background:#fff}
+@media (min-width:1101px){.wf{position:absolute;right:0;bottom:16px;transition:opacity .15s}.wm:not([hidden])+.wf{opacity:0;pointer-events:none}}
+@media (max-width:1100px){.wm{margin-left:0;flex:1 1 100%;justify-content:space-between;align-items:center;min-height:44px}.wm:not([hidden])+.wf{display:none}}
+@media (max-width:760px){.wa{flex:1;min-width:0;white-space:normal;line-height:1.25}.wm .pill{flex:none}.wt{white-space:normal;line-height:1.05;min-height:2.1em;display:flex;align-items:flex-end;overflow-wrap:anywhere}}

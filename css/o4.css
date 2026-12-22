@@ -154,3 +154,34 @@ ul{list-style:none}
   .top.open .nav > *{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.22,1,.36,1) calc(100ms + var(--k,0) * 45ms),transform .65s cubic-bezier(.22,1,.36,1) calc(100ms + var(--k,0) * 45ms)}
   .top .nav>:nth-child(1){--k:0}.top .nav>:nth-child(2){--k:1}.top .nav>:nth-child(3){--k:2}.top .nav>:nth-child(4){--k:3}.top .nav>:nth-child(5){--k:4}.top .nav>:nth-child(6){--k:5}.top .nav>:nth-child(7){--k:6}.top .nav>:nth-child(8){--k:7}
 }
+
+/* ===== Menú en la línea de whitney.org (Opción 3) =====
+   Fila de rubros entre filetes, en mayúsculas; al abrir uno los demás bajan de tono y un panel blanco cae a la izquierda.
+   Solo cambia el color, sin subrayado. */
+.top .nav .nt{text-transform:uppercase;font-weight:500;letter-spacing:-.03em;transition:color .3s cubic-bezier(.22,1,.36,1)}
+.top .nav .dd{display:none}
+@media (min-width:1101px){
+  .top{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo . icons" "nav nav nav";height:auto;gap:0 32px;padding:0 var(--m)}
+  .top .logo{grid-area:logo;padding:14px 0;transition:padding .35s cubic-bezier(.22,1,.36,1)}.top .icons{grid-area:icons}
+  .top .logo img{transition:height .35s cubic-bezier(.22,1,.36,1)}
+  .top.compact .logo{padding:8px 0}.top.compact .logo img{height:32px}
+  .top .nav{grid-area:nav;position:relative;display:flex;gap:clamp(16px,2.2vw,36px);margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:inherit}
+  .top .nav .nt{display:block;padding:6px 0;font-size:clamp(18px,1.9vw,28px);line-height:1.25}
+  .top .nav a:hover,.top .nav a.nt:hover{text-decoration:none}
+  .top.dim .ni:not(.open) .nt{color:#9a9a9a}
+  .top .nav .ni{position:relative}
+  .top .nav .dd{display:block;position:absolute;left:-8px;top:calc(100% + 1px);z-index:5;width:clamp(300px,26vw,420px);background:#fff;padding:13px 16px 21px 16px;border:1px solid var(--ink);border-top:0;
+    visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
+  .top .nav .ni.open .dd{visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0);transition:clip-path .42s cubic-bezier(.22,1,.36,1),visibility 0s}
+  .top .nav .dd li{opacity:0;transform:translateY(-10px);transition:opacity .12s linear,transform .18s cubic-bezier(.4,0,1,1)}
+  .top .nav .ni.open .dd li{opacity:1;transform:none;transition:opacity .3s ease-out calc(70ms + var(--i,0) * 28ms),transform .5s cubic-bezier(.22,1,.36,1) calc(70ms + var(--i,0) * 28ms)}
+  .top .nav .dd a{display:block;font-size:var(--s3);line-height:1.3;padding:2px 0;transition:color .3s cubic-bezier(.22,1,.36,1)}
+  .top .nav .dd:has(a:hover) a:not(:hover),.top .nav .dd:has(a:focus-visible) a:not(:focus-visible){color:rgba(0,0,0,.42)}
+}
+@media (max-width:1100px){
+  .top .nav .ni:not(:first-child) .nt{border-top:1px solid #ddd}
+  .top .nav .ni:first-child .nt{border-top:0}
+}
+
+/* Cabecera de fila: en pantallas muy angostas el botón baja debajo del título */
+@media (max-width:400px){.rh{flex-wrap:wrap;align-items:flex-start}}

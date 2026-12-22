@@ -190,24 +190,3 @@ ul{list-style:none}
 .top .icons a::after,.mbtn::after{content:"";position:absolute;inset:-11px}
 .foot a::after{content:"";position:absolute;inset:-12px -4px}
 @media (max-width:560px){.nl{flex-wrap:wrap}.nl input{flex:1 1 100%;min-width:0}.nl button{flex:1 1 100%}}
-
-/* ===== Menú en la línea de whitney.org =====
-   Barra de rubros en una fila, entre filetes, en mayúsculas y peso medio. Al abrir uno, los demás bajan de tono
-   y el panel blanco cae en una columna a la izquierda. Solo cambia el color; sin subrayado. */
-.nt{text-transform:uppercase;font-weight:500;letter-spacing:-.03em;transition:color .3s cubic-bezier(.22,1,.36,1)}
-@media (min-width:901px){
-  .top .big{display:flex;gap:var(--f4);padding:0 var(--pad);border-bottom:1px solid var(--ink)}
-  .ni{position:static}
-  .nt{padding:8px 0}
-  .ni.open .nt{background:none}
-  .top .big:has(.ni.open) .ni:not(.open) .nt{color:#9a9a9a}
-  .top .dd{left:0;right:auto;top:100%;width:clamp(320px,30vw,460px);background:#fff;padding:13px var(--pad) 21px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-  .top .big{position:relative}
-  .mbtn{display:none}
-  .dd:has(a:hover) a:not(:hover),.dd:has(a:focus-visible) a:not(:focus-visible){color:rgba(0,0,0,.42)}
-}
-@media (max-width:900px){
-  .top.full .big,.top.full .nt,.top.full .dd{background:#fff}
-  .top.full .nt{font-size:var(--s3)}
-  .top.full .big:has(.ni.open) .ni:not(.open) .nt{color:#9a9a9a}
-}

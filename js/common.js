@@ -18,12 +18,14 @@
       msg.textContent = state === 'error' ? f.dataset.err : state === 'ok' ? f.dataset.ok : '';
       btn.textContent = state === 'ok' ? 'Enviado' : btn.dataset.label;
       input.readOnly = state === 'ok';
+      input.setAttribute('aria-invalid', String(state === 'error'));
     }
     btn.dataset.label = btn.textContent.trim();
+    msg.id = msg.id || input.id + '-msg'; input.setAttribute('aria-describedby', msg.id);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (f.dataset.state === 'ok') return;
-      set(valid(input.value) ? 'ok' : 'error');
+      var ok = valid(input.value); set(ok ? 'ok' : 'error'); if (!ok) input.focus();
     });
     input.addEventListener('input', function () {
       if (f.dataset.state === 'error') set('');

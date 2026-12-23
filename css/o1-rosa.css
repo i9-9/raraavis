@@ -1,0 +1,34 @@
+/* Opción 1: el margen. La columna de los títulos corre en papel rosa claro de punta a punta;
+   el rosa pleno aparece una sola vez, en 10 años. --papel es más claro que el rosa de Gallinero para no confundirse con esa colección. */
+.o2{--papel:#ffecff;--margen:calc(382 * var(--u))}
+.o2 main .sect:not(:first-of-type){background:linear-gradient(90deg,var(--papel) var(--margen),#fff 0)}
+.o2 main .sect:not(:first-of-type)>.rule:first-child{left:0!important;width:100%!important}
+/* Novedades arranca pegada a la sección anterior para que el margen no se corte */
+.o2 .sect:has(>.fcv){height:calc(836 * var(--u))!important}
+.o2 .nov{display:flow-root}.o2 .nov .nvl{margin-top:0!important}
+.o2 .nvl>.nv:first-child .rule.l{background:var(--tinta)}
+.o2 .nvb.rowlink:hover,.o2 .nvb.rowlink:active{background:none}
+.o2 .nvh{transition:height .45s cubic-bezier(.22,1,.36,1),background-color .16s}
+.o2 .nv:not(.open) .nvh:has(.nvb:hover,.nvb:focus-visible,.qa2:hover){background:var(--papel);box-shadow:calc(-17 * var(--u)) 0 var(--papel),calc(24 * var(--u)) 0 var(--papel)}
+/* 10 años */
+.o2 .sect:has(>.dark)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:max(1px,calc(1 * var(--u)));background:var(--tinta)}
+.o2 .dark{left:var(--margen);right:0;width:auto;height:100%;background:var(--c-ra)}
+.o2 .dark-t{color:var(--tinta)}.o2 .ul.dark-t:hover{color:#fff}
+.o2 [data-ph]{background:var(--papel)}.o2 [data-pc]{color:var(--tinta)}
+/* Bajada y menú desplegado siguen el mismo papel */
+.o2 .mq{background:var(--papel)}
+.o2 .mega{background:linear-gradient(90deg,var(--papel) var(--margen),#fff 0)}
+.o2 .pin:hover{background:none}
+.o2 ::selection,.mob2 ::selection{background:#ff9fff}
+
+/* Mobile y tableta: el margen se vuelve la banda de cada título */
+@media (max-width:1239px){
+  .mob2{--papel:#ffecff}
+  body .mob2 .mmq{background:var(--papel)}
+  body .mob2 .ms>.mn{margin:0 calc(-1 * var(--p)) 24px;padding:0 var(--p);min-height:56px;background:var(--papel)}
+  body .mob2 .ms.mdark{margin-top:48px;padding-top:0;background:#ff9fff;color:var(--ink)}
+  body .mob2 .mdark>.mn{border-color:var(--ink);color:var(--ink)}body .mob2 .mdark p{color:var(--ink)}
+  body .mob2 .mdark .mrange{color:var(--ink)!important}
+  body .mob2 .mb.inv{background:var(--ink);color:#fff;border-color:var(--ink)}
+  body .mob2 .mnv[open]>summary{background:none}
+}

@@ -1,0 +1,18 @@
+{
+  "nota": "El programa de la home. Lo común a todas las opciones se cambia acá, en la rama programa, y baja a las demás.",
+  "grilla": { "unidades": 58, "calle": 2, "celular": 28 },
+  "parametros": {
+    "unidad":   { "nombre": "Unidad",   "que": "Cómo aparece un libro",        "componentes": { "palabra": "Palabra", "renglon": "Renglón", "tapa": "Tapa", "ficha": "Ficha" } },
+    "columnas": { "nombre": "Columnas", "que": "Cómo se divide la grilla",     "componentes": { "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6" } },
+    "cuerpo":   { "nombre": "Cuerpo",   "que": "Tamaño de los títulos",        "componentes": { "chico": "Chico", "medio": "Medio", "grande": "Grande" } },
+    "peso":     { "nombre": "Peso",     "que": "Peso de la Rubik",             "componentes": { "400": "Regular", "500": "Medium", "700": "Bold" } },
+    "color":    { "nombre": "Color",    "que": "Cómo se marca la colección",   "componentes": { "nada": "Nada", "cuadro": "Cuadro", "resaltado": "Resaltado", "pleno": "Pleno" } },
+    "nombre":   { "nombre": "Nombre",   "que": "Dónde va el de la colección",  "componentes": { "arriba": "Arriba", "margen": "Al margen", "dentro": "Entre los libros" } }
+  },
+  "opciones": {
+    "1": { "titulo": "Catálogo razonado", "rama": null, "cadena": { "unidad": "renglon", "columnas": "1", "cuerpo": "chico", "peso": "500", "color": "cuadro", "nombre": "margen" } },
+    "2": { "titulo": "Navegación grande", "rama": null, "cadena": { "unidad": "tapa", "columnas": "4", "cuerpo": "chico", "peso": "500", "color": "cuadro", "nombre": "arriba" } },
+    "3": { "titulo": "Imagen y tapas", "rama": null, "cadena": { "unidad": "tapa", "columnas": "6", "cuerpo": "chico", "peso": "400", "color": "nada", "nombre": "arriba" } },
+    "4": { "titulo": "Texto corrido", "rama": "opcion-4-texto", "cadena": { "unidad": "palabra", "columnas": "1", "cuerpo": "grande", "peso": "400", "color": "resaltado", "nombre": "dentro" } }
+  }
+}

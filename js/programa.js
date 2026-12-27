@@ -4,7 +4,7 @@
 (function () {
   var RAW = 'https://raw.githubusercontent.com/i9-9/raraavis/';
   var $ = function (s) { return document.querySelector(s); }, home = $('#home'), P, est = {}, ops = {};
-  var orden = { ensayo: ['producir-la-muerte-y-la-vida-en-palestin', 'generar-parentesco-no-poblacion', 'la-teoria-de-la-bolsa-de-la-ficcion', 'feminismo-para-el-99'], 'rara-avis': ['las-gemelas-el-sueno', 'ni-bosque-ni-sonido', 'derecho-de-nacimiento', 'correspondencia-erotica'], gallinero: ['un-secreto-sucio', 'estos-son-los-huesos', 'liturgia', 'shinigami'] };
+  var orden = { ensayo: ['producir-la-muerte-y-la-vida-en-palestin', 'generar-parentesco-no-poblacion', 'la-teoria-de-la-bolsa-de-la-ficcion', 'feminismo-para-el-99'], 'rara-avis': ['las-gemelas-el-sueno', 'ni-bosque-ni-sonido', 'derecho-de-nacimiento', 'cuadernos'], gallinero: ['un-secreto-sucio', 'estos-son-los-huesos', 'liturgia', 'shinigami'] };
   var nombres = { ensayo: 'Ensayo', 'rara-avis': 'Rara Avis', gallinero: 'Gallinero' };
   function esc(s) { var d = document.createElement('i'); d.textContent = s; return d.innerHTML; }
   function autor(a) { var l = a.split(', '); return l.length < 3 ? l.join(' y ') : l[0] + ' y otrxs'; }

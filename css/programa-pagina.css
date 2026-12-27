@@ -62,6 +62,8 @@ body{background:#fff;color:var(--pr-tinta);-webkit-font-smoothing:antialiased;ov
 [data-unidad=renglon] .bs{row-gap:0}
 [data-unidad=renglon] .b{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:var(--pr-u);align-items:baseline;border-top:1px solid;padding:calc(.36*var(--pr-u)) 0}
 [data-unidad=renglon] .b img{display:none}
+[data-unidad=renglon] .b b{font-size:min(var(--g),calc(var(--ancho)/14))}
+[data-unidad=renglon]:not([data-columnas="1"]) .b b{font-size:max(var(--t),min(var(--g),calc(var(--ancho)/18)))}
 [data-unidad=renglon]:is([data-columnas="3"],[data-columnas="4"],[data-columnas="5"],[data-columnas="6"]) .b{grid-template-columns:1fr auto;gap:0 12px}
 [data-unidad=renglon]:is([data-columnas="3"],[data-columnas="4"],[data-columnas="5"],[data-columnas="6"]) .au{grid-row:2;grid-column:1/-1}
 /* Unidad: palabra */

@@ -1,9 +1,9 @@
+@import url(programa.css); /* tronco: Rubik, grilla de 58 unidades y colores de colección */
 /* Opción 4: la home se lee.
    Regla: todo el contenido es un solo texto en Rubik Regular, en un único cuerpo grande.
    Dos cuerpos: --g (el texto) y --t (botones, menú y pie).
    La unidad vertical es el renglón (--r): entre bloques va siempre un renglón en blanco.
    El color resalta: marca la colección y el título activo. */
-@font-face{font-family:"Rubik";font-weight:300 900;font-display:swap;src:url(../fonts/rubik-variable.woff2) format("woff2")}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -12,11 +12,11 @@ button{cursor:pointer;border:0;background:none}
 ul{list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{scroll-behavior:smooth}
-.o6{--x:24px;--g:clamp(44px,5.1vw,116px);--r:calc(var(--g)*1.125);--t:clamp(16px,1.2vw,22px);
-  --k:#2c2c2c;--gr:#858585;--c:#ececec;
+.o6{--x:var(--pr-margen);--g:max(44px,calc(3*var(--pr-u)));--r:calc(var(--g)*1.125);--t:clamp(16px,1.2vw,22px);
+  --k:var(--pr-tinta);--gr:var(--pr-gris);--c:#ececec;
   font-family:"Rubik",system-ui,sans-serif;font-weight:400;font-size:var(--t);line-height:1.3;color:var(--k);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .o6 :focus-visible{outline:2px solid var(--k);outline-offset:3px}
-.c-ensayo{--c:#a5e225}.c-rara-avis{--c:#ff9fff}.c-gallinero{--c:#ffe3ff}.c-diez{--c:#ff9fff}
+.c-ensayo{--c:var(--pr-ensayo)}.c-rara-avis,.c-diez{--c:var(--pr-rara-avis)}.c-gallinero{--c:var(--pr-gallinero)}
 
 /* Encabezado */
 .hd{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 var(--x);background:#fff;transition:transform .3s ease-out}
@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 main{padding:calc(72px + var(--r)*.5) var(--x) var(--r)}
 h1,.run,.mn ul,.nl input{font-weight:400;font-size:var(--g);line-height:1.125;letter-spacing:-.05em}
 h1,.run{margin-left:-.05em}
-.tx{display:grid;grid-template-columns:minmax(0,1fr) 20.5vw;gap:0 48px;margin-top:var(--r);scroll-margin-top:96px}
+.tx{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,13fr);gap:0 var(--pr-calle); /* 43 + 2 + 13 = 58 */margin-top:var(--r);scroll-margin-top:96px}
 .run h2,.run ul,.run li,.run p{display:inline;font:inherit}
 .run h2{background:var(--c);padding:0 .1em;margin-right:.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ti{-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .16s}
@@ -79,12 +79,12 @@ a.au:hover,a.au:focus-visible{color:var(--k)}
 .mn li:not(:last-child)::after{content:", ";color:var(--gr)}
 .mn li:last-child::after{content:".";color:var(--gr)}
 .mn a{white-space:nowrap;transition:background-color .16s}
-.mn li:nth-child(3n+1) a:hover{background:#a5e225}.mn li:nth-child(3n+2) a:hover{background:#ff9fff}.mn li:nth-child(3n) a:hover{background:#ffe3ff}
+.mn li:nth-child(3n+1) a:hover{background:var(--pr-ensayo)}.mn li:nth-child(3n+2) a:hover{background:var(--pr-rara-avis)}.mn li:nth-child(3n) a:hover{background:var(--pr-gallinero)}
 .mx{position:absolute;top:14px;right:var(--x);min-height:44px}
 .mx:hover{color:var(--gr)}
 
 @media (max-width:900px){
-  .o6{--x:16px;--g:clamp(32px,9.6vw,64px);--t:16px}
+  .o6{--g:clamp(30px,calc(3*var(--pr-u)),64px);--t:16px}
   .hd{height:64px}.logo svg{height:34px}.hd nav{gap:20px}.hd .w{display:none}
   main{padding-top:calc(64px + var(--r)*.5)}
   .mn{padding-top:calc(64px + var(--r)*.5)}

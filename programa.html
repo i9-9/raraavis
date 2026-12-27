@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rara Avis, el programa</title>
+<meta name="description" content="La home de Rara Avis como programa: seis parámetros y una grilla que generan todas las opciones.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/programa.css">
+<link rel="stylesheet" href="css/programa-pagina.css">
+</head>
+<body>
+<header class="caja">
+  <div class="cab"><h1>Un programa, no una página</h1><p>Elegí un componente por renglón. La home se arma abajo con los mismos libros y la misma grilla.</p></div>
+  <form id="caja" aria-label="Parámetros de la home"></form>
+  <div class="ops"><div id="ops" role="group" aria-label="Opciones"></div><div class="acc"><button type="button" id="azar">Otra al azar</button><button type="button" id="ver" aria-pressed="false">Ver la grilla</button></div></div>
+  <p id="cuenta" class="nota"></p>
+</header>
+<div class="barra"><p id="cadena" aria-live="polite"></p><a href="#caja">Cambiar</a></div>
+<main id="home" class="home"></main>
+<script src="js/catalog.js"></script>
+<script src="js/programa-datos.js"></script>
+<script src="js/programa.js"></script>
+</body>
+</html>

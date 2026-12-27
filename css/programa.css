@@ -1,0 +1,12 @@
+/* Tronco común. Vive en la rama programa y baja a todas las opciones: no se edita en las ramas hijas.
+   Grilla de 58 unidades con calles de 2. Divide sin resto:
+   1 = 58, 2 = 28, 3 = 18, 4 = 13, 5 = 10, 6 = 8 unidades por columna.
+   En el celular es media hoja: 28 unidades, una columna de 28 o dos de 13. */
+@font-face{font-family:"Rubik";font-weight:300 900;font-display:swap;src:url(../fonts/rubik-variable.woff2) format("woff2")}
+:root{
+  --pr-margen:24px;--pr-n:58;
+  --pr-u:calc((100vw - 2*var(--pr-margen))/var(--pr-n));
+  --pr-calle:calc(2*var(--pr-u));
+  --pr-ensayo:#a5e225;--pr-rara-avis:#ff9fff;--pr-gallinero:#ffe3ff;--pr-tinta:#2c2c2c;--pr-gris:#858585;
+}
+@media (max-width:900px){:root{--pr-margen:16px;--pr-n:28}}

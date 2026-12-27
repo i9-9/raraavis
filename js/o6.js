@@ -1,18 +1,17 @@
-/* Opción 4: encabezado según la sección, menú a pantalla completa y foto del blog */
+/* Opción 4: encabezado que se retira al leer, menú y tapa del título activo */
 (function () {
-  var hd = document.querySelector('.hd'), secs = [].slice.call(document.querySelectorAll('main > section, .ft')), last = 0;
-  function tone() {
-    var y = scrollY; hd.classList.toggle('up', y > last && y > 120); last = y;
-    var s = secs.filter(function (x) { return x.getBoundingClientRect().top <= 40; }).pop() || secs[0], c = getComputedStyle(s);
-    hd.style.setProperty('--hb', c.backgroundColor); hd.style.setProperty('--hc', c.color);
-  }
-  addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
-  // Las piezas del isotipo llevan a su colección (common.js frena solo los links "#")
+  var hd = document.querySelector('.hd'), last = 0;
+  addEventListener('scroll', function () { var y = scrollY; hd.classList.toggle('up', y > last && y > 120); last = y; }, { passive: true });
   var m = document.querySelector('.mn');
   document.querySelector('.mb').addEventListener('click', function () { m.showModal(); });
   document.querySelector('.mx').addEventListener('click', function () { m.close(); });
-  var b = document.querySelector('.blog'), i = b.querySelector('.bi'), l = b.querySelectorAll('[data-img]');
-  function show(e) { var a = e.target.closest('[data-img]'); if (a && i.getAttribute('src') !== a.dataset.img) i.src = a.dataset.img; }
-  b.addEventListener('mouseover', show); b.addEventListener('focusin', show);
-  b.addEventListener('pointerenter', function () { l.forEach(function (a) { new Image().src = a.dataset.img; }); }, { once: true });
+  m.addEventListener('click', function (e) { if (e.target === m && e.clientY > m.getBoundingClientRect().bottom) m.close(); });
+  [].forEach.call(document.querySelectorAll('.tx'), function (s) {
+    var i = s.querySelector('.sd img'); if (!i) return;
+    function show(e) {
+      var li = e.target.closest('li'), a = li && li.querySelector('[data-img]');
+      if (a && i.getAttribute('src') !== a.dataset.img) i.src = a.dataset.img;
+    }
+    s.addEventListener('mouseover', show); s.addEventListener('focusin', show);
+  });
 })();

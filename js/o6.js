@@ -1,4 +1,4 @@
-/* Opción 4: encabezado según la sección, menú a pantalla completa y foto del blog */
+/* Opción 4: encabezado según la sección, menú a pantalla completa, tapa y foto que cambian con la lista */
 (function () {
   var hd = document.querySelector('.hd'), secs = [].slice.call(document.querySelectorAll('main > section, .ft')), last = 0;
   function tone() {
@@ -11,8 +11,11 @@
   var m = document.querySelector('.mn');
   document.querySelector('.mb').addEventListener('click', function () { m.showModal(); });
   document.querySelector('.mx').addEventListener('click', function () { m.close(); });
-  var b = document.querySelector('.blog'), i = b.querySelector('.bi'), l = b.querySelectorAll('[data-img]');
-  function show(e) { var a = e.target.closest('[data-img]'); if (a && i.getAttribute('src') !== a.dataset.img) i.src = a.dataset.img; }
-  b.addEventListener('mouseover', show); b.addEventListener('focusin', show);
-  b.addEventListener('pointerenter', function () { l.forEach(function (a) { new Image().src = a.dataset.img; }); }, { once: true });
+  // La fila activa cambia la imagen grande de su sección
+  [].forEach.call(document.querySelectorAll('.col, .blog'), function (b) {
+    var i = b.querySelector('.big, .bi'), l = b.querySelectorAll('[data-img]');
+    function show(e) { var a = e.target.closest('[data-img]'); if (a && i.getAttribute('src') !== a.dataset.img) i.src = a.dataset.img; }
+    b.addEventListener('mouseover', show); b.addEventListener('focusin', show);
+    b.addEventListener('pointerenter', function () { l.forEach(function (a) { new Image().src = a.dataset.img; }); }, { once: true });
+  });
 })();

@@ -84,7 +84,7 @@ a.au:hover,a.au:focus-visible{color:var(--k)}
 .mx:hover{color:var(--gr)}
 
 @media (max-width:900px){
-  .o6{--g:clamp(30px,calc(3*var(--pr-u)),64px);--t:16px}
+  .o6{--g:clamp(30px,calc(2.9*var(--pr-u)),64px);--t:16px}
   .hd{height:64px}.logo svg{height:34px}.hd nav{gap:20px}.hd .w{display:none}
   main{padding-top:calc(64px + var(--r)*.5)}
   .mn{padding-top:calc(64px + var(--r)*.5)}
